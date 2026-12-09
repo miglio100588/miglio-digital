@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProgettoCard from '../components/ProgettoCard.astro';
 import { t, percorso, type Lang } from '../lib/i18n';
-import { LINK, SITO, telegramPrecompilato } from '../lib/site';
+import { LINK, SITO, telegramPrecompilato, whatsappPrecompilato } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), H = T.home, C = T.comune;
@@ -83,6 +83,7 @@ const progetti = ['pappa', 'ideagrafica', 'tablet', 'alluvione', 'epoi'] as cons
     <ul class="chips">{H.chips.map((c) => <li>{c}</li>)}</ul></div>
   <div class="contatti">
     <a class="glass" href={telegramPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.telegram} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
+    <a class="glass" href={whatsappPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.whatsapp} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
     <a class="glass" href={LINK.linkedin} target="_blank" rel="noopener">{T.contatti.linkedin} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
     <a class="glass" href={LINK.github} target="_blank" rel="noopener">{T.contatti.github} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
   </div>

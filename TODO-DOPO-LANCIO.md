@@ -15,7 +15,7 @@ Note non bloccanti raccolte durante la costruzione di v2. I testi si correggono 
 - [ ] Tema «Mario» dell'iPad del tifoso: omaggio generico (cielo, mattoncini, monete), nessun personaggio Nintendo. Da tenere così.
 
 ## Contatti
-- [ ] WhatsApp: pulsante non pubblicato (vedi consegna).
+- [ ] WhatsApp: `wa.me/miglio100588?text=…` (formato ufficiale dei nomi utente). Verificare dal telefono che apra la chat e che il testo precompilato arrivi: `?text=` con i nomi utente non è documentato ufficialmente. Il nome utente deve essere attivo nell'app.
 - [ ] Verificare dal telefono che Telegram precompili il messaggio (`t.me/miglio100588?text=…`).
 
 ## Misurazione
