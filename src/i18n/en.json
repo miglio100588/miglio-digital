@@ -158,7 +158,7 @@
       "tipo": "HOME",
       "marca": "APIS + SMART HOME",
       "titolo": "The tablets that talk to the house",
-      "testo": "Old tablets pulled out of a drawer and turned into home panels: weather, matches, lights and climate at a glance. One for Diego too, with his own themes.",
+      "testo": "Old tablets pulled out of a drawer and turned into home panels: weather, matches, lights and climate at a glance. Each made to measure for whoever looks at it, with its own theme too.",
       "cta": "See how they work →"
     },
     "alluvione": {
@@ -366,7 +366,7 @@
   },
   "tablet": {
     "title": "The home tablets — two made-to-measure panels | miglio.digital",
-    "description": "Two old tablets turned into panels: one on the wall with weather, radar, alerts and the house (Daikin, Shelly, BTicino), one for Diego with matches, weather and school, in three themes. How they work, in an interactive preview.",
+    "description": "Old tablets turned into panels: one on the wall with weather, radar, alerts and the house (Daikin, Shelly, BTicino), one for a football fan with matches and weather, in three themes. How they work, in an interactive preview.",
     "k": "Side gigs · home",
     "titolo": "The tablets that talk to the house",
     "lead": "Old tablets that were sitting in a drawer, now home panels. They bring together what you need to know, big, readable in passing.",
@@ -433,8 +433,8 @@
     "muroTitolo": "The wall panel",
     "muroTesto": "What's happening outside on one side, the house on the other. In between, a screen you get at a glance.",
     "ipad": {
-      "titolo": "Diego's iPad",
-      "testo": "An old iPad turned into Diego's panel: when he plays, what the weather will be, whether tomorrow is a bike day. Same data, three outfits, he picks.",
+      "titolo": "The fan's iPad",
+      "testo": "An old iPad turned into a football fan's panel: when the match is, what the weather will be, whether tomorrow is a bike day. Same data, three outfits: the user picks.",
       "temiLabel": "Pick a theme",
       "temi": [
         {

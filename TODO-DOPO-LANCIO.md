@@ -12,7 +12,7 @@ Note non bloccanti raccolte durante la costruzione di v2. I testi si correggono 
 ## Grafica
 - [ ] Copertine vere dei libri al posto dei segnaposto (pappa, bosco, savana, doppio) e nelle immagini OG (`node scripts/og.mjs`).
 - [ ] 404: il coniglio Zio Oreste è un disegno mio in SVG; se esiste l'illustrazione ufficiale, sostituirlo.
-- [ ] Tema «Mario» del tablet di Diego: omaggio generico (cielo, mattoncini, monete), nessun personaggio Nintendo. Da tenere così.
+- [ ] Tema «Mario» dell'iPad del tifoso: omaggio generico (cielo, mattoncini, monete), nessun personaggio Nintendo. Da tenere così.
 
 ## Contatti
 - [ ] WhatsApp: pulsante non pubblicato (vedi consegna).

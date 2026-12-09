@@ -158,7 +158,7 @@
       "tipo": "CASA",
       "marca": "API + DOMOTICA",
       "titolo": "I tablet che parlano con la casa",
-      "testo": "Vecchi tablet tirati fuori dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Uno anche per Diego, con i suoi temi.",
+      "testo": "Vecchi tablet tirati fuori dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Ognuno su misura per chi lo guarda, anche con il suo tema.",
       "cta": "Guarda come funzionano →"
     },
     "alluvione": {
@@ -366,7 +366,7 @@
   },
   "tablet": {
     "title": "I tablet di casa — due pannelli su misura | miglio.digital",
-    "description": "Due vecchi tablet diventati pannelli: uno a muro con meteo, radar, allerte e la casa (Daikin, Shelly, BTicino), uno per Diego con partite, meteo e scuola, in tre temi. Come funzionano, in un'anteprima interattiva.",
+    "description": "Vecchi tablet diventati pannelli: uno a muro con meteo, radar, allerte e la casa (Daikin, Shelly, BTicino), uno per un tifoso con partite e meteo, in tre temi. Come funzionano, in un'anteprima interattiva.",
     "k": "Side gigs · casa",
     "titolo": "I tablet che parlano con la casa",
     "lead": "Vecchi tablet che erano nel cassetto, diventati pannelli di casa. Mettono insieme quello che serve sapere, in grande, da leggere passando.",
@@ -433,8 +433,8 @@
     "muroTitolo": "Il pannello a muro",
     "muroTesto": "Da una parte quello che succede fuori, dall'altra la casa. In mezzo, uno schermo che si capisce al volo.",
     "ipad": {
-      "titolo": "L'iPad di Diego",
-      "testo": "Un vecchio iPad diventato il pannello di Diego: quando gioca, che tempo farà, se domani si va in bici. Stessi dati, tre vestiti, sceglie lui.",
+      "titolo": "L'iPad del tifoso",
+      "testo": "Un vecchio iPad diventato il pannello di un tifoso: quando si gioca, che tempo farà, se domani si va in bici. Stessi dati, tre vestiti: sceglie chi lo usa.",
       "temiLabel": "Scegli il tema",
       "temi": [
         {
