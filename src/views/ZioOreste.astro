@@ -1,0 +1,40 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), Z = T.zioOreste;
+const L = (p: string) => percorso(lang, p);
+---
+<Interna lang={lang} path="/side-gigs/zio-oreste/" title={Z.title} description={Z.description}
+  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste']]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Person', name: 'Zio Oreste', description: Z.testo }]}>
+  <div class="hero-int solo">
+    <div><div class="k">{Z.k}</div><h1>{Z.titolo}</h1><p class="lead">{Z.testo}</p></div>
+  </div>
+  <section class="libri-hub">
+    <article class="box glass libro-hub">
+      <div class="cop-hub pappa-c" aria-hidden="true"><span>È ora della pappa!</span><small>ITALIANO · ENGLISH</small></div>
+      <h2>È ora della pappa!</h2>
+      <p>{Z.pappaTesto}</p>
+      <a class="btn" href={L('/side-gigs/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{Z.pappaCta}</a>
+    </article>
+    <article class="box glass libro-hub">
+      <div class="cop-hub colora-c" aria-hidden="true"><span>Detective delle Tracce</span><small>4-7</small></div>
+      <h2>{Z.colorareTitolo}</h2>
+      <p>{Z.colorareTesto}</p>
+      <a class="btn" href={L('/side-gigs/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{Z.colorareCta}</a>
+    </article>
+  </section>
+</Interna>
+<style>
+.libri-hub{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.libro-hub{display:flex;flex-direction:column;gap:12px}
+.libro-hub h2{font:400 36px/1 var(--serif);text-transform:none;margin:0}
+.libro-hub p{margin:0}.libro-hub .btn{align-self:flex-start;margin-top:auto}
+.cop-hub{aspect-ratio:4/3;border-radius:16px;display:grid;place-content:center;text-align:center;padding:20px;font:400 34px/1.05 var(--serif)}
+.cop-hub small{font:600 12px var(--mono);letter-spacing:.14em;margin-top:10px}
+.pappa-c{background:linear-gradient(160deg,#ffe7c2,#f7d39d);color:#2a1d10}
+.colora-c{background:linear-gradient(135deg,#cfe3c0 50%,#ffe0a3 50%);color:#1a1a10}
+@media (max-width:760px){.libri-hub{grid-template-columns:1fr}}
+</style>

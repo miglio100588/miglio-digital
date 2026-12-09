@@ -1,0 +1,544 @@
+{
+  "_nota": "Tutti i testi del sito in italiano. Modifica liberamente i valori; non cambiare le chiavi. Le parti tra <em> restano in corsivo.",
+  "comune": {
+    "salta": "Salta al contenuto",
+    "menu": "Menu",
+    "briciole": "Briciole di pane",
+    "home": "Home",
+    "sideGigs": "Side gigs",
+    "nuovaScheda": "(si apre in una nuova scheda)",
+    "pausa": "Ferma le animazioni",
+    "riprendi": "Riavvia le animazioni",
+    "lingua": "Lingua",
+    "torna": "← Torna a miglio.digital",
+    "footerFirma": "Costruito a mano a Rovigo, in una domenica d'inverno.",
+    "footerContatti": "Scrivimi",
+    "privacy": "Privacy",
+    "preferenzeCookie": "Preferenze cookie",
+    "consenso": {
+      "titolo": "Posso misurare le visite?",
+      "testo": "Uso Google Analytics per capire quali pagine servono davvero. Con il tuo consenso salva qualche cookie; se rifiuti, conto le visite in forma anonima e senza cookie.",
+      "accetta": "Accetta",
+      "rifiuta": "Rifiuta",
+      "dettagli": "Dettagli nella privacy"
+    }
+  },
+  "contatti": {
+    "telegramTesto": "Ciao Alberto, ho visto miglio.digital e ti scrivo per ",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "home": {
+    "title": "Alberto Migliorini — Product Owner, Lean agent, progetti AI",
+    "description": "Alberto Migliorini, Product Owner nel digitale bancario e Lean agent. La sera, progetti con l'AI: libri, un documentario, app.",
+    "saltaPercorso": "Salta al percorso",
+    "navPercorso": "Percorso",
+    "navOfficina": "Officina",
+    "navContatti": "Contatti",
+    "luogo": "ROVIGO · POLESINE",
+    "sottotitolo": "Di giorno Product Owner, Lean agent nel sangue. La sera l'officina AI è sempre aperta.",
+    "lcdSpento": "MOTORE SPENTO",
+    "lcdAcceso": "IN MOTO · SCORRI",
+    "chiave": "Accensione: avvia il viaggio",
+    "targa": "ACCENSIONE",
+    "scendi": "↓ VENT'ANNI DI STRADA",
+    "hudUnita": "SCROLL KM/H",
+    "percorsoK": "IL PERCORSO",
+    "percorsoTitolo": "Ogni miglio <em>conta.</em>",
+    "percorsoTesto": "Dal primo stipendio a oggi, sempre con le mani dentro alle cose.",
+    "tappe": [
+      {
+        "s": 110,
+        "anno": "2005",
+        "tag": "MANI",
+        "luogo": "Marina di Venezia",
+        "testo": "Sette estati alla cassa di un campeggio. Si impara a risolvere, con la coda davanti."
+      },
+      {
+        "s": 235,
+        "anno": "2007",
+        "tag": "CODICE",
+        "luogo": "Perito informatico",
+        "testo": "Diploma con 100. Matematica e informatica, le mie materie preferite."
+      },
+      {
+        "s": 360,
+        "anno": "2011",
+        "tag": "TESI",
+        "luogo": "Ingegneria, Ferrara",
+        "testo": "Una tesi pratica: PC che si installano da soli. Meno ore, meno errori."
+      },
+      {
+        "s": 485,
+        "anno": "2014",
+        "tag": "AUTOMAZIONE",
+        "luogo": "Canali digitali",
+        "testo": "Se un collega ripete un lavoro tre volte, lo automatizzo."
+      },
+      {
+        "s": 610,
+        "anno": "2015",
+        "tag": "WEB",
+        "luogo": "Siti e analytics",
+        "testo": "Rifaccio siti e landing. E imparo a misurare prima di decidere."
+      },
+      {
+        "s": 735,
+        "anno": "2019",
+        "tag": "LANCIO",
+        "luogo": "Internet banking",
+        "testo": "Nuovo internet banking, nuova app. E i pagamenti col telefono, spiegati a tutti."
+      },
+      {
+        "s": 860,
+        "anno": "2021",
+        "tag": "CAMBIO",
+        "luogo": "Analisi IT",
+        "testo": "Una fusione e tanti processi da ridisegnare. Dal codice al quadro d'insieme."
+      },
+      {
+        "s": 985,
+        "anno": "2022",
+        "tag": "TEAM",
+        "luogo": "Product Owner",
+        "testo": "Un internet banking da ripensare, con un team internazionale."
+      },
+      {
+        "s": 1110,
+        "anno": "2024",
+        "tag": "METODO",
+        "luogo": "PSPO I",
+        "testo": "Certificato Scrum.org. Il metodo, nero su bianco."
+      },
+      {
+        "s": 1235,
+        "anno": "Oggi",
+        "tag": "SEMPRE",
+        "luogo": "Product Owner · Lean agent",
+        "testo": "Di giorno internet banking e Lean. La sera l'officina AI è sempre aperta."
+      }
+    ],
+    "officinaK": "L'OFFICINA",
+    "officinaTitolo": "Progetti AI, <em>piccoli</em> e grandi.",
+    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l'AI. Tutti usati da persone vere.",
+    "tuttiProgetti": "Tutti i progetti →",
+    "chiTitolo": "Parliamone, <em>davanti a un caffè.</em>",
+    "chiTesto": "Oltre 13 anni nel digitale bancario, oggi da Product Owner: internet banking, open banking, Lean. Metto d'accordo persone, tecnologia e business, dall'idea al rilascio. E prima di parlare di una cosa, la provo.",
+    "chips": [
+      "PSPO I",
+      "Scrum",
+      "Discovery",
+      "Open Banking",
+      "Lean",
+      "AI-first",
+      "IT · EN"
+    ]
+  },
+  "progetti": {
+    "pappa": {
+      "num": "01",
+      "tipo": "LIBRI",
+      "marca": "ZIO ORESTE",
+      "titolo": "È ora della pappa!",
+      "testo": "Cinquanta cibi e cinquanta filastrocche, in italiano e in inglese, da leggere a tavola con i più piccoli.",
+      "cta": "Scopri il libro →",
+      "cta2": "Libri da colorare →"
+    },
+    "ideagrafica": {
+      "num": "02",
+      "tipo": "APP",
+      "marca": "IDEACALCIO.NET",
+      "titolo": "IdeaGrafica",
+      "testo": "Campi, giocatori e frecce: l'allenatore disegna l'esercizio e stampa la scheda per il campo.",
+      "cta": "Cos'è IdeaGrafica →"
+    },
+    "tablet": {
+      "num": "03",
+      "tipo": "CASA",
+      "marca": "API + DOMOTICA",
+      "titolo": "I tablet che parlano con la casa",
+      "testo": "Vecchi tablet tirati fuori dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Uno anche per Diego, con i suoi temi.",
+      "cta": "Guarda come funzionano →"
+    },
+    "alluvione": {
+      "num": "04",
+      "tipo": "FILM",
+      "marca": "13:41",
+      "titolo": "L'alluvione del Polesine, 1951",
+      "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d'archivio, una voce e il montaggio fatto con l'AI.",
+      "cta": "Il film →"
+    },
+    "epoi": {
+      "num": "05",
+      "tipo": "PICCOLI",
+      "marca": "+",
+      "titolo": "E poi…",
+      "testo": "Piccoli attrezzi nati per risolvere un problema vero.",
+      "righe": [
+        {
+          "nome": "HP P1006 su Linux",
+          "etichetta": "GITHUB",
+          "link": "/side-gigs/hp-p1006-linux/"
+        },
+        {
+          "nome": "Template video AI",
+          "etichetta": "REMOTION"
+        },
+        {
+          "nome": "Radici di famiglia",
+          "etichetta": "PRESTO"
+        }
+      ]
+    }
+  },
+  "sideGigs": {
+    "title": "Side gigs — i progetti serali di Alberto Migliorini",
+    "description": "Libri per bambini, un'app per allenatori, un pannello domestico e un film sull'alluvione del 1951: i progetti costruiti la sera con l'AI.",
+    "k": "L'OFFICINA",
+    "titolo": "Side gigs",
+    "testo": "Quello che costruisco la sera, con l'AI e con le mani. Tutto è usato da persone vere: bambini, allenatori, volontari, la mia famiglia.",
+    "apri": "Apri"
+  },
+  "zioOreste": {
+    "title": "Zio Oreste — libri per bambini | miglio.digital",
+    "description": "Zio Oreste firma libri per bambini: È ora della pappa!, bilingue italiano-inglese, e la collana da colorare Detective delle Tracce.",
+    "k": "Side gigs · libri",
+    "titolo": "Zio Oreste",
+    "testo": "È la firma dei libri per bambini nati nell'officina serale: idee, testi e illustrazioni costruiti con l'aiuto dell'AI e rivisti a mano, riga per riga.",
+    "pappaTesto": "Il libro bilingue per la tavola: 50 cibi, 50 filastrocche, italiano e inglese. Da 0 a 3 anni.",
+    "pappaCta": "Scopri il libro →",
+    "colorareTitolo": "Detective delle Tracce",
+    "colorareTesto": "La collana da colorare per 4-7 anni: segui le impronte, indovina l'animale, coloralo.",
+    "colorareCta": "Scopri la collana →"
+  },
+  "pappa": {
+    "title": "È ora della pappa! It's time to eat! — libro bilingue di Zio Oreste",
+    "description": "Cinquanta cibi e cinquanta filastrocche in italiano e in inglese, da leggere a tavola con i più piccoli. Il libro bilingue di Zio Oreste, su Amazon in cartaceo ed eBook.",
+    "briciola": "La pappa",
+    "k": "Zio Oreste · libro bilingue",
+    "titolo": "È ora della pappa!",
+    "titoloAlt": "It's time to eat!",
+    "lead": "Piccole parole da assaporare insieme. Un libro per i piccoli, un aiuto per i grandi.",
+    "amazon": "Vedi su Amazon.it",
+    "dentroCta": "Cosa c'è dentro",
+    "copertinaAlt": "Segnaposto della copertina: È ora della pappa!",
+    "copertinaLingue": "ITALIANO · ENGLISH",
+    "dentroTitolo": "Cosa c'è dentro",
+    "dentro": [
+      {
+        "n": "50",
+        "t": "cibi in sei capitoli: frutta, verdure, pane e cereali, legumi, carne pesce e uova, latte e acqua."
+      },
+      {
+        "n": "50",
+        "t": "filastrocche di quattro versi, da leggere ad alta voce, in tutte e due le lingue."
+      },
+      {
+        "n": "10",
+        "t": "oggetti della tavola: cucchiaio, forchetta, piatto, bicchiere e gli altri compagni della pappa."
+      }
+    ],
+    "comeTitolo": "Come si legge",
+    "come1Titolo": "Una parola alla volta.",
+    "come1Testo": "Scegliete una parola, leggete la frase, giocate con la voce. Lasciate al piccolo il tempo di ascoltare. Per mamma, papà e nonni.",
+    "come2Titolo": "L'inglese senza paura.",
+    "come2Testo": "Ogni parola inglese ha la sua pronuncia facilitata, scritta come si legge. Niente simboli strani: basta leggerla.",
+    "pronuncia": "Mela → <span lang=\"en\">apple</span> → si legge àpol",
+    "filastroccaIt": "Una mela nel cestino,<br>ha la buccia e un bel picciolino.<br>Rosso o verde il suo vestito,<br>che bel frutto colorito!",
+    "filastroccaEn": "An apple has a shiny skin,<br>with a little stalk tucked in.<br>Red or green, a lovely sight,<br>which one makes your eyes shine bright?",
+    "filastroccaNota": "Dal capitolo della frutta: la stessa filastrocca, nelle due lingue.",
+    "faqTitolo": "Domande veloci",
+    "faq": [
+      {
+        "q": "Per che età è?",
+        "a": "Per i più piccoli, dalle prime pappe ai primi anni. Lo legge un adulto; il bambino ascolta, indica, ripete."
+      },
+      {
+        "q": "Bisogna sapere l'inglese?",
+        "a": "No. Ogni parola inglese ha accanto la pronuncia facilitata."
+      },
+      {
+        "q": "Dove si compra?",
+        "a": "Su Amazon, in versione cartacea ed eBook."
+      },
+      {
+        "q": "Chi è Zio Oreste?",
+        "a": "È la firma dei libri per bambini nati nell'officina serale di Alberto Migliorini: idee, testi e illustrazioni costruiti con l'aiuto dell'AI e rivisti a mano, riga per riga."
+      }
+    ],
+    "altriK": "Sempre di Zio Oreste",
+    "altriTesto": "Detective delle Tracce: i libri da colorare.",
+    "altriCta": "Scoprili →"
+  },
+  "colorare": {
+    "title": "Detective delle Tracce — libri da colorare per bambini 4-7 anni | Zio Oreste",
+    "description": "Segui le impronte, indovina gli animali e colorali: 10 casi per piccoli detective della natura. Mistero nel Bosco, Mistero nella Savana e Doppio Mistero, di Zio Oreste.",
+    "briciola": "Libri da colorare",
+    "k": "Zio Oreste · collana per 4-7 anni",
+    "titolo": "Detective delle Tracce",
+    "lead": "Stanotte è piovuto e sul sentiero sono spuntate tante impronte. Chi è passato di qui? Segui gli indizi, scopri l'animale, poi coloralo.",
+    "passiTitolo": "Come funziona un caso",
+    "passi": [
+      {
+        "b": "1 · Osserva",
+        "t": "Guarda l'impronta."
+      },
+      {
+        "b": "2 · Indovina",
+        "t": "Leggi o ascolta i due indizi."
+      },
+      {
+        "b": "3 · Gira",
+        "t": "Volta pagina e scopri chi è passato."
+      },
+      {
+        "b": "4 · Colora",
+        "t": "Una grande illustrazione, tutta da colorare."
+      }
+    ],
+    "libriTitolo": "I libri",
+    "libri": [
+      {
+        "id": "bosco",
+        "asin": "B0HL4GNG84",
+        "cop": "Mistero nel Bosco",
+        "titolo": "Vol. 1 · Mistero nel Bosco",
+        "testo": "Volpe, cinghiale, scoiattolo, tasso, capriolo, lepre, riccio, lontra, gatto selvatico e orso bruno."
+      },
+      {
+        "id": "savana",
+        "asin": "B0HL3HWPTK",
+        "cop": "Mistero nella Savana",
+        "titolo": "Vol. 2 · Mistero nella Savana",
+        "testo": "Elefante, zebra, giraffa, leone, struzzo, rinoceronte, ippopotamo, facocero, suricato e oritteropo."
+      },
+      {
+        "id": "doppio",
+        "asin": "B0HL6JYRYH",
+        "cop": "Doppio Mistero",
+        "titolo": "Doppio Mistero · 2 in 1",
+        "testo": "Bosco e savana nello stesso libro: venti casi, venti animali."
+      }
+    ],
+    "amazon": "Su Amazon.it",
+    "ogniTitolo": "In ogni volume",
+    "ogni": [
+      {
+        "n": "10",
+        "t": "casi da risolvere, con indizi facili da leggere ad alta voce."
+      },
+      {
+        "n": "10",
+        "t": "grandi illustrazioni con contorni spessi, per chi sta imparando a colorare dentro i bordi."
+      },
+      {
+        "n": "+",
+        "t": "una curiosità vera per animale, piccoli giochi, il quiz finale e il diploma da detective."
+      }
+    ],
+    "faqTitolo": "Domande veloci",
+    "faq": [
+      {
+        "q": "Per che età sono?",
+        "a": "Da 4 a 7 anni. I più piccoli giocano con un adulto che legge gli indizi; i più grandi se la cavano da soli."
+      },
+      {
+        "q": "Con cosa si colora?",
+        "a": "Meglio matite colorate o pastelli: le pagine sono stampate sui due lati e i pennarelli possono passare."
+      },
+      {
+        "q": "Le impronte sono vere?",
+        "a": "Sono semplificate e non in scala: servono a giocare. Per questo ci sono anche gli indizi."
+      }
+    ],
+    "altriK": "Sempre di Zio Oreste",
+    "altriTesto": "È ora della pappa! Il libro bilingue per la tavola.",
+    "altriCta": "Scoprilo →"
+  },
+  "ideagrafica": {
+    "title": "IdeaGrafica — disegnare esercizi di calcio | miglio.digital",
+    "description": "IdeaGrafica è lo strumento di Ideacalcio.net per disegnare esercizi di calcio: campi, giocatori, frecce e una scheda pronta da stampare per l'allenamento.",
+    "k": "Side gigs · app",
+    "titolo": "IdeaGrafica",
+    "lead": "Un modo semplice per disegnare gli esercizi di calcio: campo, giocatori, frecce. E una scheda pronta da portare al campo.",
+    "cta": "Apri IdeaGrafica su Ideacalcio.net"
+  },
+  "tablet": {
+    "title": "I tablet di casa — due pannelli su misura | miglio.digital",
+    "description": "Due vecchi tablet diventati pannelli: uno a muro con meteo, radar, allerte e la casa (Daikin, Shelly, BTicino), uno per Diego con partite, meteo e scuola, in tre temi. Come funzionano, in un'anteprima interattiva.",
+    "k": "Side gigs · casa",
+    "titolo": "I tablet che parlano con la casa",
+    "lead": "Vecchi tablet che erano nel cassetto, diventati pannelli di casa. Mettono insieme quello che serve sapere, in grande, da leggere passando.",
+    "istruzioni": "Tocca un nodo, o spostati con il tasto Tab, per vedere cosa arriva sul pannello.",
+    "istruzioniVuoto": "Scegli un nodo per vedere cosa arriva sul pannello.",
+    "fontiLabel": "Da fuori",
+    "casaLabel": "In casa",
+    "tabletLabel": "Il pannello",
+    "nodi": [
+      {
+        "id": "meteo",
+        "gruppo": "fonti",
+        "nome": "Meteo",
+        "spiega": "Meteo → temperatura, cielo e minime e massime di oggi."
+      },
+      {
+        "id": "radar",
+        "gruppo": "fonti",
+        "nome": "Radar",
+        "spiega": "Radar → la pioggia che arriva, nell'ultima ora."
+      },
+      {
+        "id": "allerte",
+        "gruppo": "fonti",
+        "nome": "Allerte",
+        "spiega": "Allerte → gli avvisi ufficiali di Protezione Civile per la zona."
+      },
+      {
+        "id": "sport",
+        "gruppo": "fonti",
+        "nome": "Sport",
+        "spiega": "Sport → la prossima partita, con giorno e ora."
+      },
+      {
+        "id": "daikin",
+        "gruppo": "casa",
+        "nome": "Daikin",
+        "spiega": "Daikin → temperatura e modalità del clima."
+      },
+      {
+        "id": "shelly",
+        "gruppo": "casa",
+        "nome": "Shelly",
+        "spiega": "Shelly → quanta corrente sta usando la casa, adesso."
+      },
+      {
+        "id": "bticino",
+        "gruppo": "casa",
+        "nome": "BTicino",
+        "spiega": "BTicino → luci accese o spente, e lo scenario attivo."
+      }
+    ],
+    "schermo": {
+      "temp": "6°",
+      "cielo": "NEBBIA",
+      "minmax": "min 2° · max 9°",
+      "partita": "DOM 15:00 · CASA",
+      "clima": "CLIMA 20,5°",
+      "consumo": "CASA 1,2 kW",
+      "luci": "LUCI · FUORI CASA",
+      "nota": "Valori di esempio."
+    },
+    "privacyNota": "Per scelta, qui non trovi dati veri della casa: i numeri sullo schermo sono finti.",
+    "muroTitolo": "Il pannello a muro",
+    "muroTesto": "Da una parte quello che succede fuori, dall'altra la casa. In mezzo, uno schermo che si capisce al volo.",
+    "ipad": {
+      "titolo": "L'iPad di Diego",
+      "testo": "Un vecchio iPad diventato il pannello di Diego: quando gioca, che tempo farà, se domani si va in bici. Stessi dati, tre vestiti, sceglie lui.",
+      "temiLabel": "Scegli il tema",
+      "temi": [
+        {
+          "id": "sobrio",
+          "nome": "Sobrio"
+        },
+        {
+          "id": "retro",
+          "nome": "Retrò"
+        },
+        {
+          "id": "mario",
+          "nome": "Mario"
+        }
+      ],
+      "temaSpiega": {
+        "sobrio": "Sobrio: fondo scuro, testo grande, nessuna distrazione.",
+        "retro": "Retrò: numeri in pixel, come le console di una volta.",
+        "mario": "Mario: cielo azzurro, mattoncini e monete."
+      },
+      "schermo": {
+        "partitaK": "PROSSIMA PARTITA",
+        "partita": "SAB 15:30",
+        "avversario": "vs Squadra Blu",
+        "meteoPartita": "Al via: 12° · sereno",
+        "scuolaK": "DOMANI A SCUOLA",
+        "scuola": "BICI",
+        "scuolaNota": "niente pioggia 7:30–13",
+        "milanK": "MILAN",
+        "milan": "DOM 20:45 · vs Squadra Rossa",
+        "canale": "canale TV"
+      },
+      "nota": "Squadre, orari e meteo sono di esempio."
+    }
+  },
+  "alluvione": {
+    "title": "Il film sull'alluvione del Polesine, 1951 | miglio.digital",
+    "description": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po del 1951: foto d'archivio, una voce narrante e il montaggio fatto con l'AI.",
+    "k": "Side gigs · film",
+    "titolo": "L'alluvione del Polesine, 1951",
+    "lead": "Il 14 novembre 1951 il Po rompe gli argini e allaga il Polesine. Per i 75 anni, i volontari di Protezione Civile hanno voluto raccontarlo in un film di 13 minuti.",
+    "durata": "13:41",
+    "cta": "Guarda il film sul sito della Protezione Civile",
+    "nota": "Il video è pubblicato sul sito della Protezione Civile di Occhiobello."
+  },
+  "hp": {
+    "title": "HP LaserJet P1006 su Linux | miglio.digital",
+    "description": "Far stampare davvero una HP LaserJet P1006 su Linux Mint e Ubuntu: firmware ricaricato a ogni accensione e fronte/retro manuale. Codice aperto su GitHub.",
+    "k": "Side gigs · e poi…",
+    "titolo": "HP P1006 su Linux",
+    "lead": "Una stampante del 2008 che su Linux sembrava funzionare, ma non stampava niente. Ora stampa, anche fronte e retro. Il codice è aperto, per chi ha lo stesso problema.",
+    "cta": "Il codice su GitHub"
+  },
+  "privacy": {
+    "title": "Privacy e cookie | miglio.digital",
+    "description": "Cosa misura miglio.digital, con quali strumenti, e come cambiare idea sui cookie.",
+    "titolo": "Privacy e cookie",
+    "aggiornata": "Aggiornata il 9 dicembre 2026.",
+    "sezioni": [
+      {
+        "h": "Chi è il titolare",
+        "p": "Questo sito è personale ed è gestito da Alberto Migliorini, Rovigo. Per qualunque richiesta sui tuoi dati puoi scrivermi su Telegram o LinkedIn (trovi i link in fondo alla pagina)."
+      },
+      {
+        "h": "Cosa misuro",
+        "p": "Quante persone visitano le pagine, da quale pagina arrivano, su cosa cliccano (per esempio i contatti o i link verso Amazon) e fin dove scorrono il percorso della home. Non raccolgo nome, email o altri dati che ti identificano, e non ci sono moduli."
+      },
+      {
+        "h": "Con quali strumenti",
+        "p": "<b>Google Analytics 4</b> (Google Ireland Ltd.), solo se accetti: salva cookie di misurazione (_ga, _ga_*) per al massimo 14 mesi. Gli IP non vengono salvati da GA4. Se rifiuti, Google riceve solo segnali anonimi senza cookie (Consent Mode). <b>Cloudflare Web Analytics</b>: conta le visite senza cookie e senza identificarti, per tutti. Il sito è ospitato su <b>Cloudflare Pages</b>, che tiene i log tecnici per la sicurezza."
+      },
+      {
+        "h": "Base giuridica",
+        "p": "Per Google Analytics, il tuo consenso. Per Cloudflare (hosting e conteggio senza cookie), il legittimo interesse a tenere il sito in piedi e sicuro."
+      },
+      {
+        "h": "Link esterni",
+        "p": "I link verso Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net e Protezione Civile aprono siti di altri, con le loro regole sulla privacy."
+      },
+      {
+        "h": "Come cambiare idea",
+        "p": "Puoi cambiare scelta quando vuoi con il pulsante «Preferenze cookie» in fondo a ogni pagina. Se revochi il consenso, smetto di salvare cookie di Analytics e cancello quelli già presenti su questo dominio."
+      },
+      {
+        "h": "I tuoi diritti",
+        "p": "Puoi chiedere accesso, cancellazione o opposizione, e puoi presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it)."
+      }
+    ],
+    "apriPreferenze": "Apri le preferenze cookie"
+  },
+  "nonTrovata": {
+    "title": "Qui le tracce finiscono — pagina non trovata | miglio.digital",
+    "description": "Questa pagina non esiste.",
+    "k": "CASO N. 404",
+    "titolo": "Qui le tracce <em>finiscono.</em>",
+    "testo": "Zio Oreste ha seguito le impronte fin qui, lente in mano. Ma la pagina che cercavi non c'è: forse è un vecchio indirizzo, forse è scappata nel bosco.",
+    "indizi": [
+      "Indizio n. 1: l'indirizzo non porta da nessuna parte.",
+      "Indizio n. 2: la strada di casa è qui sotto."
+    ],
+    "cta": "Torna alla home",
+    "cta2": "Vedi i progetti",
+    "libroK": "Ti piacciono i misteri?",
+    "libro": "Risolvi un caso vero con Detective delle Tracce →",
+    "scena": "Il coniglio Zio Oreste, con cappello da detective e lente d'ingrandimento, guarda un sentiero di impronte che si interrompe."
+  }
+}

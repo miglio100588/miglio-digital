@@ -1,0 +1,19 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), P = T.privacy;
+---
+<Interna lang={lang} path="/privacy/" title={P.title} description={P.description} briciole={[[T.comune.privacy]]}>
+  <div class="hero-int solo"><div><h1>{P.titolo}</h1><p class="nota-piccola">{P.aggiornata}</p></div></div>
+  <div class="prosa glass privacy">
+    {P.sezioni.map((s) => <section><h2>{s.h}</h2><p set:html={s.p} /></section>)}
+    <p><button type="button" class="btn" data-apri-consenso>{P.apriPreferenze}</button></p>
+  </div>
+</Interna>
+<style>
+.privacy{max-width:820px}
+.privacy section{margin:0 0 22px}
+.privacy h2{font-size:26px;margin-bottom:6px}
+</style>

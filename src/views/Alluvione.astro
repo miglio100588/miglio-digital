@@ -1,0 +1,27 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, type Lang } from '../lib/i18n';
+import { LINK } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), F = T.alluvione;
+const video = { '@context': 'https://schema.org', '@type': 'Movie', name: F.titolo, description: F.description, duration: 'PT13M41S', inLanguage: 'it', url: LINK.film, about: { '@type': 'Event', name: 'Alluvione del Polesine', startDate: '1951-11-14' } };
+---
+<Interna lang={lang} path="/side-gigs/alluvione-polesine-1951/" title={F.title} description={F.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], [F.titolo]]} schema={[video]}>
+  <div class="hero-int">
+    <div><div class="k">{F.k}</div><h1>{F.titolo}</h1><p class="lead">{F.lead}</p>
+      <div class="cta"><a class="btn" href={LINK.film} target="_blank" rel="noopener" data-track="project_click" data-p-project="alluvione">{F.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div>
+      <p class="nota-piccola">{F.nota}</p></div>
+    <div class="vis-film" aria-hidden="true"><div class="ft"></div><div class="acqua"></div><div class="y">1951</div><div class="durata">{F.durata}</div></div>
+  </div>
+</Interna>
+<style>
+.vis-film{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0d0d0d;border:1px solid rgba(255,255,255,.25)}
+.vis-film .ft{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.6)),repeating-linear-gradient(0deg,#2b2b2b 0 2px,#333 2px 4px)}
+.vis-film .acqua{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
+.vis-film .y{position:absolute;right:18px;top:10px;font:700 56px var(--cond);color:rgba(255,255,255,.85)}
+.vis-film .durata{position:absolute;left:18px;bottom:14px;font:600 14px var(--mono);color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px}
+:global(.fermo) .vis-film .acqua{animation-play-state:paused}
+@keyframes sale{from{height:28%}to{height:58%}}
+@media (prefers-reduced-motion:reduce){.vis-film .acqua{animation:none}}
+</style>

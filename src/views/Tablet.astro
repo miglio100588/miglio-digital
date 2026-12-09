@@ -1,0 +1,356 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang);
+const X = T.tablet;
+const S = X.schermo;
+const fonti = X.nodi.filter((n) => n.gruppo === 'fonti');
+const casa = X.nodi.filter((n) => n.gruppo === 'casa');
+const ultima = lang === 'it' ? 'I tablet di casa' : 'The home tablets';
+const P = X.ipad;
+const Q = P.schermo;
+---
+<Interna lang={lang} path="/side-gigs/tablet-di-casa/" title={X.title} description={X.description}
+  briciole={[[T.comune.sideGigs, '/side-gigs/'], [ultima]]}>
+  <section class="hero-int solo">
+    <div>
+      <p class="k">{X.k}</p>
+      <h1>{X.titolo}</h1>
+      <p class="lead">{X.lead}</p>
+    </div>
+  </section>
+
+  <section class="tb" aria-labelledby="tb-tit">
+    <h2 id="tb-tit">{X.muroTitolo}</h2>
+    <p class="sez-testo">{X.muroTesto}</p>
+    <div class="scena" id="scena">
+      <svg class="fili" aria-hidden="true" focusable="false"></svg>
+
+      <div class="gruppo g-fonti" role="group" aria-label={X.fontiLabel}>
+        <p class="gl" aria-hidden="true">{X.fontiLabel}</p>
+        <div class="nodi">
+          {fonti.map((n) => (
+            <button type="button" class="nodo" aria-pressed="false" data-id={n.id} data-gr="fonti"
+              data-spiega={n.spiega} data-track="tablet_node_select" data-p-node={n.id}>{n.nome}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="tablet" role="group" aria-label={X.tabletLabel}>
+        <div class="schermo">
+          <div class="r-meteo" data-r="meteo">
+            <span class="temp">{S.temp}</span>
+            <span class="cielo">{S.cielo}</span>
+            <span class="mm">{S.minmax}</span>
+          </div>
+          <div class="r-radar" data-r="radar" aria-hidden="true"><i></i></div>
+          <span class="r-all" data-r="allerte" aria-hidden="true">!</span>
+          <span class="riga r-sport" data-r="sport">{S.partita}</span>
+          <span class="riga r-clima" data-r="daikin">{S.clima}</span>
+          <span class="riga r-cons" data-r="shelly">{S.consumo}</span>
+          <span class="riga r-luci" data-r="bticino">{S.luci}</span>
+          <span class="nota">{S.nota}</span>
+        </div>
+      </div>
+
+      <div class="gruppo g-casa" role="group" aria-label={X.casaLabel}>
+        <p class="gl" aria-hidden="true">{X.casaLabel}</p>
+        <div class="nodi">
+          {casa.map((n) => (
+            <button type="button" class="nodo casa" aria-pressed="false" data-id={n.id} data-gr="casa"
+              data-spiega={n.spiega} data-track="tablet_node_select" data-p-node={n.id}>{n.nome}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <p class="spiega" id="spiega" aria-live="polite" data-vuoto={X.istruzioni}>{X.istruzioni}</p>
+
+    <noscript>
+      <ul class="elenco">{X.nodi.map((n) => <li>{n.spiega}</li>)}</ul>
+    </noscript>
+  </section>
+
+  <section class="ip" aria-labelledby="ip-tit">
+    <h2 id="ip-tit">{P.titolo}</h2>
+    <p class="sez-testo">{P.testo}</p>
+
+    <div class="temi" role="radiogroup" aria-label={P.temiLabel}>
+      {P.temi.map((m, i) => (
+        <label class="tema-ctl">
+          <input type="radio" name="tema" value={m.id} checked={i === 0}
+            data-track="tablet_theme_select" data-p-theme={m.id} />
+          <span>{m.nome}</span>
+        </label>
+      ))}
+    </div>
+    <script type="application/json" id="tema-dati" set:html={JSON.stringify(P.temaSpiega)} />
+    <p class="spiega" id="tema-spiega" aria-live="polite">{P.temaSpiega.sobrio}</p>
+
+    <div class="ipad" aria-hidden="false">
+      <div class="ischermo tema-sobrio" id="ischermo">
+        <div class="carte">
+          <section class="carta c-match" aria-label={Q.partitaK}>
+            <p class="ck"><i class="quad"></i>{Q.partitaK}</p>
+            <p class="grande">{Q.partita}</p>
+            <p class="med">{Q.avversario}</p>
+            <p class="meteo"><svg class="sole" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg>{Q.meteoPartita}</p>
+          </section>
+          <section class="carta c-scuola" aria-label={Q.scuolaK}>
+            <p class="ck"><i class="quad"></i>{Q.scuolaK}</p>
+            <p class="parola">{Q.scuola}</p>
+            <p class="med">{Q.scuolaNota}</p>
+          </section>
+          <section class="carta c-milan" aria-label={Q.milanK}>
+            <p class="ck"><i class="quad"></i>{Q.milanK}</p>
+            <p class="med forte">{Q.milan}</p>
+            <p class="canale">{Q.canale}</p>
+          </section>
+        </div>
+        <div class="mario-deco" aria-hidden="true"><i class="moneta m1"></i><i class="moneta m2"></i><i class="mattoni"></i></div>
+      </div>
+      <span class="home-btn" aria-hidden="true"></span>
+    </div>
+
+    <p class="nota-piccola">{P.nota}</p>
+  </section>
+
+  <p class="nota-piccola privacy">{X.privacyNota}</p>
+</Interna>
+
+<style>
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tb{max-width:960px;margin:24px auto 0}
+  .scena{position:relative;display:grid;grid-template-columns:1fr minmax(300px,380px) 1fr;gap:0 clamp(48px,9vw,110px);align-items:center;padding:20px 0}
+  .fili{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .gruppo,.tablet{position:relative;z-index:1}
+  .gl{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  .nodi{display:grid;gap:12px}
+  .g-fonti .gl{text-align:right}
+  .nodo{min-height:56px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(246,236,220,.55);
+    background:#1f1a16;color:var(--crema);font:600 17px var(--mono);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+  .nodo.casa{border-color:var(--acc)}
+  .nodo:hover{background:#2b231d}
+  .nodo[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#1a120b}
+  .nodo:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  .nodo[aria-pressed="true"]:focus-visible{outline-color:var(--crema)}
+
+  .tablet{background:#1b1b1d;border:2px solid #8d9399;border-radius:22px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .schermo{position:relative;background:#0b0d10;border-radius:10px;aspect-ratio:4/3.2;padding:12px;display:grid;
+    grid-template-columns:1fr 38%;grid-template-rows:auto auto auto auto auto;gap:6px 10px;color:var(--crema);align-content:start}
+  .r-meteo{display:grid;grid-column:1;grid-row:1/3;align-content:start}
+  .temp{font:700 clamp(54px,9vw,78px)/.95 var(--cond);color:#fff}
+  .cielo{font:600 13px var(--mono);letter-spacing:.08em}
+  .mm{font:600 12px var(--mono);color:#c9c2b6}
+  .r-radar{grid-column:2;grid-row:1/3;position:relative;background:#14301f;border:1px solid #2f6b45;border-radius:8px;min-height:70px}
+  .r-radar i{position:absolute;left:58%;top:42%;width:9px;height:9px;border-radius:50%;background:#7dff9a;animation:blip 1.6s ease-in-out infinite}
+  .r-all{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#ffb27e;color:#1a120b;font:700 15px/22px var(--cond);text-align:center;z-index:2}
+  .riga{grid-column:1/3;font:600 13px var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:#14171b;border:1px solid transparent;transition:box-shadow .2s,border-color .2s,background .2s}
+  .r-sport{grid-row:3}.r-clima{grid-row:4}.r-cons{grid-row:5}.r-luci{grid-row:6}
+  .nota{grid-column:1/3;grid-row:7;font:500 11px var(--mono);color:#aab0b5}
+  :global(.on[data-r]){border-color:var(--acc)!important;background:#2a1b10!important;box-shadow:0 0 14px rgba(255,178,126,.65)}
+  .r-meteo:global(.on),.r-radar:global(.on){border-radius:8px}
+  .r-all:global(.on){box-shadow:0 0 0 4px rgba(255,178,126,.5),0 0 16px #ffb27e}
+
+  .spiega{min-height:3.2em;margin:18px auto 0;max-width:60ch;text-align:center;font:600 18px/1.4 var(--mono);color:var(--crema)}
+  .elenco{max-width:60ch;margin:12px auto;padding-left:20px}
+  .privacy{max-width:960px;margin:48px auto 40px}
+  .ip .nota-piccola{text-align:center;margin-top:18px}
+
+  /* fili: percorsi calcolati da JS */
+  .fili :global(path){fill:none;stroke-linecap:round}
+  .fili :global(.base){stroke:rgba(246,236,220,.28);stroke-width:2}
+  .fili :global(.flusso){stroke:#ffb27e;stroke-width:3;stroke-dasharray:6 120;animation:scorri 2.6s linear infinite}
+  .fili :global(.base.sel){stroke:#ffb27e;stroke-width:4}
+  .fili :global(.flusso.sel){stroke:#fff;stroke-width:5}
+  @keyframes scorri{to{stroke-dashoffset:-126}}
+  @keyframes blip{0%,100%{opacity:1}50%{opacity:.2}}
+  :global(html.fermo) .fili :global(.flusso),:global(html.fermo) .r-radar i{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){
+    .fili :global(.flusso),.r-radar i{animation:none}
+    .nodo{transition:none}
+  }
+
+
+  .tb h2,.ip h2{margin:0 0 8px}
+  .sez-testo{max-width:62ch;margin:0 0 18px}
+  .ip{max-width:960px;margin:64px auto 0}
+  .temi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+  .tema-ctl{position:relative}
+  .tema-ctl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .tema-ctl span{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:96px;padding:0 20px;border-radius:999px;
+    border:1.5px solid rgba(246,236,220,.55);background:#1f1a16;color:var(--crema);font:600 16px var(--mono)}
+  .tema-ctl input:checked+span{background:var(--acc);border-color:var(--acc);color:#1a120b}
+  .tema-ctl input:focus-visible+span{outline:3px solid var(--acc);outline-offset:3px}
+  .tema-ctl input:checked:focus-visible+span{outline-color:var(--crema)}
+  .ip .spiega{text-align:left;margin:10px 0 18px;min-height:2.8em;font-size:16px}
+
+  .ipad{position:relative;background:#c9ccd0;border-radius:36px;padding:26px 56px 26px 26px;max-width:880px;margin:0 auto;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .home-btn{position:absolute;right:16px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:2px solid #7d8187;background:#b6b9bd}
+  .ischermo{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:4/3;padding:22px;display:flex;align-items:stretch;background:#111;color:#fff;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif}
+  .carte{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:16px;width:100%}
+  .c-match{grid-row:1/3}
+  .carta{margin:0;padding:18px;border-radius:12px;background:#1c1c1e;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+  .carta p{margin:0}
+  .ck{font:600 13px var(--mono);letter-spacing:.12em;color:#d0d0d0;display:flex;align-items:center;gap:8px}
+  .quad{width:12px;height:12px;display:inline-block;flex:none}
+  .c-match .quad{background:#ffd60a}.c-scuola .quad{background:#4cd964}.c-milan .quad{background:#ff453a}
+  .grande{font:700 clamp(40px,7vw,64px)/1 Inter,'Helvetica Neue',Arial,sans-serif}
+  .med{font-size:clamp(15px,2vw,19px);line-height:1.3}
+  .forte{font-weight:700}
+  .parola{font:800 clamp(48px,8vw,76px)/1 Inter,Arial,sans-serif;color:#4cd964}
+  .meteo{display:flex;align-items:center;gap:8px;font-size:clamp(15px,2vw,19px);color:#8fd3ff}
+  .canale{font-size:15px;color:#d0d0d0}
+  .mario-deco{display:none}
+  .ischermo.cambia{animation:dissolvi .35s ease}
+  @keyframes dissolvi{from{opacity:0}to{opacity:1}}
+
+  /* tema retro: numeri in stile pixel, emulati con mono bold */
+  .ischermo.tema-retro{background:#070b24 repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px);font-family:var(--mono)}
+  .tema-retro .carta{background:#10173f;border:2px solid #5b6bff;border-radius:0;box-shadow:4px 4px 0 #000}
+  .tema-retro .ck{color:#9fd0ff;letter-spacing:.2em}
+  .tema-retro .grande,.tema-retro .parola{font-family:var(--mono);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tema-retro .grande{color:#ffe66d;font-size:clamp(32px,5.6vw,56px)}
+  .tema-retro .parola{color:#7dff9a;font-size:clamp(40px,7vw,72px)}
+  .tema-retro .med,.tema-retro .canale{color:#fff;font-family:var(--mono);font-weight:600}
+  .tema-retro .meteo{color:#9fd0ff;font-family:var(--mono);font-weight:600}
+  .tema-retro .quad{border-radius:0}
+
+  /* tema mario: omaggio originale, solo cielo, mattoni e monete */
+  .ischermo.tema-mario{background:#5c94fc;color:#1a1a2e;padding-bottom:64px}
+  .tema-mario .carta{background:#fff9e6;border:3px solid #1a1a2e;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .tema-mario .ck,.tema-mario .med,.tema-mario .canale{color:#1a1a2e}
+  .tema-mario .grande{color:#1a1a2e}
+  .tema-mario .parola{color:#0a6b1e}
+  .tema-mario .meteo{color:#124a8f}
+  .tema-mario .mario-deco{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+  .mattoni{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:3px solid #5a2a0a;
+    background:
+      linear-gradient(#3a1a06 0 0) 0 21px/100% 3px repeat-x,
+      linear-gradient(90deg,#3a1a06 0 3px,transparent 3px) 0 0/48px 22px repeat-x,
+      linear-gradient(90deg,#3a1a06 0 3px,transparent 3px) 24px 24px/48px 22px repeat-x,
+      #c4682a}
+  .moneta{position:absolute;width:26px;height:26px;border-radius:50%;background:#ffd23f;border:3px solid #b8860b;animation:gira 1.4s linear infinite}
+  .m1{right:7%;top:46%}.m2{right:4%;top:58%;animation-delay:-.7s}
+  @keyframes gira{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.15)}}
+  :global(html.fermo) .moneta{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.moneta{animation:none}.ischermo.cambia{animation:none}}
+
+  @media (max-width:760px){
+    .ipad{border-radius:26px;padding:16px 16px 52px}
+    .home-btn{right:50%;top:auto;bottom:12px;margin:0 -13px 0 0}
+    .ischermo{aspect-ratio:auto;padding:14px}
+    .ischermo.tema-mario{padding-bottom:58px}
+    .carte{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
+    .c-match{grid-row:auto}
+    .ip{margin-top:48px}
+    .tema-ctl span{min-width:88px;padding:0 14px}
+  }
+
+  @media (max-width:760px){
+    .scena{grid-template-columns:1fr;gap:56px 0;padding:8px 0}
+    .g-fonti .gl{text-align:left}
+    .g-casa{display:flex;flex-direction:column}
+    .g-casa .gl{order:2;margin:10px 0 0}
+    .g-fonti .nodi{grid-template-columns:repeat(4,1fr);gap:8px}
+    .g-casa .nodi{grid-template-columns:repeat(3,1fr);gap:8px}
+    .nodo{padding:0 4px;font-size:14px;min-height:48px}
+    .tablet{padding:10px}
+    .schermo{padding:10px}
+    .riga{font-size:13px}
+  }
+</style>
+
+<script>
+  import { track } from '../lib/track';
+  const scena = document.getElementById('scena') as HTMLElement;
+  const svg = scena.querySelector('.fili') as SVGSVGElement;
+  const tablet = scena.querySelector('.tablet') as HTMLElement;
+  const out = document.getElementById('spiega') as HTMLElement;
+  const nodi = [...scena.querySelectorAll<HTMLButtonElement>('.nodo')];
+  const NS = 'http://www.w3.org/2000/svg';
+  let sel: string | null = null;
+  const fili = new Map<string, SVGPathElement[]>();
+
+  // Costruisce una coppia di percorsi (base + flusso animato) per ogni nodo
+  nodi.forEach((n, i) => {
+    const base = document.createElementNS(NS, 'path');
+    const flu = document.createElementNS(NS, 'path');
+    base.setAttribute('class', 'base');
+    flu.setAttribute('class', 'flusso');
+    flu.style.animationDelay = `-${(i * 0.37).toFixed(2)}s`;
+    flu.style.animationDuration = `${(2.1 + (i % 4) * 0.4).toFixed(1)}s`;
+    svg.append(base, flu);
+    fili.set(n.dataset.id!, [base, flu]);
+  });
+
+  // Ricalcola i tracciati in base alle posizioni reali degli elementi
+  function disegna() {
+    const o = scena.getBoundingClientRect();
+    const T = tablet.getBoundingClientRect();
+    const verticale = matchMedia('(max-width:760px)').matches;
+    ['fonti', 'casa'].forEach((gr) => {
+      const g = nodi.filter((n) => n.dataset.gr === gr);
+      g.forEach((n, i) => {
+        const r = n.getBoundingClientRect();
+        // punto di arrivo distribuito lungo il bordo del tablet
+        const f = 0.2 + (0.6 * (g.length === 1 ? 0.5 : i / (g.length - 1)));
+        let d: string;
+        if (verticale) {
+          const x1 = r.left + r.width / 2 - o.left;
+          const x2 = T.left - o.left + T.width * f;
+          const y1 = gr === 'fonti' ? r.bottom - o.top : r.top - o.top;
+          const y2 = gr === 'fonti' ? T.top - o.top : T.bottom - o.top;
+          const m = (y1 + y2) / 2;
+          d = `M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`;
+        } else {
+          const y1 = r.top + r.height / 2 - o.top;
+          const y2 = T.top - o.top + T.height * f;
+          const x1 = gr === 'fonti' ? r.right - o.left : r.left - o.left;
+          const x2 = gr === 'fonti' ? T.left - o.left : T.right - o.left;
+          const m = (x1 + x2) / 2;
+          d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`;
+        }
+        fili.get(n.dataset.id!)!.forEach((p) => p.setAttribute('d', d));
+      });
+    });
+  }
+
+  // Seleziona un nodo: evidenzia filo, riga sullo schermo e testo spiegazione
+  function seleziona(id: string) {
+    sel = id;
+    nodi.forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.id === id)));
+    fili.forEach((ps, k) => ps.forEach((p) => p.classList.toggle('sel', k === id)));
+    scena.querySelectorAll('[data-r]').forEach((e) => e.classList.toggle('on', (e as HTMLElement).dataset.r === id));
+    const n = nodi.find((x) => x.dataset.id === id)!;
+    out.textContent = n.dataset.spiega ?? '';
+  }
+
+  nodi.forEach((n) => {
+    n.addEventListener('click', () => seleziona(n.dataset.id!));
+    n.addEventListener('focus', () => {
+      if (sel === n.dataset.id) return;
+      seleziona(n.dataset.id!);
+      // il click è già tracciato da data-track: qui solo la tastiera
+      if (n.matches(':focus-visible')) track('tablet_node_select', { node: n.dataset.id });
+    });
+  });
+
+
+  // Selettore tema dell'iPad: cambia classe sullo schermo con dissolvenza
+  const isc = document.getElementById('ischermo') as HTMLElement;
+  const ts = document.getElementById('tema-spiega') as HTMLElement;
+  const spieghe = JSON.parse(document.getElementById('tema-dati')!.textContent!) as Record<string, string>;
+  document.querySelectorAll<HTMLInputElement>('input[name=tema]').forEach((r) =>
+    r.addEventListener('change', () => {
+      isc.className = 'ischermo tema-' + r.value;
+      isc.classList.remove('cambia'); void isc.offsetWidth; isc.classList.add('cambia');
+      ts.textContent = spieghe[r.value];
+    }));
+  new ResizeObserver(disegna).observe(scena);
+  window.addEventListener('resize', disegna);
+  document.fonts?.ready.then(disegna);
+  disegna();
+</script>

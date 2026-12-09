@@ -1,0 +1,63 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { SITO, LINK } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), P = T.pappa;
+const path = '/side-gigs/zio-oreste/e-ora-della-pappa/';
+const libro = { '@context': 'https://schema.org', '@type': 'Book', name: "È ora della pappa! It's time to eat!", alternateName: "It's time to eat!", author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: ['it', 'en'], bookFormat: ['https://schema.org/Paperback', 'https://schema.org/EBook'], audience: { '@type': 'PeopleAudience', suggestedMinAge: 0, suggestedMaxAge: 3 }, description: P.description, url: SITO + percorso(lang, path), image: SITO + '/og/pappa.jpg', sameAs: LINK.amazon(LINK.pappaAsin) };
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: P.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Interna lang={lang} path={path} title={P.title} description={P.description} og="/og/pappa.jpg" ogType="book"
+  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste', '/side-gigs/zio-oreste/'], [P.briciola]]} schema={[libro, faq]}>
+  <div class="hero-int">
+    <div>
+      <div class="k">{P.k}</div>
+      <h1>{P.titolo} <span lang="en">{P.titoloAlt}</span></h1>
+      <p class="lead">{P.lead}</p>
+      <div class="cta">
+        <a class="btn" href={LINK.amazon(LINK.pappaAsin)} target="_blank" rel="noopener" data-book="pappa">{P.amazon} <span class="sr">{T.comune.nuovaScheda}</span></a>
+        <a class="btn sec" href="#dentro">{P.dentroCta}</a>
+      </div>
+    </div>
+    <div class="copertina" role="img" aria-label={P.copertinaAlt}><div><p>È ora della pappa!</p><small>{P.copertinaLingue}</small></div></div>
+  </div>
+  <section id="dentro" aria-labelledby="dentro-t">
+    <h2 id="dentro-t">{P.dentroTitolo}</h2>
+    <div class="griglia">{P.dentro.map((d) => <div class="box glass"><b>{d.n}</b>{d.t}</div>)}</div>
+  </section>
+  <section aria-labelledby="come-t">
+    <h2 id="come-t">{P.comeTitolo}</h2>
+    <div class="esempio glass">
+      <div><h3>{P.come1Titolo}</h3><p>{P.come1Testo}</p></div>
+      <div><h3>{P.come2Titolo}</h3><p>{P.come2Testo}</p><p class="pron" set:html={P.pronuncia} /></div>
+    </div>
+    <figure class="esempio glass fila">
+      <blockquote lang="it"><p set:html={P.filastroccaIt} /></blockquote>
+      <blockquote lang="en"><p set:html={P.filastroccaEn} /></blockquote>
+      <figcaption class="pron">{P.filastroccaNota}</figcaption>
+    </figure>
+  </section>
+  <section class="faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">{P.faqTitolo}</h2>
+    {P.faq.map((f) => <details class="glass"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+  <section>
+    <div class="altri glass">
+      <div><div class="k">{P.altriK}</div><p>{P.altriTesto}</p></div>
+      <a class="btn sec" href={percorso(lang, '/side-gigs/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{P.altriCta}</a>
+    </div>
+  </section>
+</Interna>
+<style>
+.copertina{aspect-ratio:3/4;border-radius:22px;display:grid;place-items:center;padding:28px;text-align:center;background:linear-gradient(160deg,#ffe7c2,#f7d39d);max-width:420px;width:100%;justify-self:center}
+.copertina p{margin:0;color:#2a1d10;font:400 42px/1 var(--serif)}.copertina small{display:block;color:#5a4128;font:600 13px var(--mono);letter-spacing:.14em;margin-top:14px}
+.esempio{border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.esempio h3{margin:0 0 8px;font:400 34px var(--serif)}
+.esempio p{margin:0}.esempio p+p{margin-top:10px}
+.fila{margin:16px 0 0}.fila blockquote{margin:0}.fila blockquote p{font:400 24px/1.35 var(--serif)}
+.fila figcaption{grid-column:1/-1}
+.pron{font:600 13px var(--mono);color:var(--acc)}
+@media (max-width:760px){.esempio{grid-template-columns:1fr}.copertina{max-width:320px}}
+</style>

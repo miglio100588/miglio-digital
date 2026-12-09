@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgettoCard from '../components/ProgettoCard.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { LINK, SITO, telegramPrecompilato } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), H = T.home, C = T.comune;
+const altra: Lang = lang === 'it' ? 'en' : 'it';
+const dati = { lang, tappe: H.tappe, lcdAcceso: H.lcdAcceso, lcdSpento: H.lcdSpento, pausa: C.pausa, riprendi: C.riprendi };
+const persona = {
+  '@context': 'https://schema.org', '@type': 'Person', '@id': SITO + '/#alberto',
+  name: 'Alberto Migliorini', url: SITO + percorso(lang, '/'), jobTitle: 'Product Owner',
+  description: H.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Rovigo', addressCountry: 'IT' },
+  sameAs: [LINK.linkedin, LINK.github],
+  knowsAbout: ['Product management', 'Scrum', 'Product discovery', 'Lean', 'Open Banking', 'Internet banking', 'Artificial intelligence', 'Web analytics'],
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Professional Scrum Product Owner I (PSPO I)', recognizedBy: { '@type': 'Organization', name: 'Scrum.org' } },
+};
+const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'miglio.digital', url: SITO + '/', inLanguage: [lang], author: { '@id': SITO + '/#alberto' } };
+const progetti = ['pappa', 'ideagrafica', 'tablet', 'alluvione', 'epoi'] as const;
+---
+<Base lang={lang} path="/" title={H.title} description={H.description} schema={[persona, sito]} bodyClass="home" footerWatermark>
+<link slot="head" rel="preload" href="/fonts/InstrumentSerif-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<a class="salta" href="#percorso" data-track="skip_link">{H.saltaPercorso}</a>
+<canvas id="mondo" aria-hidden="true"></canvas>
+<nav class="top glass" aria-label={C.menu}>
+  <a class="logo" href={percorso(lang, '/')}>miglio<b>.</b>digital</a>
+  <a class="voce" href="#percorso">{H.navPercorso}</a><a class="voce" href="#officina">{H.navOfficina}</a><a class="voce" href="#chi">{H.navContatti}</a>
+  <button type="button" id="pausa" class="pausa" aria-pressed="false" aria-label={C.pausa} data-notrack>❚❚</button>
+  {lang === 'it'
+    ? <><span class="lg on" aria-current="true">IT</span><a class="lg" href="/en/" hreflang="en" lang="en" data-track="language_switch" data-p-to="en">EN<span class="sr"> – English</span></a></>
+    : <><a class="lg" href="/" hreflang="it" lang="it" data-track="language_switch" data-p-to="it">IT<span class="sr"> – Italiano</span></a><span class="lg on" aria-current="true">EN</span></>}
+</nav>
+<div class="hud glass" id="hud" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#cr)" stroke-width="4"/><g id="hudTk"></g><line id="hudAgo" x1="60" y1="60" x2="60" y2="22" stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="rgba(255,255,255,.8)"/><text class="v" id="hudV" x="60" y="88" text-anchor="middle">0</text><text class="u" x="60" y="100" text-anchor="middle">{H.hudUnita}</text></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d9399"/><stop offset=".55" stop-color="#f4f6f8"/><stop offset=".8" stop-color="#5c6268"/><stop offset="1" stop-color="#d9dde1"/></linearGradient></defs></svg>
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <div class="quadro glass" id="quadro">
+      <div class="dial" id="dA" aria-hidden="true"></div>
+      <div class="centro">
+        <div class="kk">{H.luogo}</div>
+        <h1>Alberto <em>Migliorini</em></h1>
+        <p>{H.sottotitolo}</p>
+        <div class="lcd glass scuro" id="lcd" role="status" aria-live="polite">{H.lcdSpento}</div>
+      </div>
+      <div class="dial" id="dB" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="interr" id="key" role="switch" aria-checked="false" aria-label={H.chiave} data-notrack>
+      <span class="placca glass scuro">
+        <span class="spia"></span>
+        <i class="vite v1"></i><i class="vite v2"></i><i class="vite v3"></i><i class="vite v4"></i>
+        <span class="inc su">ON</span><span class="inc giu">OFF</span>
+        <span class="ombra" id="ombra"></span><span class="ghiera"></span><span class="dado"></span>
+        <span class="leva" id="leva"><span class="stelo"></span><span class="pomo"></span></span>
+      </span>
+      <span class="targa">{H.targa}</span>
+    </button>
+    <div class="scendi glass scuro" aria-hidden="true">{H.scendi}</div>
+  </div>
+</section>
+<section id="percorso" tabindex="-1" aria-labelledby="percorso-t">
+  <div class="p-sticky">
+    <div class="p-tit glass" id="pTit"><div class="kk acc">{H.percorsoK}</div>
+      <h2 id="percorso-t" set:html={H.percorsoTitolo} />
+      <p>{H.percorsoTesto}</p></div>
+  </div>
+  <ol class="sr" id="lista">{H.tappe.map((x) => <li>{x.anno} — {x.luogo}: {x.testo}</li>)}</ol>
+</section>
+<section id="officina" aria-labelledby="officina-t">
+  <div class="off-intro"><div class="box-o glass"><div class="kk acc">{H.officinaK}</div>
+    <h2 id="officina-t" set:html={H.officinaTitolo} />
+    <p>{H.officinaTesto}</p>
+    <p class="tutti"><a class="vai glass" href={percorso(lang, '/side-gigs/')}>{H.tuttiProgetti}</a></p></div></div>
+  <div class="pin" id="pin"><div class="track" id="track">
+    {progetti.map((id) => <ProgettoCard lang={lang} id={id} />)}
+  </div><div class="barra" aria-hidden="true"><i id="barra"></i></div></div>
+</section>
+<section id="chi" aria-labelledby="chi-t"><div class="chi glass">
+  <div><h2 id="chi-t" set:html={H.chiTitolo} />
+    <p>{H.chiTesto}</p>
+    <ul class="chips">{H.chips.map((c) => <li>{c}</li>)}</ul></div>
+  <div class="contatti">
+    <a class="glass" href={telegramPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.telegram} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
+    <a class="glass" href={LINK.linkedin} target="_blank" rel="noopener">{T.contatti.linkedin} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
+    <a class="glass" href={LINK.github} target="_blank" rel="noopener">{T.contatti.github} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a>
+  </div>
+</div></section>
+</main>
+<div id="cartelli" aria-hidden="true"></div>
+<script type="application/json" id="dati-home" set:html={JSON.stringify(dati)} />
+</Base>
+
+<script>import '../scripts/home';</script>
+
+<style is:global>
+body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2a2a1c 52%,#1a1712 100%) fixed #1a1712;font-size:16px;line-height:1.55}
+#mondo{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity .8s}
+#mondo.pronto{opacity:1}
+.home main{position:relative;z-index:2}
+.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:999px;max-width:calc(100vw - 24px)}
+.top .logo{font:700 18px var(--cond);letter-spacing:.05em;text-transform:uppercase;padding:0 12px 0 10px;white-space:nowrap;color:var(--crema);text-decoration:none}.top .logo b{color:var(--acc)}
+.top .voce,.top button,.top .lg{font:500 14px Inter,sans-serif;color:var(--crema);text-decoration:none;padding:7px 13px;border-radius:999px;background:none;border:0;cursor:pointer;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center}
+.top .voce:hover,.top button:hover,.top a.lg:hover{background:rgba(255,255,255,.16)}
+.top .lg.on{background:rgba(255,255,255,.85);color:#1a1712}
+.top .pausa{font-size:13px;padding:7px 11px}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:90px 16px 40px}
+.hero-in{width:100%;display:grid;place-items:center}
+.quadro{width:min(1040px,100%);border-radius:44px;padding:28px 34px 22px;display:grid;grid-template-columns:1fr .95fr 1fr;align-items:center;gap:18px}
+.dial{aspect-ratio:1;border-radius:50%;position:relative;padding:4px}
+.dial svg{width:100%;height:100%;overflow:visible}
+.num{font:600 15px var(--cond);fill:var(--crema)}.tk{stroke:var(--crema)}.rossa{stroke:#ff4a2a}
+.lab{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.16em}
+.marca{font:italic 400 15px var(--serif);fill:rgba(246,236,220,.55)}
+.ago{stroke:var(--bmw);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,122,42,.9))}
+.centro{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.kk{font:600 12px var(--mono);letter-spacing:.2em;color:var(--crema)}.kk.acc{color:var(--acc)}
+.centro h1{font:700 clamp(34px,4.6vw,62px)/.9 var(--cond);text-transform:uppercase;margin:0;letter-spacing:.01em;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.centro h1 em,.p-tit h2 em,.chi h2 em{font:italic 400 1.05em var(--serif);text-transform:none;color:#fff}
+.centro p{margin:0;font-size:15px;color:var(--crema)}
+.lcd{border-radius:14px;padding:8px 14px;font:600 13px var(--mono);letter-spacing:.12em;color:var(--acc);text-shadow:0 0 8px rgba(255,122,42,.5);min-width:210px}
+.interr{margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.interr:focus-visible{outline:0}.interr:focus-visible .placca{outline:2px solid var(--bmw);outline-offset:4px}
+.placca{width:132px;height:196px;border-radius:24px;display:block;position:relative}
+.vite{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb3b9 45%,#4b5056);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.vite::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.4px;margin-top:-.7px;background:rgba(40,44,48,.8);transform:rotate(var(--r,30deg))}
+.v1{left:12px;top:12px}.v2{right:12px;top:12px;--r:-50deg}.v3{left:12px;bottom:12px;--r:80deg}.v4{right:12px;bottom:12px;--r:10deg}
+.inc{position:absolute;left:13px;font:600 11px var(--mono);letter-spacing:.18em;color:#e9dcc8;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
+.inc.su{top:40px}.inc.giu{bottom:40px}
+.interr[aria-checked=true] .inc.su{color:#ffd9b0;text-shadow:0 0 10px rgba(255,150,60,.8)}
+.ghiera{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:repeating-conic-gradient(#e6e9ec 0 5deg,#757a80 5deg 10deg);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.4)}
+.dado{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffffff,#d5d9dd 22%,#868b92 55%,#e9ecef 72%,#555a60);box-shadow:inset 0 -2px 4px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5)}
+.ombra{position:absolute;left:50%;top:50%;width:22px;height:70px;margin-left:-6px;border-radius:12px;background:rgba(0,0,0,.45);filter:blur(5px);transform-origin:50% 0;transform:skewX(-14deg) scaleY(.9)}
+.leva{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.stelo{position:absolute;left:-7px;bottom:0;width:14px;height:64px;background:var(--cromo);clip-path:polygon(28% 100%,72% 100%,100% 0,0 0);border-radius:2px}
+.pomo{position:absolute;left:-13px;bottom:52px;width:26px;height:34px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(60% 40% at 50% 22%,rgba(255,255,255,.95),transparent 70%),var(--cromo);box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
+.spia{position:absolute;left:50%;top:-34px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.9) 0 8%,#ffb978 18%,#c8510f 58%,#4a1604 100%);box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 3px 6px rgba(0,0,0,.5);filter:saturate(.5) brightness(.55);transition:filter .25s,box-shadow .25s}
+.interr[aria-checked=false] .spia{animation:invito 1.6s ease-in-out 3}
+@keyframes invito{50%{filter:saturate(.8) brightness(.85)}}
+.interr[aria-checked=true] .spia{filter:none;box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 0 22px 8px rgba(255,140,40,.75)}
+.targa{font:600 11px var(--mono);letter-spacing:.34em;color:var(--crema);padding:5px 12px 5px 16px;border-radius:6px;background:linear-gradient(#2b2723,#191613);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.2em;color:var(--crema)}
+#percorso{height:1150vh;position:relative}
+#percorso:focus{outline:0}
+.p-sticky{position:sticky;top:0;height:100vh;pointer-events:none}
+.p-tit{position:absolute;left:5vw;top:18vh;max-width:440px;border-radius:26px;padding:22px 24px;pointer-events:auto}
+.p-tit h2{font:700 clamp(36px,4.6vw,58px)/.92 var(--cond);text-transform:uppercase;margin:6px 0}
+.p-tit p{margin:0;font-size:15px;color:var(--crema)}
+.cart{position:fixed;left:0;top:0;z-index:5;width:330px;border-radius:20px;padding:14px 18px 12px;opacity:0;will-change:transform,opacity;pointer-events:none;transform-origin:0 0}
+.cart .a{display:flex;align-items:baseline;gap:10px;font:700 44px/1 var(--cond);color:#fff}
+.cart .a small{font:600 11px var(--mono);letter-spacing:.16em;color:var(--acc);padding:3px 7px;border:1px solid rgba(255,178,126,.7);border-radius:4px}
+.cart .l{font:700 18px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.cart .t{font:500 14px/1.45 Inter,sans-serif;color:var(--crema);margin-top:4px}
+#officina{position:relative}
+.off-intro{max-width:1120px;margin:0 auto;padding:16vh 16px 4vh}
+.box-o{border-radius:28px;padding:26px 28px;max-width:720px}
+.off-intro h2{font:400 clamp(40px,6vw,80px)/1 var(--serif);margin:8px 0}
+.off-intro h2 em{font-style:italic}
+.off-intro p{margin:0;color:var(--crema)}
+.off-intro .tutti{margin-top:16px}
+.pin{height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;position:relative}
+.track{display:flex;gap:26px;padding:0 6vw;will-change:transform}
+.barra{position:absolute;left:6vw;right:6vw;bottom:5vh;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}.barra i{display:block;height:100%;width:0;border-radius:4px;background:var(--bmw)}
+#chi{padding:14vh 16px}
+.chi{max-width:1000px;margin:0 auto;border-radius:34px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.chi h2{font:700 clamp(34px,4.5vw,56px)/.95 var(--cond);text-transform:uppercase;margin:0 0 12px}
+.chi p{color:var(--crema)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}.chips li{font:600 11px var(--mono);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.contatti{display:flex;flex-direction:column;gap:10px}
+.contatti a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:18px;color:#fff;text-decoration:none;font:600 20px var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.contatti a:hover{background:rgba(255,255,255,.18)}
+.hud{position:fixed;right:18px;bottom:18px;z-index:70;width:120px;height:120px;border-radius:50%;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s;pointer-events:none}
+.hud.on{opacity:1;transform:none}.hud svg{width:100%;height:100%}
+.hud .v{font:700 24px var(--cond);fill:#fff}.hud .u{font:600 8px var(--mono);fill:var(--crema);letter-spacing:.12em}
+.home .piede{padding-bottom:8vh}
+@media (max-width:760px){
+  .top{gap:2px}.top .voce{display:none}.top .logo{font-size:16px}
+  .quadro{grid-template-columns:1fr 1fr;border-radius:30px;padding:18px 14px;gap:10px}.centro{grid-column:1/-1;grid-row:1}
+  .lcd{min-width:0}
+  .placca{width:112px;height:164px}.inc.su{top:32px}.inc.giu{bottom:32px}.inc{left:10px}
+  .p-tit{left:16px;right:16px;top:auto;bottom:14vh;max-width:none;padding:18px}
+  .chi{grid-template-columns:1fr;padding:24px}.cart{width:250px;padding:12px 14px}.cart .a{font-size:34px}
+  .hud{width:72px;height:72px;right:10px;bottom:10px;opacity:0!important}
+  .hud.on{opacity:.9!important}
+  .glass{-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(.6);backdrop-filter:blur(14px) saturate(150%) brightness(.6)}
+  .pz{height:min(76vh,600px)}
+}
+@media (prefers-reduced-motion:reduce){.interr .spia{animation:none!important}}
+.fermo .interr .spia{animation-play-state:paused!important}
+</style>

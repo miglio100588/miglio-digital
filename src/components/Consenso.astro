@@ -1,0 +1,45 @@
+---
+import { t, percorso, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = t(lang).comune.consenso;
+---
+<div class="consenso glass scuro" id="consenso" role="region" aria-labelledby="consenso-t" hidden>
+  <p class="consenso-t" id="consenso-t">{C.titolo}</p>
+  <p class="consenso-p">{C.testo} <a href={percorso(lang, '/privacy/')}>{C.dettagli}</a></p>
+  <div class="consenso-btn">
+    <button type="button" class="scelta" data-consenso="granted" data-track="consent_choice" data-p-choice="granted">{C.accetta}</button>
+    <button type="button" class="scelta" data-consenso="denied" data-track="consent_choice" data-p-choice="denied">{C.rifiuta}</button>
+  </div>
+</div>
+<script>
+const box = document.getElementById('consenso')!;
+const leggi = () => { try { return localStorage.getItem('consenso'); } catch { return null; } };
+if (!leggi()) box.hidden = false;
+
+function cancellaCookieGA() {
+  const host = location.hostname.split('.');
+  const domini = ['', location.hostname, '.' + host.slice(-2).join('.')];
+  for (const c of document.cookie.split(';')) {
+    const n = c.split('=')[0].trim();
+    if (/^_ga/.test(n) || n === '_gid') for (const d of domini)
+      document.cookie = `${n}=; Max-Age=0; path=/${d ? '; domain=' + d : ''}`;
+  }
+}
+
+box.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-consenso]');
+  if (!b) return;
+  const v = b.dataset.consenso as 'granted' | 'denied';
+  try { localStorage.setItem('consenso', v); } catch {}
+  window.gtag?.('consent', 'update', { analytics_storage: v });
+  if (v === 'denied') cancellaCookieGA();
+  box.hidden = true;
+});
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-apri-consenso]')) {
+    box.hidden = false;
+    box.querySelector<HTMLButtonElement>('.scelta')?.focus();
+  }
+});
+</script>

@@ -1,0 +1,22 @@
+name: QA
+on: [push, pull_request]
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: axe (WCAG 2.1 AA) e scroll orizzontale
+        run: |
+          npx astro preview --port 4321 &
+          npx wait-on -t 60000 http://localhost:4321/
+          node qa/axe.mjs http://localhost:4321
+      - name: Link (interni ed esterni)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --root-dir "$(pwd)/dist" --exclude 'linkedin\.com' --exclude 'amazon\.' --exclude 't\.me' --exclude 'googletagmanager' --exclude 'cloudflareinsights' --exclude '^https://miglio\.digital' 'dist/**/*.html'
+          fail: true

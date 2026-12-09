@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miglio.digital/sitemap-index.xml

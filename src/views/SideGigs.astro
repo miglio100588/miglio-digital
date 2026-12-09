@@ -1,0 +1,32 @@
+---
+import Interna from '../layouts/Interna.astro';
+import ProgettoCard from '../components/ProgettoCard.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { SITO } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), S = T.sideGigs;
+const ordine = ['pappa', 'ideagrafica', 'tablet', 'alluvione', 'epoi'] as const;
+const pagine = ['/side-gigs/zio-oreste/e-ora-della-pappa/', '/side-gigs/ideagrafica/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/'];
+const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: (T.progetti as any)[id].titolo, url: SITO + percorso(lang, pagine[i]) })) };
+---
+<Interna lang={lang} path="/side-gigs/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>
+  <div class="hero-int solo">
+    <div><div class="k">{S.k}</div><h1>{S.titolo}</h1><p class="lead">{S.testo}</p></div>
+  </div>
+  <div class="griglia-pz">
+    {ordine.map((id) => <ProgettoCard lang={lang} id={id} titolo="h2" />)}
+  </div>
+</Interna>
+<script>
+import { animaCampi } from '../scripts/campo';
+import { track, quandoVisibile } from '../lib/track';
+animaCampi();
+quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('project_view', { project: (el as HTMLElement).dataset.progetto }), 0.6);
+</script>
+<style is:global>
+.griglia-pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.griglia-pz .pz,.griglia-pz .pz.xl{width:auto;height:auto;min-height:480px}
+.griglia-pz .pz:first-child{grid-column:1/-1}
+@media (max-width:760px){.griglia-pz{grid-template-columns:1fr}.griglia-pz .pz{min-height:0}.griglia-pz .vis{min-height:200px}}
+</style>

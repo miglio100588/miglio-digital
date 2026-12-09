@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang; path: string; title: string; description: string;
+  og?: string; ogType?: string; schema?: object[];
+  /** [nome, path IT] escluso Home; l'ultima voce è la pagina corrente (senza path) */
+  briciole?: [string, string?][];
+  noindex?: boolean;
+}
+const p = Astro.props;
+const T = t(p.lang);
+const altra = p.lang === 'it' ? 'en' : 'it';
+---
+<Base {...p} bodyClass="interna">
+  <a class="salta" href="#contenuto" data-track="skip_link">{T.comune.salta}</a>
+  <header class="testata">
+    <a class="logo" href={percorso(p.lang, '/')} aria-label="miglio.digital, home">miglio<b>.</b>digital</a>
+    <div class="testata-dx">
+      {p.briciole && (
+        <nav class="briciole" aria-label={T.comune.briciole}>
+          <ol>
+            <li><a href={percorso(p.lang, '/')}>{T.comune.home}</a></li>
+            {p.briciole.map(([n, path]) => path
+              ? <li><a href={percorso(p.lang, path)}>{n}</a></li>
+              : <li aria-current="page">{n}</li>)}
+          </ol>
+        </nav>
+      )}
+      <nav class="lingua" aria-label={T.comune.lingua}>
+        {p.lang === 'it'
+          ? <><span aria-current="true" lang="it">IT</span><a href={percorso('en', p.path)} hreflang="en" lang="en" data-track="language_switch" data-p-to="en">EN<span class="sr"> – English</span></a></>
+          : <><a href={p.path} hreflang="it" lang="it" data-track="language_switch" data-p-to="it">IT<span class="sr"> – Italiano</span></a><span aria-current="true" lang="en">EN</span></>}
+      </nav>
+    </div>
+  </header>
+  <main id="contenuto" class="pagina" tabindex="-1">
+    <slot />
+  </main>
+  <slot name="fine" />
+</Base>

@@ -1,0 +1,15 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, type Lang } from '../lib/i18n';
+import { LINK } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), P = T.hp;
+const codice = { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'HP LaserJet P1006 on Linux', codeRepository: LINK.hpRepo, programmingLanguage: 'Shell', license: 'https://opensource.org/licenses/MIT', description: P.description };
+---
+<Interna lang={lang} path="/side-gigs/hp-p1006-linux/" title={P.title} description={P.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], [P.titolo]]} schema={[codice]}>
+  <div class="hero-int solo">
+    <div><div class="k">{P.k}</div><h1>{P.titolo}</h1><p class="lead">{P.lead}</p>
+      <div class="cta"><a class="btn" href={LINK.hpRepo} target="_blank" rel="noopener" data-track="project_click" data-p-project="hp-p1006-linux">{P.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div></div>
+  </div>
+</Interna>
