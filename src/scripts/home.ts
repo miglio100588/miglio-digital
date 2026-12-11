@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track, quandoVisibile } from '../lib/track';
 import { animaCampi } from './campo';
+import { scatto, tic, avviamento, giri, fermaMotore, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (id) => document.getElementById(id);
@@ -31,45 +32,100 @@ const setD = (d, v) => gsap.set(d.g, { rotation: ang(d, v), svgOrigin: '150 150'
 setD(A, 0); setD(B, 0);
 
 /* ================= interruttore a leva anni '60 ================= */
-let acceso = false, toccato = false, actx = null, fermo = ridotto, tFermo = 0;
+/* si trascina (fa resistenza e poi scatta) oppure si clicca; Invio e Spazio funzionano come il clic */
+const OFF = 155, ON = 22;
+let acceso = false, toccato = false, fermo = ridotto, tFermo = 0, gesto = false, motoreVivo = false, tlAvvio = null;
 document.documentElement.classList.toggle('fermo', fermo);
-gsap.set(leva, { rotationX: 155, transformPerspective: 320 });
+gsap.set(leva, { rotationX: OFF, transformPerspective: 320 });
 gsap.set(ombra, { rotationX: 35, skewX: 14, transformPerspective: 320 });
-function clac(on) {
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = actx.currentTime, n = actx.createBuffer(1, actx.sampleRate * 0.05, actx.sampleRate), d = n.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
-    const s = actx.createBufferSource(); s.buffer = n;
-    const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = on ? 2600 : 1900; f.Q.value = 2.5;
-    const g = actx.createGain(); g.gain.value = 0.5; s.connect(f).connect(g).connect(actx.destination); s.start(t);
-    const o = actx.createOscillator(), og = actx.createGain();
-    o.frequency.setValueAtTime(on ? 140 : 110, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.08);
-    og.gain.setValueAtTime(0.25, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-    o.connect(og).connect(actx.destination); o.start(t); o.stop(t + 0.12);
-  } catch (e) {}
+const quadro = $('quadro');
+function posLeva(a) {
+  const k = (OFF - a) / (OFF - ON);
+  gsap.set(leva, { rotationX: a }); gsap.set(ombra, { rotationX: 35 + 125 * k, skewX: 14 - 28 * k });
 }
-function leva_(on) {
+/* porta la leva in posizione; con `preCorsa` fa prima un pezzo lento (la resistenza) e poi scatta. Ritorna quando scatta. */
+function scattaLeva(on, preCorsa = false) {
   key.setAttribute('aria-checked', on);
-  gsap.to(leva, { rotationX: on ? 22 : 155, duration: ridotto ? 0 : 0.42, ease: on ? 'back.out(2.6)' : 'back.out(2)' });
-  gsap.to(ombra, { rotationX: on ? 160 : 35, skewX: on ? -14 : 14, duration: ridotto ? 0 : 0.42, ease: 'power2.out' });
+  const da = gsap.getProperty(leva, 'rotationX'), a = on ? ON : OFF, tl = gsap.timeline();
+  const pre = preCorsa && !ridotto ? 0.13 : 0;
+  if (pre) tl.to(leva, { rotationX: da + (a - da) * 0.22, duration: pre, ease: 'power1.in' });
+  tl.to(leva, { rotationX: a, duration: ridotto ? 0 : 0.26, ease: on ? 'back.out(3.2)' : 'back.out(2.4)' });
+  gsap.to(ombra, { rotationX: on ? 160 : 35, skewX: on ? -14 : 14, duration: ridotto ? 0 : 0.3, delay: pre, ease: 'power2.out' });
+  return pre;
 }
-function accendi(auto = false) {
-  acceso = true; leva_(true);
+function accendi(auto = false, preCorsa = false) {
+  acceso = true; const pre = scattaLeva(true, preCorsa);
+  if (gesto) setTimeout(() => scatto(true), pre * 1000);
   track('ignition_toggle', { state: 'on', auto });
-  const tl = gsap.timeline();
-  if (!ridotto) tl.to(A.g, { rotation: ang(A, 240), duration: 0.9, ease: 'power2.inOut' }).to(B.g, { rotation: ang(B, 8), duration: 0.9, ease: 'power2.inOut' }, 0)
-    .to(A.g, { rotation: ang(A, 0), duration: 0.9, ease: 'power2.inOut' }, 1).to(B.g, { rotation: ang(B, 0.8), duration: 0.9, ease: 'power2.inOut' }, 1);
-  tl.call(() => { lcd.textContent = D.lcdAcceso; hud.classList.add('on'); }, [], ridotto ? 0 : 1.9);
+  tlAvvio?.kill();
+  const R = ridotto, T = 1.45, CR = 0.75; // T: inizio avviamento, CR: durata del motorino
+  const tl = (tlAvvio = gsap.timeline({ delay: pre }));
+  /* la spia si scalda: sfarfalla e poi si accende piano */
+  tl.to(key, { '--luce': 0.4, duration: R ? 0 : 0.06 }, 0).to(key, { '--luce': 0.12, duration: R ? 0 : 0.07 }).to(key, { '--luce': 1, duration: R ? 0 : 0.6, ease: 'power1.in' });
+  if (!R) {
+    lcd.textContent = D.lcdAvvio;
+    /* autotest: le lancette fanno tutta la scala e tornano */
+    tl.to(A.g, { rotation: ang(A, 240), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
+      .to(A.g, { rotation: ang(A, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75).to(B.g, { rotation: ang(B, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75);
+    /* avviamento: il contagiri trema basso mentre gira il motorino */
+    tl.call(() => { if (gesto) avviamento(CR); }, [], T);
+    for (let i = 0; i < 8; i++) tl.to(B.g, { rotation: ang(B, i % 2 ? 0.5 : 0.18), duration: CR / 8, ease: 'sine.inOut' }, T + (i * CR) / 8);
+    /* il motore prende: su di giri, rimbalzo, poi il minimo; il quadro dà un piccolo scossone */
+    tl.to(B.g, { rotation: ang(B, 2.6), duration: 0.2, ease: 'power3.out' }, T + CR)
+      .to(B.g, { rotation: ang(B, 0.9), duration: 1.2, ease: 'elastic.out(1,0.32)' }, T + CR + 0.2)
+      .fromTo(quadro, { y: 0 }, { y: 1.6, duration: 0.045, repeat: 5, yoyo: true, ease: 'none', clearProps: 'transform' }, T + CR);
+  }
+  tl.call(() => { lcd.textContent = D.lcdAcceso; motoreVivo = true; }, [], R ? 0 : T + CR + 0.25);
 }
 function spegni() {
-  acceso = false; leva_(false);
+  acceso = false; motoreVivo = false; scattaLeva(false);
+  if (gesto) scatto(false);
   track('ignition_toggle', { state: 'off', auto: false });
-  gsap.to([A.g, B.g], { rotation: -135, svgOrigin: '150 150', duration: 0.6, ease: 'power2.out' });
+  tlAvvio?.kill(); fermaMotore();
+  gsap.to(key, { '--luce': 0, duration: ridotto ? 0 : 0.35, ease: 'power2.out' });
+  gsap.to([A.g, B.g], { rotation: -135, svgOrigin: '150 150', duration: ridotto ? 0 : 0.9, ease: 'power2.inOut' });
   lcd.textContent = D.lcdSpento; hud.classList.remove('on');
 }
-key.onclick = () => { toccato = true; clac(!acceso); acceso ? spegni() : accendi(false); };
-setTimeout(() => { if (!toccato && !acceso) accendi(true); }, ridotto ? 0 : 3800);
+let presa = null, dopoTrascina = false;
+key.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  presa = { y: e.clientY, mosso: false, passo: 0 };
+  try { key.setPointerCapture(e.pointerId); } catch (_) {}
+});
+key.addEventListener('pointermove', (e) => {
+  if (!presa) return;
+  const dy = presa.y - e.clientY; // verso l'alto = verso ON
+  if (!presa.mosso && Math.abs(dy) < 5) return;
+  presa.mosso = true;
+  const verso = acceso ? -dy : dy, corsa = 60;
+  const quanto = Math.max(0, Math.min(1, verso / corsa)); // quanto ho spinto verso lo scatto
+  if (quanto >= 0.55) { // supera il punto di resistenza: scatta
+    presa = null; dopoTrascina = true; toccato = true; gesto = true;
+    acceso ? spegni() : accendi(false);
+    return;
+  }
+  const cede = Math.pow(quanto / 0.55, 1.7) * 0.3; // la leva cede al massimo del 30%
+  posLeva(acceso ? ON + (OFF - ON) * cede : OFF - (OFF - ON) * cede);
+  const p = Math.floor(cede * 12); if (p > presa.passo) { presa.passo = p; gesto = true; tic(0.4 + cede * 2); }
+});
+const rilascia = () => { if (presa?.mosso) { dopoTrascina = true; scattaLeva(acceso); } presa = null; };
+key.addEventListener('pointerup', rilascia); key.addEventListener('pointercancel', rilascia);
+key.onclick = () => {
+  if (dopoTrascina) { dopoTrascina = false; return; }
+  toccato = true; gesto = true;
+  acceso ? spegni() : accendi(false, true);
+};
+setTimeout(() => { if (!toccato && !acceso) accendi(true); }, ridotto ? 0 : 5000);
+
+/* ================= suono ================= */
+const audio = $('audio');
+const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo()));
+audio.onclick = () => {
+  const v = !suonoAttivo(); impostaSuono(v); mostraSuono(); gesto = true;
+  track('sound_toggle', { state: v ? 'on' : 'off' });
+  if (v && motoreVivo) avviamento(0.3);
+};
+mostraSuono();
 
 /* ================= HUD ================= */
 for (let i = 0; i <= 12; i++) {
@@ -167,8 +223,10 @@ function avanzamento(p) {
   for (const s of [25, 50, 75, 100]) if (p * 100 >= s - 0.5 && !soglie.has(s)) { soglie.add(s); track('journey_progress', { percent: s }); }
 }
 addEventListener('scroll', leggi, { passive: true });
-addEventListener('resize', () => { size(); leggi(); });
-size(); leggi();
+let dimCart = [];
+const misuraCartelli = () => { dimCart = tappe.map((t) => [t.el.offsetWidth, t.el.offsetHeight]); };
+addEventListener('resize', () => { size(); misuraCartelli(); leggi(); });
+size(); misuraCartelli(); leggi();
 
 const X = new Float32Array(400);
 function cielo(img, a, shift) { if (a <= 0 || !img) return; const s = Math.max((W * 1.25) / img.width, (hz + 4) / img.height), dw = img.width * s, dh = img.height * s; let x = (W - dw) / 2 - shift; x = Math.max(W - dw, Math.min(0, x)); cx.globalAlpha = a; cx.drawImage(img, x, hz + 4 - dh, dw, dh); cx.globalAlpha = 1; }
@@ -181,7 +239,7 @@ function airone(t, col) {
   cx.beginPath(); cx.moveTo(-6, -1); cx.quadraticCurveTo(-2, -16 * fl, -10, -26 * fl); cx.quadraticCurveTo(0, -12 * fl, 6, -1); cx.fill(); cx.restore();
 }
 /* qualità adattiva: se un frame costa troppo, si alleggerisce */
-let costo = 0, ultimaDisegno = 0, ultimaNotte = -1;
+let costo = 0, ultimaDisegno = 0, ultimaNotte = -1, ultimoGiri = 0;
 const velo = $('velo');
 function frame(now) {
   requestAnimationFrame(frame);
@@ -190,19 +248,20 @@ function frame(now) {
   const kmh = Math.min(240, Math.round(velS));
   if (hud.classList.contains('on')) { hudV.textContent = kmh; hudAgo.setAttribute('transform', `rotate(${-135 + (270 * kmh) / 240} 60 60)`); }
   hud.classList.toggle('on', acceso && yy < percorso.offsetTop + percorso.offsetHeight - innerHeight * 0.5);
+  if (now - ultimoGiri > 100) { ultimoGiri = now; giri(kmh, motoreVivo && !ridotto && !fermo && yy < percorso.offsetTop + percorso.offsetHeight ? 1 : 0); }
   if (!pronto) return;
   /* fermo: si ridisegna solo se cambia lo scroll */
   const assestato = Math.abs(pT - pS) < 0.00005;
   if (fermo && assestato && !sporco) return;
   if (now - ultimaDisegno < 32) return; // al massimo ~30 fps: metà lavoro, movimento ancora fluido
-  ultimaDisegno = now;
+  const dtf = Math.min(120, now - ultimaDisegno); ultimaDisegno = now;
   if (fermo) now = tFermo; else tFermo = now;
   sporco = false;
   const t0 = performance.now();
-  const k = ridotto ? 1 : 0.06; pS += (pT - pS) * k; const p = Math.min(1, pS);
+  const k = ridotto ? 1 : 1 - Math.pow(0.94, dtf / 16.7); pS += (pT - pS) * k; // stesso inseguimento a qualunque frequenza const p = Math.min(1, pS);
   DRAW = MOB || QUAL ? 120 : 150;
   const posZ = pS * 1600 * SEG; const [cA, cB, cO] = pal(p); const notte = Math.max(0, (p - 0.84) / 0.16), [lift, mul] = luce(p);
-  if (acceso && p < 0.02) { setD(A, kmh); setD(B, 0.8 + kmh / 40); }
+  if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, kmh); setD(B, 0.9 + kmh / 40); }
   const base = Math.floor(posZ / SEG) % NSEG, perc = (posZ % SEG) / SEG;
   let x = 0, dx = -(segs[base].c * perc);
   for (let n = 0; n <= DRAW + 1; n++) { X[n] = x; x += dx; dx += segs[(base + n) % NSEG].c * 1.2; }
@@ -266,18 +325,21 @@ function frame(now) {
   }
   /* vignetta, grana e velo notturno sono nello strato CSS #velo: qui si aggiorna solo la sua opacità */
   const nv = Math.round(notte * 20) / 20; if (nv !== ultimaNotte) { ultimaNotte = nv; velo.style.setProperty('--notte', String(nv)); }
-  /* cartelli in vetro */
-  const curSeg = posZ / SEG;
-  tappe.forEach((t) => {
-    const n = Math.floor(t.s - curSeg); if (n < 1 || n > 110) { t.el.style.opacity = 0; return; }
-    const z = (t.s - base) * SEG - perc * SEG; if (z < 40) { t.el.style.opacity = 0; return; }
-    const sc = (CD / z) * W / 2, y = hz + K / z, cxr = W / 2 + sc * X[n], rw = sc * RW;
-    const s2 = Math.max(MOB ? 0.72 : 0.58, Math.min(MOB ? 1 : 1.3, (rw / RW) * (MOB ? 8 : 5.5))), ew = t.el.offsetWidth * s2, eh = t.el.offsetHeight * s2;
-    let X0 = cxr + rw * 1.35; if (MOB) X0 = Math.max(12, Math.min(W - ew - 12, X0 - ew * 0.3));
-    let Y0 = y - eh - 30 * s2; if (MOB) Y0 = Math.max(70, Y0); // sotto la barra del menu
-    const op = n < 4 ? Math.max(0, (n - 1) / 3) : Math.min(1, (110 - n) / 28);
-    t.el.style.opacity = op; t.el.style.transform = `translate(${X0}px,${Y0}px) scale(${s2})`;
-    if (op > 0.6 && !t.visto) { t.visto = true; track('milestone_view', { year: t.anno, label: t.luogo }); }
+  /* cartelli in vetro: posizione continua lungo la strada, scala per distanza, sempre dentro una zona sicura */
+  const curSeg = posZ / SEG, aperto = Math.min(1, Math.max(0, (p - 0.03) / 0.03)); // niente cartelli finché c'è il titolo
+  tappe.forEach((t, i) => {
+    const n = t.s - curSeg;
+    if (n < 2 || n > 96 || !aperto) { if (t.op !== 0) { t.op = 0; t.el.style.opacity = 0; } t.sopra = false; return; }
+    const ni = Math.floor(n), fr = n - ni, z = n * SEG;
+    const sc = (CD / z) * W / 2, y = hz + K / z, cxr = W / 2 + sc * (X[ni] + (X[ni + 1] - X[ni]) * fr), rw = sc * RW;
+    const q = 1 - (n - 2) / 94, lo = MOB ? 0.82 : 0.74, hi = MOB ? 1 : 1.06, s2 = lo + (hi - lo) * q * q;
+    const [w0, h0] = dimCart[i] || [300, 150], ew = w0 * s2, eh = h0 * s2;
+    let X0 = cxr + rw * 1.35, Y0 = y - eh - 30 * s2;
+    if (MOB) { X0 = Math.max(12, Math.min(W - ew - 12, X0 - ew * 0.3)); Y0 = Math.max(72, Math.min(H - eh - 90, Y0)); }
+    else { X0 = Math.max(W * 0.55, Math.min(W - ew - 120, X0)); Y0 = Math.max(90, Math.min(H - eh - 140, Y0)); }
+    const op = Math.max(0, Math.min(1, (96 - n) / 20, (n - 2) / 6)) * aperto;
+    t.op = op; t.el.style.opacity = op; t.el.style.transform = `translate(${X0.toFixed(1)}px,${Y0.toFixed(1)}px) scale(${s2.toFixed(3)})`;
+    if (op > 0.6 && !t.sopra) { t.sopra = true; if (gesto && !fermo) tinCartello(); if (!t.visto) { t.visto = true; track('milestone_view', { year: t.anno, label: t.luogo }); } }
   });
   pTit.style.opacity = Math.max(0, 1 - (p - 0.01) / 0.04);
   /* qualità adattiva */

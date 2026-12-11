@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), H = T.home, C = T.comune;
 const altra: Lang = lang === 'it' ? 'en' : 'it';
-const dati = { lang, tappe: H.tappe, lcdAcceso: H.lcdAcceso, lcdSpento: H.lcdSpento, pausa: C.pausa, riprendi: C.riprendi };
+const dati = { lang, tappe: H.tappe, lcdAcceso: H.lcdAcceso, lcdAvvio: H.lcdAvvio, lcdSpento: H.lcdSpento, pausa: C.pausa, riprendi: C.riprendi };
 const persona = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': SITO + '/#alberto',
   name: 'Alberto Migliorini', url: SITO + percorso(lang, '/'), jobTitle: 'Product Owner',
@@ -28,6 +28,7 @@ const progetti = ['pappa', 'ideagrafica', 'tablet', 'alluvione', 'epoi'] as cons
 <nav class="top glass" aria-label={C.menu}>
   <a class="logo" href={percorso(lang, '/')}>miglio<b>.</b>digital</a>
   <a class="voce" href="#percorso">{H.navPercorso}</a><a class="voce" href="#officina">{H.navOfficina}</a><a class="voce" href="#chi">{H.navContatti}</a>
+  <button type="button" id="audio" class="pausa audio" aria-pressed="true" aria-label={C.suono} data-notrack><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="muto" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button type="button" id="pausa" class="pausa" aria-pressed="false" aria-label={C.pausa} data-notrack>❚❚</button>
   {lang === 'it'
     ? <><span class="lg on" aria-current="true">IT</span><a class="lg" href="/en/" hreflang="en" lang="en" data-track="language_switch" data-p-to="en">EN<span class="sr"> – English</span></a></>
@@ -146,10 +147,13 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .spia{position:absolute;left:50%;top:-34px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.9) 0 8%,#ffb978 18%,#c8510f 58%,#4a1604 100%);box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 3px 6px rgba(0,0,0,.5);filter:saturate(.5) brightness(.55);transition:filter .25s,box-shadow .25s}
 .interr[aria-checked=false] .spia{animation:invito 1.6s ease-in-out 3}
 @keyframes invito{50%{filter:saturate(.8) brightness(.85)}}
-.interr[aria-checked=true] .spia{filter:none;box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 0 22px 8px rgba(255,140,40,.75)}
+.interr{--luce:0}
+.interr[aria-checked=true] .spia{animation:none;transition:none;filter:saturate(calc(.5 + var(--luce) * .5)) brightness(calc(.55 + var(--luce) * .5));box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 0 calc(22px * var(--luce)) calc(8px * var(--luce)) rgba(255,140,40,calc(.75 * var(--luce)))}
+.placca{touch-action:none;cursor:grab}.placca:active{cursor:grabbing}
+.audio .muto{display:none}.audio[aria-pressed=false] .muto{display:inline}.audio[aria-pressed=false] .onde{display:none}
 .targa{font:600 11px var(--mono);letter-spacing:.34em;color:var(--crema);padding:5px 12px 5px 16px;border-radius:6px;background:linear-gradient(#2b2723,#191613);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.2em;color:var(--crema)}
-#percorso{height:1150vh;position:relative}
+#percorso{height:950vh;position:relative}
 #percorso:focus{outline:0}
 .p-sticky{position:sticky;top:0;height:100vh;pointer-events:none}
 .p-tit{position:absolute;left:5vw;top:18vh;max-width:440px;border-radius:26px;padding:22px 24px;pointer-events:auto}
