@@ -15,7 +15,7 @@ await p.waitForFunction(() => document.getElementById('mondo')?.classList.contai
 await p.waitForTimeout(800);
 await p.screenshot({ path: 'public/og/home.jpg', type: 'jpeg', quality: 82 });
 // libri: l'hero della pagina
-for (const [u, f] of [['/side-gigs/zio-oreste/e-ora-della-pappa/', 'pappa'], ['/side-gigs/zio-oreste/libri-da-colorare/', 'colorare']]) {
+for (const [u, f] of [['/officina/zio-oreste/e-ora-della-pappa/', 'pappa'], ['/officina/zio-oreste/libri-da-colorare/', 'colorare']]) {
   await p.goto(base + u, { waitUntil: 'load' });
   await p.addStyleTag({ content: nasc + '.testata .briciole,.testata .lingua{display:none}.pagina{padding-top:10px}' });
   await p.waitForTimeout(300);

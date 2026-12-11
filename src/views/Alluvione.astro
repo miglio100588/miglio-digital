@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const T = t(lang), F = T.alluvione;
 const video = { '@context': 'https://schema.org', '@type': 'Movie', name: F.titolo, description: F.description, duration: 'PT13M41S', inLanguage: 'it', url: LINK.archivio1951, thumbnailUrl: SITO + '/img/film-alluvione-1951.webp', sameAs: [LINK.film], about: { '@type': 'Event', name: 'Alluvione del Polesine', startDate: '1951-11-14' } };
 ---
-<Interna lang={lang} path="/side-gigs/alluvione-polesine-1951/" title={F.title} description={F.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], [F.titolo]]} schema={[video]}>
+<Interna lang={lang} path="/officina/alluvione-polesine-1951/" title={F.title} description={F.description} briciole={[[T.comune.sideGigs, '/officina/'], [F.titolo]]} schema={[video]}>
   <div class="hero-int">
     <div><div class="k">{F.k}</div><h1>{F.titolo}</h1><p class="lead">{F.lead}</p>
       <div class="cta"><a class="btn" href={LINK.archivio1951} target="_blank" rel="noopener" data-track="project_click" data-p-project="alluvione">{F.cta} <span class="sr">{T.comune.nuovaScheda}</span></a>

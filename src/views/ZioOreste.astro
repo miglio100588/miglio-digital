@@ -6,8 +6,8 @@ const { lang } = Astro.props;
 const T = t(lang), Z = T.zioOreste;
 const L = (p: string) => percorso(lang, p);
 ---
-<Interna lang={lang} path="/side-gigs/zio-oreste/" title={Z.title} description={Z.description}
-  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste']]}
+<Interna lang={lang} path="/officina/zio-oreste/" title={Z.title} description={Z.description}
+  briciole={[[T.comune.sideGigs, '/officina/'], ['Zio Oreste']]}
   schema={[{ '@context': 'https://schema.org', '@type': 'Person', name: 'Zio Oreste', description: Z.testo }]}>
   <div class="hero-int solo">
     <div><div class="k">{Z.k}</div><h1>{Z.titolo}</h1><p class="lead">{Z.testo}</p></div>
@@ -17,13 +17,13 @@ const L = (p: string) => percorso(lang, p);
       <div class="cop-hub pappa-c" aria-hidden="true"><span>È ora della pappa!</span><small>ITALIANO · ENGLISH</small></div>
       <h2>È ora della pappa!</h2>
       <p>{Z.pappaTesto}</p>
-      <a class="btn" href={L('/side-gigs/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{Z.pappaCta}</a>
+      <a class="btn" href={L('/officina/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{Z.pappaCta}</a>
     </article>
     <article class="box glass libro-hub">
       <div class="cop-hub colora-c" aria-hidden="true"><span>Detective delle Tracce</span><small>4-7</small></div>
       <h2>{Z.colorareTitolo}</h2>
       <p>{Z.colorareTesto}</p>
-      <a class="btn" href={L('/side-gigs/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{Z.colorareCta}</a>
+      <a class="btn" href={L('/officina/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{Z.colorareCta}</a>
     </article>
   </section>
 </Interna>

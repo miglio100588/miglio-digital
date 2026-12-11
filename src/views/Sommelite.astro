@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const T = t(lang), S = T.sommelite;
 const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SommElite', about: S.description, url: LINK.sommelite, inLanguage: ['it', 'en'], description: S.description, creator: { '@type': 'Person', name: 'Alberto Migliorini', url: SITO + '/' } };
 ---
-<Interna lang={lang} path="/side-gigs/sommelite/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], ['SommElite']]} schema={[sito]}>
+<Interna lang={lang} path="/officina/sommelite/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs, '/officina/'], ['SommElite']]} schema={[sito]}>
   <div class="hero-int">
     <div><div class="k">{S.k}</div><h1>{S.titolo}</h1><p class="lead">{S.lead}</p>
       <ul class="punti">{S.punti.map((p: string) => <li>{p}</li>)}</ul>

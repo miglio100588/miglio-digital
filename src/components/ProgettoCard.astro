@@ -1,5 +1,5 @@
 ---
-/** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /side-gigs/ (griglia). */
+/** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /officina/ (griglia). */
 import { t, percorso, type Lang } from '../lib/i18n';
 export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
@@ -8,12 +8,12 @@ const P = (t(lang).progetti as any)[id];
 const L = (p: string) => percorso(lang, p);
 const xl = id !== 'ideagrafica' && id !== 'epoi' && id !== 'colorare' && id !== 'sommelite';
 const link: Record<IdProgetto, [string, string][]> = {
-  pappa: [[P.cta, '/side-gigs/zio-oreste/e-ora-della-pappa/']],
-  colorare: [[P.cta, '/side-gigs/zio-oreste/libri-da-colorare/']],
-  ideagrafica: [[P.cta, '/side-gigs/ideagrafica/']],
-  sommelite: [[P.cta, '/side-gigs/sommelite/']],
-  tablet: [[P.cta, '/side-gigs/tablet-di-casa/']],
-  alluvione: [[P.cta, '/side-gigs/alluvione-polesine-1951/']],
+  pappa: [[P.cta, '/officina/zio-oreste/e-ora-della-pappa/']],
+  colorare: [[P.cta, '/officina/zio-oreste/libri-da-colorare/']],
+  ideagrafica: [[P.cta, '/officina/ideagrafica/']],
+  sommelite: [[P.cta, '/officina/sommelite/']],
+  tablet: [[P.cta, '/officina/tablet-di-casa/']],
+  alluvione: [[P.cta, '/officina/alluvione-polesine-1951/']],
   epoi: [],
 };
 ---

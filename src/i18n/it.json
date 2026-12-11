@@ -204,7 +204,7 @@
         {
           "nome": "HP P1006 su Linux",
           "etichetta": "GITHUB",
-          "link": "/side-gigs/hp-p1006-linux/",
+          "link": "/officina/hp-p1006-linux/",
           "progetto": "hp-p1006-linux"
         },
         {
@@ -219,7 +219,7 @@
     }
   },
   "sideGigs": {
-    "title": "L’officina — side gigs e progetti AI di Alberto Migliorini",
+    "title": "L’officina — progetti e side gigs AI di Alberto Migliorini",
     "description": "Libri per bambini, un’app per allenatori, un pannello domestico e un film sull’alluvione del 1951: i progetti costruiti la sera con l’AI.",
     "k": "SIDE GIGS",
     "titolo": "L’officina",
@@ -582,6 +582,6 @@
       "Una carta dei vini che fa margine e una cantina senza bottiglie ferme"
     ],
     "cta": "Scopri SommElite su sommelite.it",
-    "nota": "Il sito sommelite.it l’ho progettato e realizzato io."
+    "nota": "Il sito sommelite.it l’ho progettato insieme a loro e realizzato io."
   }
 }

@@ -5,13 +5,13 @@ import { SITO, LINK } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), C = T.colorare;
-const path = '/side-gigs/zio-oreste/libri-da-colorare/';
+const path = '/officina/zio-oreste/libri-da-colorare/';
 const serie = { '@context': 'https://schema.org', '@type': 'BookSeries', name: 'Detective delle Tracce', author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: 'it', audience: { '@type': 'PeopleAudience', suggestedMinAge: 4, suggestedMaxAge: 7 }, url: SITO + percorso(lang, path), image: SITO + '/og/colorare.jpg',
   hasPart: C.libri.map((l, i) => ({ '@type': 'Book', name: `Detective delle Tracce – ${l.cop}`, ...(i < 2 ? { position: i + 1 } : {}), bookFormat: 'https://schema.org/Paperback', inLanguage: 'it', sameAs: LINK.amazon(l.asin) })) };
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Interna lang={lang} path={path} title={C.title} description={C.description} og="/og/colorare.jpg"
-  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste', '/side-gigs/zio-oreste/'], [C.briciola]]} schema={[serie, faq]}>
+  briciole={[[T.comune.sideGigs, '/officina/'], ['Zio Oreste', '/officina/zio-oreste/'], [C.briciola]]} schema={[serie, faq]}>
   <div class="hero-int solo">
     <div><div class="k">{C.k}</div><h1>{C.titolo}</h1><p class="lead">{C.lead}</p></div>
   </div>
@@ -42,7 +42,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <section>
     <div class="altri glass">
       <div><div class="k">{C.altriK}</div><p>{C.altriTesto}</p></div>
-      <a class="btn sec" href={percorso(lang, '/side-gigs/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{C.altriCta}</a>
+      <a class="btn sec" href={percorso(lang, '/officina/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{C.altriCta}</a>
     </div>
   </section>
 </Interna>

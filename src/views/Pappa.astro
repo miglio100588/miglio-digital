@@ -5,12 +5,12 @@ import { SITO, LINK } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), P = T.pappa;
-const path = '/side-gigs/zio-oreste/e-ora-della-pappa/';
+const path = '/officina/zio-oreste/e-ora-della-pappa/';
 const libro = { '@context': 'https://schema.org', '@type': 'Book', name: "È ora della pappa! It's time to eat!", alternateName: "It's time to eat!", author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: ['it', 'en'], bookFormat: ['https://schema.org/Paperback', 'https://schema.org/EBook'], audience: { '@type': 'PeopleAudience', suggestedMinAge: 0, suggestedMaxAge: 3 }, description: P.description, url: SITO + percorso(lang, path), image: SITO + '/og/pappa.jpg', sameAs: LINK.amazon(LINK.pappaAsin) };
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: P.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Interna lang={lang} path={path} title={P.title} description={P.description} og="/og/pappa.jpg" ogType="book"
-  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste', '/side-gigs/zio-oreste/'], [P.briciola]]} schema={[libro, faq]}>
+  briciole={[[T.comune.sideGigs, '/officina/'], ['Zio Oreste', '/officina/zio-oreste/'], [P.briciola]]} schema={[libro, faq]}>
   <div class="hero-int">
     <div>
       <div class="k">{P.k}</div>
@@ -46,7 +46,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <section>
     <div class="altri glass">
       <div><div class="k">{P.altriK}</div><p>{P.altriTesto}</p></div>
-      <a class="btn sec" href={percorso(lang, '/side-gigs/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{P.altriCta}</a>
+      <a class="btn sec" href={percorso(lang, '/officina/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare">{P.altriCta}</a>
     </div>
   </section>
 </Interna>

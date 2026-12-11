@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const T = t(lang), G = T.ideagrafica;
 const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'IdeaGrafica', url: LINK.ideagrafica, applicationCategory: 'SportsApplication', operatingSystem: 'Web', description: G.description };
 ---
-<Interna lang={lang} path="/side-gigs/ideagrafica/" title={G.title} description={G.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], ['IdeaGrafica']]} schema={[app]}>
+<Interna lang={lang} path="/officina/ideagrafica/" title={G.title} description={G.description} briciole={[[T.comune.sideGigs, '/officina/'], ['IdeaGrafica']]} schema={[app]}>
   <div class="hero-int">
     <div><div class="k">{G.k}</div><h1>{G.titolo}</h1><p class="lead">{G.lead}</p>
       <div class="cta"><a class="btn" href={LINK.ideagrafica} target="_blank" rel="noopener" data-track="project_click" data-p-project="ideagrafica">{G.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div></div>

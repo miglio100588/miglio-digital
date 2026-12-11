@@ -12,7 +12,7 @@ import Consenso from '../components/Consenso.astro';
 
 interface Props {
   lang: Lang;
-  /** path italiano della pagina, es. "/side-gigs/" (serve per canonical e hreflang) */
+  /** path italiano della pagina, es. "/officina/" (serve per canonical e hreflang) */
   path: string;
   title: string;
   description: string;
@@ -29,7 +29,7 @@ const { lang, path, title, description, og = '/og/home.jpg', ogType = 'website',
 const T = t(lang);
 const canonical = SITO + percorso(lang, path);
 const altIt = SITO + path;
-const altEn = SITO + '/en' + path;
+const altEn = SITO + percorso('en', path);
 
 const jsonld = [...schema];
 if (briciole?.length) {

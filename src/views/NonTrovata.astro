@@ -16,7 +16,7 @@ const impronte = [0, 1, 2, 3, 4].map((i) => ({ x: 30 + i * 62, y: 250 + (i % 2 ?
       <h1 set:html={N.titolo} />
       <p class="lead">{N.testo}</p>
       <ul class="indizi">{N.indizi.map((i) => <li>{i}</li>)}</ul>
-      <div class="cta"><a class="btn" href={L('/')}>{N.cta}</a><a class="btn sec" href={L('/side-gigs/')}>{N.cta2}</a></div>
+      <div class="cta"><a class="btn" href={L('/')}>{N.cta}</a><a class="btn sec" href={L('/officina/')}>{N.cta2}</a></div>
     </div>
     <figure class="nf-scena">
       <svg viewBox="0 0 600 300" role="img" aria-label={N.scena}>
@@ -63,7 +63,7 @@ const impronte = [0, 1, 2, 3, 4].map((i) => ({ x: 30 + i * 62, y: 250 + (i % 2 ?
   </div>
   <aside class="altri glass nf-libro">
     <div><div class="k">{N.libroK}</div><p>Detective delle Tracce</p></div>
-    <a class="btn" href={L('/side-gigs/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare" data-track="project_click" data-p-project="libri-da-colorare" data-p-from="404">{N.libro}</a>
+    <a class="btn" href={L('/officina/zio-oreste/libri-da-colorare/')} data-project="libri-da-colorare" data-track="project_click" data-p-project="libri-da-colorare" data-p-from="404">{N.libro}</a>
   </aside>
 </Interna>
 <script>

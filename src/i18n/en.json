@@ -204,7 +204,7 @@
         {
           "nome": "HP P1006 on Linux",
           "etichetta": "GITHUB",
-          "link": "/side-gigs/hp-p1006-linux/",
+          "link": "/officina/hp-p1006-linux/",
           "progetto": "hp-p1006-linux"
         },
         {
@@ -219,7 +219,7 @@
     }
   },
   "sideGigs": {
-    "title": "The workshop — side gigs and AI projects",
+    "title": "The workshop — AI side projects by Alberto Migliorini",
     "description": "Children’s books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
     "k": "SIDE GIGS",
     "titolo": "The workshop",
@@ -582,6 +582,6 @@
       "A wine list that earns its margin and a cellar with no dead stock"
     ],
     "cta": "Discover SommElite at sommelite.it",
-    "nota": "I designed and built the sommelite.it website."
+    "nota": "I designed the sommelite.it website together with them, and built it."
   }
 }

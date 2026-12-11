@@ -7,10 +7,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), S = T.sideGigs;
 const ordine = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'epoi'] as const;
-const pagine = ['/side-gigs/zio-oreste/e-ora-della-pappa/', '/side-gigs/zio-oreste/libri-da-colorare/', '/side-gigs/ideagrafica/', '/side-gigs/sommelite/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/'];
+const pagine = ['/officina/zio-oreste/e-ora-della-pappa/', '/officina/zio-oreste/libri-da-colorare/', '/officina/ideagrafica/', '/officina/sommelite/', '/officina/tablet-di-casa/', '/officina/alluvione-polesine-1951/', '/officina/hp-p1006-linux/'];
 const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: (T.progetti as any)[id].titolo, url: SITO + percorso(lang, pagine[i]) })) };
 ---
-<Interna lang={lang} path="/side-gigs/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>
+<Interna lang={lang} path="/officina/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>
   <div class="hero-int solo">
     <div><div class="k">{S.k}</div><h1>{S.titolo}</h1><p class="lead">{S.testo}</p></div>
   </div>
