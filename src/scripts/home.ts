@@ -375,9 +375,12 @@ quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('proj
 tr.addEventListener('focusin', (e) => {
   const card = e.target.closest('.pz'); if (!card) return;
   const st = ScrollTrigger.getAll().find((s) => s.trigger === $('pin')); if (!st) return;
-  const idx = [...tr.children].indexOf(card), n = tr.children.length;
-  const y = st.start + (st.end - st.start) * (n > 1 ? idx / (n - 1) : 0);
+  /* lo spostamento orizzontale è 1:1 con lo scroll: si centra la card in base alla sua posizione reale (le card hanno larghezze diverse) */
+  const dx = gsap.utils.clamp(0, dist(), card.offsetLeft - (innerWidth - card.offsetWidth) / 2);
+  const y = st.start + dx;
   window.scrollTo({ top: y, behavior: 'instant' });
+  /* il browser, per mostrare il link, fa scorrere di lato i contenitori con overflow nascosto: lo annulliamo, lo spostamento lo fa già la traslazione */
+  for (let el = tr.parentElement; el && el !== document.body; el = el.parentElement) if (el.scrollLeft) el.scrollLeft = 0;
 });
 
 /* ================= pausa ================= */
