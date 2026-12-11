@@ -1,0 +1,21 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, type Lang } from '../lib/i18n';
+import { LINK } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), G = T.ideagrafica;
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'IdeaGrafica', url: LINK.ideagrafica, applicationCategory: 'SportsApplication', operatingSystem: 'Web', description: G.description };
+---
+<Interna lang={lang} path="/side-gigs/ideagrafica/" title={G.title} description={G.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], ['IdeaGrafica']]} schema={[app]}>
+  <div class="hero-int">
+    <div><div class="k">{G.k}</div><h1>{G.titolo}</h1><p class="lead">{G.lead}</p>
+      <div class="cta"><a class="btn" href={LINK.ideagrafica} target="_blank" rel="noopener" data-track="project_click" data-p-project="ideagrafica">{G.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div></div>
+    <div class="vis-big campo" aria-hidden="true"><svg viewBox="0 0 300 160" focusable="false"><rect x="10" y="10" width="280" height="140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" rx="3"/><line x1="150" y1="10" x2="150" y2="150" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="150" cy="80" r="22" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path class="schema" d="M40,120 C90,30 150,130 200,60 S270,90 260,40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><circle class="g1" cx="40" cy="120" r="8" fill="#fff" stroke="#c62828" stroke-width="3"/><circle class="g2" cx="200" cy="60" r="8" fill="#fff" stroke="#1565c0" stroke-width="3"/></svg></div>
+  </div>
+</Interna>
+<script>import { animaCampi } from '../scripts/campo'; animaCampi();</script>
+<style>
+.vis-big{border-radius:22px;aspect-ratio:300/160;background:linear-gradient(#3c8a3f,#2e7d32);border:1px solid rgba(255,255,255,.25);overflow:hidden}
+.vis-big svg{width:100%;height:100%;display:block}
+</style>

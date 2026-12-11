@@ -1,3 +1,14 @@
 # Private source material — never publish
 *.mhtml
 *.pdf
+v2/
+lancio/
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.wrangler/
+.lighthouseci/
+qa-report/
+*.log

@@ -1,0 +1,58 @@
+---
+import Interna from '../layouts/Interna.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { SITO, LINK } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), C = T.colorare;
+const path = '/side-gigs/zio-oreste/libri-da-colorare/';
+const serie = { '@context': 'https://schema.org', '@type': 'BookSeries', name: 'Detective delle Tracce', author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: 'it', audience: { '@type': 'PeopleAudience', suggestedMinAge: 4, suggestedMaxAge: 7 }, url: SITO + percorso(lang, path), image: SITO + '/og/colorare.jpg',
+  hasPart: C.libri.map((l, i) => ({ '@type': 'Book', name: `Detective delle Tracce – ${l.cop}`, ...(i < 2 ? { position: i + 1 } : {}), bookFormat: 'https://schema.org/Paperback', inLanguage: 'it', sameAs: LINK.amazon(l.asin) })) };
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Interna lang={lang} path={path} title={C.title} description={C.description} og="/og/colorare.jpg"
+  briciole={[[T.comune.sideGigs, '/side-gigs/'], ['Zio Oreste', '/side-gigs/zio-oreste/'], [C.briciola]]} schema={[serie, faq]}>
+  <div class="hero-int solo">
+    <div><div class="k">{C.k}</div><h1>{C.titolo}</h1><p class="lead">{C.lead}</p></div>
+  </div>
+  <section aria-labelledby="passi-t">
+    <h2 id="passi-t">{C.passiTitolo}</h2>
+    <ol class="passi">{C.passi.map((p) => <li class="glass"><b>{p.b}</b>{p.t}</li>)}</ol>
+  </section>
+  <section aria-labelledby="libri-t">
+    <h2 id="libri-t">{C.libriTitolo}</h2>
+    <div class="libri">
+      {C.libri.map((l) => (
+        <article class:list={['libro glass', l.id]}>
+          <div class="cop" aria-hidden="true">{l.cop}</div>
+          <h3>{l.titolo}</h3><p>{l.testo}</p>
+          <a class="btn" href={LINK.amazon(l.asin)} target="_blank" rel="noopener" data-book={l.id}>{C.amazon} <span class="sr">{l.cop}, {T.comune.nuovaScheda}</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section aria-labelledby="ogni-t">
+    <h2 id="ogni-t">{C.ogniTitolo}</h2>
+    <div class="griglia">{C.ogni.map((d) => <div class="box glass"><b>{d.n}</b>{d.t}</div>)}</div>
+  </section>
+  <section class="faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">{C.faqTitolo}</h2>
+    {C.faq.map((f) => <details class="glass"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+  <section>
+    <div class="altri glass">
+      <div><div class="k">{C.altriK}</div><p>{C.altriTesto}</p></div>
+      <a class="btn sec" href={percorso(lang, '/side-gigs/zio-oreste/e-ora-della-pappa/')} data-project="pappa">{C.altriCta}</a>
+    </div>
+  </section>
+</Interna>
+<style>
+.libri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.libro{border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.libro .cop{aspect-ratio:3/4;border-radius:14px;display:grid;place-items:center;text-align:center;padding:16px;font:600 28px/1.05 var(--serif);letter-spacing:-.02em}
+.bosco .cop{background:linear-gradient(160deg,#cfe3c0,#8fb87a);color:#16240f}.savana .cop{background:linear-gradient(160deg,#ffe0a3,#e8a95c);color:#3a2208}.doppio .cop{background:linear-gradient(135deg,#cfe3c0 50%,#ffe0a3 50%);color:#1a1a10}
+.libro h3{margin:0;font:700 24px/1.1 var(--cond);letter-spacing:-.02em}.libro p{margin:0}.libro .btn{align-self:flex-start;margin-top:auto}
+.passi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.passi li{border-radius:18px;padding:18px}.passi b{display:block;font:700 26px var(--cond);color:#fff;letter-spacing:-.02em}
+@media (max-width:760px){.libri,.passi{grid-template-columns:1fr}}
+</style>

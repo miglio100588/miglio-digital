@@ -1,0 +1,101 @@
+---
+/**
+ * Scheletro comune a tutte le pagine: <head> con SEO, hreflang, schema.org,
+ * Consent Mode v2 + GA4, Cloudflare Web Analytics, banner del consenso e footer.
+ */
+import '../styles/fonts.css';
+import '../styles/base.css';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { SITO, GA_ID, CF_BEACON } from '../lib/site';
+import Footer from '../components/Footer.astro';
+import Consenso from '../components/Consenso.astro';
+
+interface Props {
+  lang: Lang;
+  /** path italiano della pagina, es. "/side-gigs/" (serve per canonical e hreflang) */
+  path: string;
+  title: string;
+  description: string;
+  og?: string;
+  ogType?: string;
+  schema?: object[];
+  /** briciole: [nome, path IT] escluso Home; l'ultima senza path */
+  briciole?: [string, string?][];
+  noindex?: boolean;
+  bodyClass?: string;
+  footerWatermark?: boolean;
+}
+const { lang, path, title, description, og = '/og/home.jpg', ogType = 'website', schema = [], briciole, noindex = false, bodyClass = '', footerWatermark = false } = Astro.props;
+const T = t(lang);
+const canonical = SITO + percorso(lang, path);
+const altIt = SITO + path;
+const altEn = SITO + '/en' + path;
+
+const jsonld = [...schema];
+if (briciole?.length) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [[T.comune.home, '/'], ...briciole].map(([name, p], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      ...(p ? { item: SITO + percorso(lang, p) } : {}),
+    })),
+  });
+}
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{!noindex && <>
+<link rel="alternate" hreflang="it" href={altIt}>
+<link rel="alternate" hreflang="en" href={altEn}>
+<link rel="alternate" hreflang="x-default" href={altIt}>
+</>}
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#16110c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="miglio.digital">
+<meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={SITO + og}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/BricolageGrotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+{jsonld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+<!-- Consent Mode v2: tutto negato finché non si accetta. Con il rifiuto GA4 manda solo ping senza cookie. -->
+<script is:inline define:vars={{ GA_ID }}>
+document.documentElement.classList.replace('no-js','js');
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);
+try{if(localStorage.getItem('consenso')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}
+var cfg={};try{if(/[?&]debug_ga=1/.test(location.search))localStorage.setItem('debug-ga','1');if(localStorage.getItem('debug-ga'))cfg.debug_mode=true}catch(e){}
+gtag('js',new Date());gtag('config',GA_ID,cfg);
+</script>
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+{CF_BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON })}></script>}
+</head>
+<body class={bodyClass}>
+<slot />
+<Footer lang={lang} path={path} watermark={footerWatermark} />
+<Consenso lang={lang} />
+<script>
+import { avviaTracciamento } from '../lib/track';
+avviaTracciamento();
+</script>
+</body>
+</html>

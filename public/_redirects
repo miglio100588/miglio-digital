@@ -1,0 +1,14 @@
+# Vecchio Google Sites (www.miglio.digital) → nuove pagine. www → dominio nudo lo fa una Redirect Rule di Cloudflare.
+/home                 /                  301
+/home/                /                  301
+/il-mio-background    /#percorso         301
+/il-mio-background/   /#percorso         301
+/i-miei-progetti      /side-gigs/        301
+/i-miei-progetti/     /side-gigs/        301
+# Vecchi indirizzi dei riferimenti in .html
+/side-gigs/zio-oreste/e-ora-della-pappa.html   /side-gigs/zio-oreste/e-ora-della-pappa/   301
+/side-gigs/zio-oreste/libri-da-colorare.html   /side-gigs/zio-oreste/libri-da-colorare/   301
+# Scorciatoie
+/en/home              /en/               301
+/libri                /side-gigs/zio-oreste/   301
+/books                /en/side-gigs/zio-oreste/   301
