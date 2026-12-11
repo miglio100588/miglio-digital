@@ -54,60 +54,67 @@
         "s": 110,
         "anno": "2005",
         "tag": "CUSTOMERS",
-        "luogo": "Marina di Venezia",
+        "luogo": "Cashier, Marina di Venezia",
         "testo": "Seven summers at a campsite till, with guests from half of Europe. That's where I learned to put the customer first, in more than one language."
       },
       {
-        "s": 235,
+        "s": 222,
         "anno": "2007",
         "tag": "CODE",
         "luogo": "IT diploma",
         "testo": "Top marks. Maths and computing were already my favourites."
       },
       {
-        "s": 360,
+        "s": 335,
         "anno": "2011",
         "tag": "THESIS",
-        "luogo": "Engineering, Ferrara",
-        "testo": "A hands-on thesis: PCs that set themselves up. Fewer hours lost, fewer errors."
+        "luogo": "IT internship and engineering degree",
+        "testo": "Engineering in Ferrara and a hands-on thesis: PCs that set themselves up. Fewer hours lost, fewer errors."
       },
       {
-        "s": 485,
+        "s": 448,
+        "anno": "2012",
+        "tag": "BANKING",
+        "luogo": "Markets and Products",
+        "testo": "My first desk in a bank: content for the website, home banking, app, ATMs and branch screens."
+      },
+      {
+        "s": 560,
         "anno": "2014",
         "tag": "AUTOMATION",
-        "luogo": "Digital channels",
-        "testo": "If a colleague does it three times, I automate it."
+        "luogo": "Digital Channel Specialist",
+        "testo": "If a colleague does it three times, I automate it. And I gather every channel's numbers into a single dashboard."
       },
       {
-        "s": 610,
+        "s": 672,
         "anno": "2015",
         "tag": "WEB",
-        "luogo": "Websites and analytics",
+        "luogo": "Websites, landing pages and analytics",
         "testo": "I rebuild sites and landing pages. And I set myself a rule: measure first, then decide."
       },
       {
-        "s": 735,
+        "s": 785,
         "anno": "2019",
         "tag": "LAUNCH",
-        "luogo": "Internet banking",
-        "testo": "New internet banking, new app. And phone payments, explained to everyone."
+        "luogo": "Internet banking and payments",
+        "testo": "New internet banking, new app. And phone payments, explained to the whole sales network."
       },
       {
-        "s": 860,
+        "s": 898,
         "anno": "2021",
-        "tag": "CHANGE",
-        "luogo": "IT analysis",
+        "tag": "MERGER",
+        "luogo": "IT Analyst",
         "testo": "A merger and plenty of processes to redesign. I look up from the code to the whole picture."
       },
       {
-        "s": 985,
+        "s": 1010,
         "anno": "2022",
-        "tag": "TEAM",
-        "luogo": "Product Owner",
-        "testo": "Rethinking an internet bank, together with an international team."
+        "tag": "PRODUCT",
+        "luogo": "Product Owner & Product Manager",
+        "testo": "Rethinking an internet bank with an international team. All in English, sprint after sprint."
       },
       {
-        "s": 1110,
+        "s": 1122,
         "anno": "2024",
         "tag": "PSPO I",
         "luogo": "Certified Product Owner",
@@ -117,8 +124,8 @@
         "s": 1235,
         "anno": "Today",
         "tag": "ALWAYS",
-        "luogo": "Product Owner · Lean agent",
-        "testo": "Internet banking and Lean by day. The workshop by night."
+        "luogo": "Product Owner · Lean Agent",
+        "testo": "Internet banking, APIs and open banking by day, with Lean as the method. The workshop by night."
       }
     ],
     "officinaK": "THE WORKSHOP",

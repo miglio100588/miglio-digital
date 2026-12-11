@@ -54,60 +54,67 @@
         "s": 110,
         "anno": "2005",
         "tag": "CLIENTI",
-        "luogo": "Marina di Venezia",
+        "luogo": "Cassiere, Marina di Venezia",
         "testo": "Sette estati alla cassa di un campeggio, con ospiti da mezza Europa. Lì ho imparato a mettere al centro il cliente, e a farlo in più lingue."
       },
       {
-        "s": 235,
+        "s": 222,
         "anno": "2007",
         "tag": "CODICE",
         "luogo": "Perito informatico",
         "testo": "Diplomato con 100. Matematica e informatica erano già le mie preferite."
       },
       {
-        "s": 360,
+        "s": 335,
         "anno": "2011",
         "tag": "TESI",
-        "luogo": "Ingegneria, Ferrara",
-        "testo": "Una tesi sul campo: PC che si installano da soli. Meno ore perse, meno errori."
+        "luogo": "Stage IT e laurea in Ingegneria",
+        "testo": "Ingegneria a Ferrara e una tesi sul campo: PC che si installano da soli. Meno ore perse, meno errori."
       },
       {
-        "s": 485,
+        "s": 448,
+        "anno": "2012",
+        "tag": "BANCA",
+        "luogo": "Mercati e Prodotti",
+        "testo": "Il primo posto in banca: contenuti per sito, home banking, app, ATM e schermi in filiale."
+      },
+      {
+        "s": 560,
         "anno": "2014",
         "tag": "AUTOMAZIONE",
-        "luogo": "Canali digitali",
-        "testo": "Se un collega ripete un lavoro tre volte, lo automatizzo."
+        "luogo": "Digital Channel Specialist",
+        "testo": "Se un collega ripete un lavoro tre volte, lo automatizzo. E raccolgo i numeri di tutti i canali in un unico cruscotto."
       },
       {
-        "s": 610,
+        "s": 672,
         "anno": "2015",
         "tag": "WEB",
-        "luogo": "Siti e analytics",
+        "luogo": "Siti, landing e analytics",
         "testo": "Rifaccio siti e landing. E mi do una regola: prima misuro, poi decido."
       },
       {
-        "s": 735,
+        "s": 785,
         "anno": "2019",
         "tag": "LANCIO",
-        "luogo": "Internet banking",
-        "testo": "Nuovo internet banking, nuova app. E i pagamenti col telefono, spiegati a tutti."
+        "luogo": "Internet banking e pagamenti",
+        "testo": "Nuovo internet banking, nuova app. E i pagamenti col telefono, spiegati a tutta la rete di vendita."
       },
       {
-        "s": 860,
+        "s": 898,
         "anno": "2021",
-        "tag": "CAMBIO",
-        "luogo": "Analisi IT",
+        "tag": "FUSIONE",
+        "luogo": "IT Analyst",
         "testo": "Una fusione e tanti processi da ridisegnare. Alzo lo sguardo dal codice al quadro intero."
       },
       {
-        "s": 985,
+        "s": 1010,
         "anno": "2022",
-        "tag": "TEAM",
-        "luogo": "Product Owner",
-        "testo": "Un internet banking da ripensare, insieme a un team internazionale."
+        "tag": "PRODOTTO",
+        "luogo": "Product Owner & Product Manager",
+        "testo": "Un internet banking da ripensare con un team internazionale. Tutto in inglese, sprint dopo sprint."
       },
       {
-        "s": 1110,
+        "s": 1122,
         "anno": "2024",
         "tag": "PSPO I",
         "luogo": "Product Owner certificato",
@@ -117,8 +124,8 @@
         "s": 1235,
         "anno": "Oggi",
         "tag": "SEMPRE",
-        "luogo": "Product Owner · Lean agent",
-        "testo": "Di giorno internet banking e Lean. La sera, l'officina."
+        "luogo": "Product Owner · Lean Agent",
+        "testo": "Di giorno internet banking, API e open banking, con il Lean come metodo. La sera, l'officina."
       }
     ],
     "officinaK": "L'OFFICINA",
