@@ -258,7 +258,7 @@ function frame(now) {
   if (fermo) now = tFermo; else tFermo = now;
   sporco = false;
   const t0 = performance.now();
-  const k = ridotto ? 1 : 1 - Math.pow(0.94, dtf / 16.7); pS += (pT - pS) * k; // stesso inseguimento a qualunque frequenza const p = Math.min(1, pS);
+  const k = ridotto ? 1 : 1 - Math.pow(0.94, dtf / 16.7); pS += (pT - pS) * k; const p = Math.min(1, pS); // stesso inseguimento a qualunque frequenza
   DRAW = MOB || QUAL ? 120 : 150;
   const posZ = pS * 1600 * SEG; const [cA, cB, cO] = pal(p); const notte = Math.max(0, (p - 0.84) / 0.16), [lift, mul] = luce(p);
   if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, kmh); setD(B, 0.9 + kmh / 40); }
