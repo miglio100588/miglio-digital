@@ -4,9 +4,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track, quandoVisibile } from '../lib/track';
 import { animaCampi } from './campo';
 import { creaScena } from './scena';
-import { scatto, tic, avviamento, giri, fermaMotore, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
+import { scatto, tic, avviamento, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true }); // la barra degli indirizzi del telefono non deve ricalcolare tutto
 const $ = (id) => document.getElementById(id);
 const D = JSON.parse($('dati-home').textContent);
 const lang = D.lang;
@@ -82,7 +83,7 @@ function spegni() {
   acceso = false; motoreVivo = false; scattaLeva(false);
   if (gesto) scatto(false);
   track('ignition_toggle', { state: 'off', auto: false });
-  tlAvvio?.kill(); fermaMotore();
+  tlAvvio?.kill(); fermaMusica();
   gsap.to(key, { '--luce': 0, duration: ridotto ? 0 : 0.35, ease: 'power2.out' });
   gsap.to([A.g, B.g], { rotation: -135, svgOrigin: '150 150', duration: ridotto ? 0 : 0.9, ease: 'power2.inOut' });
   lcd.textContent = D.lcdSpento; hud.classList.remove('on');
@@ -125,7 +126,6 @@ const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo(
 audio.onclick = () => {
   const v = gesto ? !suonoAttivo() : true; gesto = true; impostaSuono(v); mostraSuono(); if (v) scatto(true);
   track('sound_toggle', { state: v ? 'on' : 'off' });
-  if (v && motoreVivo) avviamento(0.3);
 };
 mostraSuono();
 
@@ -137,17 +137,22 @@ for (let i = 0; i <= 12; i++) {
 let lastY = scrollY, velS = 0;
 
 /* ================= la scena (CSS 3D, vedi scena.ts) ================= */
-let W = innerWidth, H = innerHeight;
-const MOB = () => innerWidth < 760;
+/* altezza stabile: sul telefono la barra degli indirizzi cambia innerHeight a ogni scroll; la scena usa l'altezza «grande» (100lvh) e non si rimisura */
+const sonda = document.createElement('div');
+sonda.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+document.body.appendChild(sonda);
+const altezza = () => Math.max(innerHeight, sonda.offsetHeight || 0);
+let W = innerWidth, H = altezza();
+const MOB = () => W < 760;
 const scena = creaScena(mondo, MOB);
-const NSEG = 1600, PX = 34; // 1600 «segmenti» di viaggio, PX pixel di strada ciascuno
+const NSEG = 1400, PX = 34, ANTICIPO = 30; // l'ultima tappa arriva con la notte, non dopo // 1600 «segmenti» di viaggio, PX pixel di strada ciascuno
 /* tappe: dai contenuti */
 const tappe = D.tappe.map((t) => ({ ...t }));
 tappe.forEach((t) => {
   const el = document.createElement('div'); el.className = 'cart glass';
   el.innerHTML = `<div class="a">${t.anno}<small>${t.tag}</small></div><div class="l"></div><div class="t"></div>`;
   el.querySelector('.l').textContent = t.luogo; el.querySelector('.t').textContent = t.testo;
-  cartelli.appendChild(el); t.el = el; t.visto = false; t.op = -1;
+  cartelli.appendChild(el); t.el = el; t.visto = false; t.op = -1; t.s += ANTICIPO;
 });
 
 /* scorrimento: lo scroll resta nativo, qui si legge solo la posizione */
@@ -170,8 +175,9 @@ function avanzamento(p) {
 addEventListener('scroll', leggi, { passive: true });
 let dimCart = [];
 const misuraCartelli = () => { dimCart = tappe.map((t) => [t.el.offsetWidth, t.el.offsetHeight]); };
-function misuraTutto() { W = innerWidth; H = innerHeight; scena.misura(); misuraCartelli(); misuraPercorso(); leggi(); }
-addEventListener('resize', misuraTutto);
+function misuraTutto() { W = innerWidth; H = altezza(); scena.misura(W, H); misuraCartelli(); misuraPercorso(); leggi(); }
+/* se cambia solo l'altezza su un telefono (barra degli indirizzi) la scena resta ferma: si rilegge solo lo scroll */
+addEventListener('resize', () => { if (innerWidth === W && MOB() && Math.abs(altezza() - H) < 200) { misuraPercorso(); leggi(); } else misuraTutto(); });
 misuraTutto();
 
 let ultimaDisegno = 0, ultimoGiri = 0;
@@ -183,7 +189,7 @@ function frame(now) {
   const nelPercorso = yy < topPerc + altPerc - innerHeight * 0.5;
   if (hud.classList.contains('on')) { hudV.textContent = kmh; hudAgo.setAttribute('transform', `rotate(${-135 + (270 * kmh) / 240} 60 60)`); }
   hud.classList.toggle('on', acceso && nelPercorso);
-  if (now - ultimoGiri > 100) { ultimoGiri = now; giri(kmh, motoreVivo && !ridotto && !fermo && yy < topPerc + altPerc ? 1 : 0); }
+  if (now - ultimoGiri > 100) { ultimoGiri = now; if (motoreVivo && gesto) musica(kmh, fermo || document.hidden ? 0 : 1); }
   /* niente da fare se lo scroll è fermo e la scena ha raggiunto la posizione */
   if (!sporco && Math.abs(pT - pS) < 0.00001) { ultimaDisegno = now; return; }
   const dtf = Math.min(64, now - ultimaDisegno || 16.7); ultimaDisegno = now; sporco = false;
@@ -193,36 +199,46 @@ function frame(now) {
   const p = Math.min(1, pS);
   if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, kmh); setD(B, 0.9 + kmh / 40); }
   scena.aggiorna(p, pS * NSEG * PX, 0);
-  /* cartelli: entrano da lontano accanto alla strada, crescono piano, restano in una zona sicura */
-  const curSeg = pS * NSEG, aperto = Math.min(1, Math.max(0, (p - 0.03) / 0.03)), hz = scena.hz(), mob = W < 760;
+  /* cartelli: uno alla volta. Salgono dall'orizzonte, restano fermi a leggere, poi se ne vanno in alto.
+     Niente ingrandimenti: il testo resta nitido e non «balla» */
+  const curSeg = pS * NSEG, aperto = Math.min(1, Math.max(0, (p - 0.035) / 0.02)), hz = scena.hz(), mob = W < 760;
+  const liscio = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   tappe.forEach((t, i) => {
     const n = t.s - curSeg;
     if (n < 2 || n > 96 || !aperto) { if (t.op !== 0) { t.op = 0; t.el.style.opacity = '0'; } t.sopra = false; return; }
-    const q = 1 - (n - 2) / 94, q2 = q * q, lo = mob ? 0.86 : 0.78, hi = mob ? 1 : 1.06, s2 = lo + (hi - lo) * q2;
-    const [w0, h0] = dimCart[i] || [300, 150], ew = w0 * s2, eh = h0 * s2;
+    const [ew, eh] = dimCart[i] || [300, 150];
+    const dentro = liscio((96 - n) / 22), via = liscio((16 - n) / 14); // 0→1 entrando, 0→1 uscendo
     let X0, Y0;
-    if (mob) { X0 = Math.max(12, Math.min(W - ew - 12, (W - ew) / 2 + W * 0.1 * (q - 0.3))); Y0 = Math.max(72, Math.min(H - eh - 90, hz - eh - 50 + q2 * H * 0.1)); }
-    else { X0 = Math.max(W * 0.55, Math.min(W - ew - 120, W * 0.57 + q2 * W * 0.08)); Y0 = Math.max(90, Math.min(H - eh - 140, hz - eh - 40 + q2 * H * 0.14)); }
-    const op = Math.max(0, Math.min(1, (96 - n) / 20, (n - 2) / 6)) * aperto;
-    t.op = op; t.el.style.opacity = op.toFixed(3); t.el.style.transform = `translate3d(${X0.toFixed(1)}px,${Y0.toFixed(1)}px,0) scale(${s2.toFixed(3)})`;
+    if (mob) { X0 = (W - ew) / 2; Y0 = Math.max(84, hz - eh - 30); }
+    else { X0 = Math.min(W - ew - 120, W * 0.58) + (1 - dentro) * W * -0.02 + via * W * 0.02; Y0 = Math.max(96, Math.min(H - eh - 140, hz - eh - 44)); }
+    Y0 += (1 - dentro) * 46 - via * 40;
+    const op = Math.min(dentro, 1 - via) * aperto;
+    t.op = op; t.el.style.opacity = op.toFixed(3); t.el.style.transform = `translate3d(${Math.round(X0)}px,${Math.round(Y0)}px,0)`;
     if (op > 0.6 && !t.sopra) { t.sopra = true; if (gesto && !fermo) tinCartello(); if (!t.visto) { t.visto = true; track('milestone_view', { year: t.anno, label: t.luogo }); } }
   });
-  pTit.style.opacity = String(Math.max(0, 1 - (p - 0.01) / 0.04));
+  pTit.style.opacity = String(Math.max(0, 1 - (p - 0.005) / 0.025)); // il titolo se ne va prima che arrivi il primo cartello
 }
 requestAnimationFrame(frame);
 
 /* ================= officina ================= */
 const tr = trackEl;
 const dist = () => tr.scrollWidth - innerWidth;
-const skewTo = gsap.quickTo(tr, 'skewX', { duration: 0.5, ease: 'power3' });
-gsap.to(tr, {
-  x: () => -dist(), ease: 'none',
-  scrollTrigger: {
-    trigger: '#pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: ridotto ? true : 1.2, invalidateOnRefresh: true,
-    onUpdate: (s) => { barra.style.width = s.progress * 100 + '%'; if (!ridotto && !fermo) skewTo(gsap.utils.clamp(-6, 6, s.getVelocity() / -300)); },
-  },
+/* sul telefono l'officina è una colonna di card che scorre normale: niente pin (era la causa dei salti) */
+const mmOff = gsap.matchMedia();
+mmOff.add('(min-width: 761px)', () => {
+  const skewTo = gsap.quickTo(tr, 'skewX', { duration: 0.5, ease: 'power3' });
+  gsap.to(tr, {
+    x: () => -dist(), ease: 'none',
+    scrollTrigger: {
+      trigger: '#pin', start: 'top top', end: () => '+=' + dist(), pin: true, anticipatePin: 1, scrub: ridotto ? true : 1.2, invalidateOnRefresh: true,
+      onUpdate: (s) => { barra.style.width = s.progress * 100 + '%'; if (!ridotto && !fermo) skewTo(gsap.utils.clamp(-6, 6, s.getVelocity() / -300)); },
+    },
+  });
+  const fine = () => skewTo(0);
+  ScrollTrigger.addEventListener('scrollEnd', fine);
+  return () => ScrollTrigger.removeEventListener('scrollEnd', fine);
 });
-ScrollTrigger.addEventListener('scrollEnd', () => skewTo(0));
+
 document.querySelectorAll('.piatto .disegno').forEach((dis) => {
   const DL = dis.getTotalLength(); dis.style.strokeDasharray = DL; dis.style.strokeDashoffset = ridotto ? 0 : DL;
   if (!ridotto) gsap.to(dis, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#pin', start: 'top 80%', end: 'top top', scrub: true } });
@@ -233,7 +249,7 @@ quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('proj
 /* link nel testo: se si arriva da tastiera su una card fuori schermo, la si porta in vista */
 tr.addEventListener('focusin', (e) => {
   const card = e.target.closest('.pz'); if (!card) return;
-  const st = ScrollTrigger.getAll().find((s) => s.trigger === $('pin')); if (!st) return;
+  const st = ScrollTrigger.getAll().find((s) => s.trigger === $('pin') && s.pin); if (!st) return; // sul telefono le card sono in colonna: ci pensa il browser
   /* lo spostamento orizzontale è 1:1 con lo scroll: si centra la card in base alla sua posizione reale (le card hanno larghezze diverse) */
   const dx = gsap.utils.clamp(0, dist(), card.offsetLeft - (innerWidth - card.offsetWidth) / 2);
   const y = st.start + dx;
@@ -244,7 +260,7 @@ tr.addEventListener('focusin', (e) => {
 
 /* ================= pausa ================= */
 function setPausa(v, utente) {
-  fermo = v; sporco = true; tlAvvio?.paused(v); if (v) giri(0, 0);
+  fermo = v; sporco = true; tlAvvio?.paused(v); if (v) musica(0, 0);
   pausa.setAttribute('aria-pressed', v); pausa.textContent = v ? '▶' : '❚❚';
   pausa.setAttribute('aria-label', v ? D.riprendi : D.pausa);
   document.documentElement.classList.toggle('fermo', v);
