@@ -173,6 +173,9 @@ function avanzamento(p) {
   for (const s of [25, 50, 75, 100]) if (p * 100 >= s - 0.5 && !soglie.has(s)) { soglie.add(s); track('journey_progress', { percent: s }); }
 }
 addEventListener('scroll', leggi, { passive: true });
+/* mentre il dito scorre, le animazioni decorative delle card stanno ferme: il telefono pensa solo allo scorrimento */
+let tScorre = 0;
+addEventListener('scroll', () => { if (!tScorre) document.documentElement.classList.add('scorre'); clearTimeout(tScorre); tScorre = setTimeout(() => { tScorre = 0; document.documentElement.classList.remove('scorre'); }, 200); }, { passive: true });
 let dimCart = [];
 const misuraCartelli = () => { dimCart = tappe.map((t) => [t.el.offsetWidth, t.el.offsetHeight]); };
 function misuraTutto() { W = innerWidth; H = altezza(); scena.misura(W, H); misuraCartelli(); misuraPercorso(); leggi(); }
@@ -198,7 +201,7 @@ function frame(now) {
   if (Math.abs(pT - pS) < 0.00001) pS = pT;
   const p = Math.min(1, pS);
   if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, kmh); setD(B, 0.9 + kmh / 40); }
-  scena.aggiorna(p, pS * NSEG * PX, 0);
+  scena.aggiorna(p, pS * NSEG * PX, Math.max(0, pS - 1));
   /* cartelli: uno alla volta. Salgono dall'orizzonte, restano fermi a leggere, poi se ne vanno in alto.
      Niente ingrandimenti: il testo resta nitido e non «balla» */
   const curSeg = pS * NSEG, aperto = Math.min(1, Math.max(0, (p - 0.035) / 0.02)), hz = scena.hz(), mob = W < 760;

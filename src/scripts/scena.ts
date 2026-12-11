@@ -29,7 +29,7 @@ const pesoOra = (p: number, i: number) => {
 
 let rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
-export interface Scena { aggiorna(p: number, avanti: number, inclina: number): void; misura(W: number, H: number): void; hz: () => number }
+export interface Scena { aggiorna(p: number, avanti: number, oltre: number): void; misura(W: number, H: number): void; hz: () => number }
 
 export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   root.innerHTML = '';
@@ -46,12 +46,17 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   const fondo = el('fondo'); // colore del prato dietro il piano, così i bordi lontani non mostrano il cielo
 
   /* il piano: prato + strada, con alberi e papaveri in piedi */
+  /* due scene 3D separate: il terreno (sempre dietro) e gli oggetti in piedi. Così il telefono non deve ordinare gli alberi insieme al prato */
+  const terra = el('suolo');
   const suolo = el('suolo');
-  const nastro = el('nastro', suolo); // prato e strada: scorrono di TG in TG
-  el('via', nastro);
+  /* il prato è a fasce: vicino a piena risoluzione, lontano a risoluzione ridotta (R), oltre solo il colore di `fondo`.
+     Un piano unico e grande costringe il telefono a disegnare centinaia di milioni di pixel e finisce la memoria grafica.
+     Ogni fascia è grande 1/R e poi ingrandita R volte: il browser la disegna piccola. */
+  const FASCE = [{ y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
+  const via = el('via', terra); // la strada: stretta, lunga fino all'orizzonte, nitida
   const oggetti = el('oggetti', suolo); // alberi e papaveri: scorrono di T in T
   const vicini: { d: HTMLElement; y: number }[] = []; // quelli del primo periodo, che a fine giro passano sotto lo schermo
-  const N = Math.ceil((LUNGO + T) / T);
+  const N = 4; // oltre i 4 periodi (4,8 km di strada finta) gli alberi sono puntini: non servono
   for (let k = 0; k < N; k++) {
     rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(); // stesso motivo in ogni periodo
     for (let j = 0; j < 4; j++) { // uguale in ogni periodo: il motivo si ripete senza salti
@@ -59,7 +64,7 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
       const a = el('albero', oggetti); if (k === 0) vicini.push({ d: a, y });
       a.style.cssText = `left:${(LARGO / 2 + x - h * 0.55).toFixed(0)}px;top:${(y - h).toFixed(0)}px;width:${(h * 1.1).toFixed(0)}px;height:${h.toFixed(0)}px${rnd() < 0.5 ? ';--fl:-1' : ''}`;
     }
-    if (k < 3) for (let j = 0; j < 6; j++) { // papaveri solo vicino: lontano non si vedono e costerebbero strati
+    if (k < 2) for (let j = 0; j < 6; j++) { // papaveri solo vicino: lontano non si vedono e costerebbero strati
       const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 8 + rnd() * 40), y = k * T + rnd() * T;
       const f = el('fiori', oggetti); if (k === 0) vicini.push({ d: f, y });
       f.style.cssText = `left:${(LARGO / 2 + x - 22).toFixed(0)}px;top:${(y - 22).toFixed(0)}px`;
@@ -81,33 +86,47 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     root.style.setProperty('--hz', hz + 'px');
     root.style.perspective = P + 'px';
     root.style.perspectiveOrigin = `50% ${hz}px`;
-    suolo.style.cssText = `top:${hz + CAM}px;width:${LARGO}px;height:${LUNGO}px;margin-left:${-LARGO / 2}px;transform:translateZ(${zVicino.toFixed(1)}px) rotateX(-90deg)`;
+    terra.style.cssText = suolo.style.cssText = `top:${hz + CAM}px;width:${LARGO}px;height:${LUNGO}px;margin-left:${-LARGO / 2}px;transform:translateZ(${zVicino.toFixed(1)}px) rotateX(-90deg)`;
+    /* larghezza che serve a una profondità y: quanto si vede di lato, più un margine */
+    const d0 = P - zVicino, mezza = (y: number) => ((W / 2 + 60) * (d0 + y)) / P;
+    for (const f of FASCE) {
+      const w = Math.min(LARGO, Math.ceil((2 * mezza(f.y1 + TG)) / 600) * 600); // multiplo di 600: il motivo del prato combacia tra le fasce
+      f.w = w; f.x0 = LARGO / 2 - w / 2;
+      f.d.style.cssText = `width:${w / f.R}px;height:${(f.y1 - f.y0 + TG) / f.R}px;background-size:${300 / f.R}px ${150 / f.R}px`;
+    }
+    via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${LUNGO + TG}px`;
   }
   misura(innerWidth, innerHeight);
 
   const ultimo: Record<string, string> = {};
   const set = (d: HTMLElement, k: string, v: string, id: string) => { if (ultimo[id] !== v) { ultimo[id] = v; (d.style as any)[k] = v; } };
+  /* opacità: uno strato a zero viene proprio tolto dal disegno (sul telefono gli strati trasparenti a tutto schermo costano comunque) */
+  const op = (d: HTMLElement, v: number, id: string) => { set(d, 'opacity', v.toFixed(3), id); set(d, 'visibility', v < 0.002 ? 'hidden' : 'visible', id + 'v'); };
 
-  function aggiorna(p: number, avanti: number, inclina: number) {
+  /* `oltre`: quanto si è andati dopo la fine del percorso. Lì il terreno sfuma e non si disegna più: sotto l'officina resta solo il cielo */
+  function aggiorna(p: number, avanti: number, oltre: number) {
     /* la strada avanza: il motivo si ripete ogni T, quindi basta il resto della divisione */
     const off = ((avanti % T) + T) % T, offG = ((avanti % TG) + TG) % TG;
-    set(nastro, 'transform', `translate3d(0,${(-offG).toFixed(1)}px,0)`, 'n');
+    FASCE.forEach((f, i) => set(f.d, 'transform', `translate3d(${f.x0}px,${(f.y0 - offG).toFixed(1)}px,0) scale(${f.R})`, 'p' + i + f.w));
+    set(via, 'transform', `translate3d(0,${(-offG).toFixed(1)}px,0)`, 'n');
     set(oggetti, 'transform', `translate3d(0,${(-off).toFixed(1)}px,0)`, 'g');
     /* un oggetto passato sotto il bordo dello schermo si nasconde, prima di finire dietro la telecamera */
     vicini.forEach((v, i) => set(v.d, 'visibility', v.y - off < -40 ? 'hidden' : 'visible', 'v' + i));
-    ore.forEach((d, i) => set(d, 'opacity', pesoOra(p, i).toFixed(3), 'o' + i));
-    foto.forEach((f, i) => set(f.d, 'opacity', tri(p, f.a, f.b, f.c).toFixed(3), 'f' + i));
+    const terreno = 1 - Math.max(0, Math.min(1, (oltre - 0.01) / 0.05));
+    op(terra, terreno, 'te'); op(suolo, terreno, 'su');
+    ore.forEach((d, i) => op(d, pesoOra(p, i), 'o' + i));
+    foto.forEach((f, i) => op(f.d, tri(p, f.a, f.b, f.c), 'f' + i));
     const notte = Math.max(0, (p - 0.84) / 0.16), sera = tri(p, 0.6, 0.82, 1.2);
-    set(stelle, 'opacity', notte.toFixed(3), 's');
+    op(stelle, notte, 's');
     const sw = tri(p, 0.4, 0.6, 0.78);
-    set(sole, 'opacity', sw.toFixed(3), 'so');
+    op(sole, sw, 'so');
     set(sole, 'transform', `translate3d(0,${(sw * -40 + (1 - sw) * 30).toFixed(1)}px,0)`, 'st');
-    set(luna, 'opacity', notte.toFixed(3), 'lu');
-    set(tinta, 'opacity', Math.min(1, sera * 0.55 + notte * 0.6).toFixed(3), 't');
+    op(luna, notte, 'lu');
+    op(tinta, Math.min(1, sera * 0.55 + notte * 0.6), 't');
     set(tinta, 'background', notte > 0.2 ? 'rgba(8,10,26,.85)' : 'rgba(60,28,30,.6)', 'tb');
     set(nebbia, 'opacity', (Math.max(0.45, 1 - p / 0.25) * (1 - notte * 0.5)).toFixed(3), 'ne');
     set(colli, 'filter', `brightness(${(1 - notte * 0.75 - sera * 0.25).toFixed(2)})`, 'co');
-    set(lucciole, 'opacity', notte.toFixed(2), 'lc');
+    op(lucciole, notte, 'lc');
   }
   return { aggiorna, misura, hz: () => hz };
 }

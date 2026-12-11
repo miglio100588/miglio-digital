@@ -18,7 +18,7 @@ export function animaCampi() {
     const giro = (now: number) => {
       requestAnimationFrame(giro);
       const dt = prima ? now - prima : 0; prima = now;
-      if (!visibile || document.documentElement.classList.contains('fermo')) return;
+      if (!visibile || document.documentElement.classList.contains('fermo') || document.documentElement.classList.contains('scorre')) { prima = now; return; }
       t += dt / 5000;
       const a = (1 - Math.cos(Math.PI * (t % 2))) / 2; // avanti e indietro, morbido
       metti(a);

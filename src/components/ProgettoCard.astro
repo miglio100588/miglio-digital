@@ -73,8 +73,8 @@ const link: Record<IdProgetto, [string, string][]> = {
 .piatto svg{width:68%}.piatto path{fill:none;stroke:#2a2318;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .film{background:#0d0d0d;display:grid;place-items:center}
 .film .ft{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.6)),repeating-linear-gradient(0deg,#2b2b2b 0 2px,#333 2px 4px);filter:grayscale(1)}
-.film .acqua{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
-@keyframes sale{from{height:28%}to{height:58%}}
+.film .acqua{position:absolute;left:0;right:0;bottom:0;height:58%;transform-origin:50% 100%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
+@keyframes sale{from{transform:scaleY(.48)}to{transform:none}}
 .play{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px}
 .film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85)}
 .campo{background:linear-gradient(#3c8a3f,#2e7d32)}.campo svg{position:absolute;inset:0;width:100%;height:100%}
@@ -98,6 +98,6 @@ const link: Record<IdProgetto, [string, string][]> = {
 .rete .t-big{font:700 26px var(--cond);fill:#fff}.rete .t-sm{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.06em}
 .rete .radar{fill:#14301f;stroke:#2f6b45}.rete .blip{fill:#7dff9a;animation:blip 1.8s ease-in-out infinite}.rete .sep{stroke:rgba(246,236,220,.25)}.rete .ok{fill:#7dff9a}
 @keyframes blip{50%{opacity:.2}}
-.fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua{animation-play-state:paused}
+.fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua,.scorre .rete .flussi path,.scorre .rete .blip,.scorre .film .acqua{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rete .flussi path,.rete .blip,.film .acqua{animation:none}}
 </style>
