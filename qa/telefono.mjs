@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 const url = process.argv[2] || 'http://localhost:4330/';
 const b = await chromium.connectOverCDP('http://localhost:9333');
 const ctx = b.contexts()[0];
-const p = ctx.pages().find((x) => x.url().includes('4330') || x.url().includes('miglio-digital'));
+const p = ctx.pages().filter((x) => /4330|miglio[.-]digital/.test(x.url())).pop(); // l'ultima aperta è quella in primo piano
 await p.goto(url + '?t=' + Date.now(), { waitUntil: 'load' });
 await p.evaluate(() => { localStorage.setItem('consenso', 'denied'); localStorage.setItem('suono', 'off'); }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(2000);
 const cdp = await ctx.newCDPSession(p);
