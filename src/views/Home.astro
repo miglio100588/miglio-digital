@@ -47,14 +47,14 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
       </div>
       <div class="dial" id="dB" aria-hidden="true"></div>
       <button type="button" class="interr" id="key" role="switch" aria-checked="false" aria-label={H.chiave} data-notrack>
-        <span class="placca glass scuro">
+        <span class="placca">
           <span class="spia"></span>
-          <i class="vite v1"></i><i class="vite v2"></i><i class="vite v3"></i><i class="vite v4"></i>
-          <span class="inc su">ON</span><span class="inc giu">OFF</span>
-          <span class="ombra" id="ombra"></span><span class="ghiera"></span><span class="dado"></span>
+          <i class="vite v1"></i><i class="vite v2"></i>
+          <span class="inc su" aria-hidden="true">I</span><span class="inc giu" aria-hidden="true">0</span>
+          <span class="ombra" id="ombra"></span><span class="ghiera"></span><span class="dado"></span><span class="boccola"></span>
           <span class="leva" id="leva"><span class="stelo"></span><span class="pomo"></span></span>
         </span>
-        <span class="targa">{H.targa}</span>
+        <span class="targa"><i></i>{H.targa}<i></i></span>
       </button>
     </div>
     <div class="scendi glass scuro" aria-hidden="true">{H.scendi}</div>
@@ -151,30 +151,32 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .lcd{border-radius:14px;padding:8px 14px;font:600 13px var(--mono);letter-spacing:.06em;color:var(--acc);text-shadow:0 0 8px rgba(255,122,42,.5);min-width:210px}
 .interr{margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
 .interr:focus-visible{outline:0}.interr:focus-visible .placca{outline:2px solid var(--bmw);outline-offset:4px}
-.placca{width:132px;height:196px;border-radius:24px;display:block;position:relative}
+.placca{width:132px;height:196px;border-radius:10px;display:block;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(170deg,#2e2a26,#16130f 22%,#0b0a08);border:1.5px solid #000;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.13),0 6px 14px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
 .vite{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb3b9 45%,#4b5056);box-shadow:0 1px 1px rgba(0,0,0,.5)}
 .vite::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.4px;margin-top:-.7px;background:rgba(40,44,48,.8);transform:rotate(var(--r,30deg))}
-.v1{left:12px;top:12px}.v2{right:12px;top:12px;--r:-50deg}.v3{left:12px;bottom:12px;--r:80deg}.v4{right:12px;bottom:12px;--r:10deg}
-.inc{position:absolute;left:13px;font:600 11px var(--mono);letter-spacing:.09em;color:#e9dcc8;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
-.inc.su{top:40px}.inc.giu{bottom:40px}
-.interr[aria-checked=true] .inc.su{color:#ffd9b0;text-shadow:0 0 10px rgba(255,150,60,.8)}
-.ghiera{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:repeating-conic-gradient(#e6e9ec 0 5deg,#757a80 5deg 10deg);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.4)}
-.dado{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffffff,#d5d9dd 22%,#868b92 55%,#e9ecef 72%,#555a60);box-shadow:inset 0 -2px 4px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5)}
+.v1{left:50%;top:9px;margin-left:-5.5px}.v2{left:50%;bottom:9px;margin-left:-5.5px;--r:-50deg}
+.inc{position:absolute;right:18px;font:700 20px/1 Georgia,'Times New Roman',serif;color:#e7dcc4;text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(0,0,0,.4)}
+.inc.su{top:30px}.inc.giu{bottom:30px;color:#d9cdb2}
+.interr[aria-checked=true] .inc.su{color:#ffe2b8;text-shadow:0 1px 0 rgba(0,0,0,.8),0 0 8px rgba(255,170,60,.55)}
+.ghiera{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,transparent 0 24px,rgba(0,0,0,.45) 25px,transparent 26px),radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 60%),repeating-conic-gradient(#8e8e8e 0 1.5deg,#4a4a4a 1.5deg 3deg);box-shadow:0 4px 9px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.6)}
+.dado{position:absolute;left:50%;top:50%;width:40px;height:44px;margin:-22px 0 0 -20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#fafafa,#bdbdbd 30%,#6e6e6e 62%,#d0d0d0 85%,#555)}
+.boccola{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle,#0c0c0c 0 4px,transparent 5px),radial-gradient(circle at 36% 32%,#fff,#9a9a9a 55%,#2d2d2d);box-shadow:0 0 0 1px #222}
 .ombra{position:absolute;left:50%;top:50%;width:22px;height:70px;margin-left:-6px;border-radius:12px;background:rgba(0,0,0,.45);filter:blur(5px);transform-origin:50% 0;transform:skewX(-14deg) scaleY(.9)}
 .leva{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
 /* i cartelli si muovono a ogni fotogramma: niente sfocato dietro (costosissimo), vetro scuro pieno al suo posto, contrasto più alto */
 #officina .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(14,11,8,.78)}
 .cart.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(14,11,8,.74)}
-.stelo{position:absolute;left:-7px;bottom:0;width:14px;height:64px;background:var(--cromo);clip-path:polygon(28% 100%,72% 100%,100% 0,0 0);border-radius:2px}
-.pomo{position:absolute;left:-13px;bottom:52px;width:26px;height:34px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(60% 40% at 50% 22%,rgba(255,255,255,.95),transparent 70%),var(--cromo);box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
-.spia{position:absolute;left:50%;top:-34px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.9) 0 8%,#ffb978 18%,#c8510f 58%,#4a1604 100%);box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 3px 6px rgba(0,0,0,.5);filter:saturate(.5) brightness(.55);transition:filter .25s,box-shadow .25s}
+.stelo{position:absolute;left:-4px;bottom:0;width:8px;height:58px;background:linear-gradient(90deg,#5a5a5a,#f4f4f4 22%,#bdbdbd 38%,#3e3e3e 55%,#d9d9d9 78%,#6a6a6a);clip-path:polygon(18% 100%,82% 100%,70% 0,30% 0);box-shadow:0 0 0 .5px #2a2a2a}
+.pomo{position:absolute;left:-12px;bottom:48px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff 0 9%,#e6e6e6 22%,#7d7d7d 52%,#2d2d2d 80%,#9a9a9a);box-shadow:0 0 0 .8px #222}
+.spia{position:absolute;left:20px;top:22px;width:20px;height:20px;border-radius:50%;background:conic-gradient(from 22.5deg,rgba(255,255,255,.45) 0 45deg,rgba(255,255,255,.12) 0 90deg,rgba(0,0,0,.18) 0 135deg,rgba(0,0,0,.35) 0 180deg,rgba(0,0,0,.22) 0 225deg,rgba(255,255,255,.08) 0 270deg,rgba(255,255,255,.3) 0 315deg,rgba(255,255,255,.5) 0),radial-gradient(circle at 40% 35%,#fff2b0 0 6%,#ffb22e 30%,#b85a00 100%);box-shadow:0 0 0 4px #b9b9b9,0 0 0 5px #222,0 3px 6px rgba(0,0,0,.6);filter:saturate(.5) brightness(.55);transition:filter .25s,box-shadow .25s}
 .interr[aria-checked=false] .spia{animation:invito 1.6s ease-in-out 3}
 @keyframes invito{50%{filter:saturate(.8) brightness(.85)}}
 .interr{--luce:0}
-.interr[aria-checked=true] .spia{animation:none;transition:none;filter:saturate(calc(.5 + var(--luce) * .5)) brightness(calc(.55 + var(--luce) * .5));box-shadow:0 0 0 3px #9aa0a6,0 0 0 4px #3d4146,0 0 calc(22px * var(--luce)) calc(8px * var(--luce)) rgba(255,140,40,calc(.75 * var(--luce)))}
+.interr[aria-checked=true] .spia{animation:none;transition:none;filter:saturate(calc(.5 + var(--luce) * .5)) brightness(calc(.55 + var(--luce) * .5));box-shadow:0 0 0 4px #b9b9b9,0 0 0 5px #222,0 0 calc(22px * var(--luce)) calc(8px * var(--luce)) rgba(255,140,40,calc(.75 * var(--luce)))}
 .placca{touch-action:none;cursor:grab}.placca:active{cursor:grabbing}
 .audio .muto{display:none}.audio[aria-pressed=false] .muto{display:inline}.audio[aria-pressed=false] .onde{display:none}
-.targa{font:600 11px var(--mono);letter-spacing:.14em;color:var(--crema);padding:5px 12px 5px 16px;border-radius:6px;background:linear-gradient(#2b2723,#191613);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.targa{display:inline-flex;align-items:center;gap:10px;font:600 11px var(--mono);letter-spacing:.2em;color:#1d1b18;text-shadow:0 1px 0 rgba(255,255,255,.45);padding:6px 9px;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 2px),linear-gradient(135deg,#d9d6cf,#a9a69f 50%,#c8c5be);border:1px solid #5a5650;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.targa i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f0f0f0,#8a8a8a 60%,#3a3a3a);box-shadow:0 0 0 1px #555}
 .scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.1em;color:var(--crema)}
 #percorso{height:950vh;position:relative}
 #percorso:focus{outline:0}
@@ -221,7 +223,7 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .dial{grid-row:2;align-self:center}.quadro .interr{grid-row:2;margin:0;padding-top:30px;zoom:.66}
   .hero{padding:84px 12px 24px}
   .lcd{min-width:0}
-  .placca{width:112px;height:164px}.inc.su{top:32px}.inc.giu{bottom:32px}.inc{left:10px}
+  .placca{width:112px;height:164px}.placca .spia{left:14px;top:40px}.inc.su{top:24px}.inc.giu{bottom:24px}.inc{right:14px}
   .p-tit{left:16px;right:16px;top:auto;bottom:14vh;max-width:none;padding:18px}
   .chi{grid-template-columns:1fr;padding:24px}
   .cart{width:min(calc(100vw - 32px),440px);padding:14px 18px}.cart .a{font-size:40px}.cart .t{font-size:15px}
