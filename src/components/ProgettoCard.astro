@@ -75,7 +75,7 @@ const link: Record<IdProgetto, [string, string][]> = {
 .pz.xl{width:min(88vw,820px)}
 .pz .meta{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--mono);letter-spacing:.07em;color:var(--crema)}
 .pz .meta b{color:var(--acc);font-weight:600}
-.pz .pz-t{font:400 clamp(30px,3.6vw,48px)/1 var(--serif);margin:0;color:#fff;text-transform:none}
+.pz .pz-t{font:600 clamp(30px,3.6vw,48px)/1 var(--serif);margin:0;color:#fff;text-transform:none;letter-spacing:-.02em}
 .pz p{margin:0;color:var(--crema);font-size:15px}
 .vis{flex:1;border-radius:20px;position:relative;overflow:hidden;min-height:140px;border:1px solid rgba(255,255,255,.25)}
 .pappa{background:linear-gradient(160deg,rgba(255,226,176,.85),rgba(255,240,212,.7));display:grid;place-items:center}
@@ -86,7 +86,7 @@ const link: Record<IdProgetto, [string, string][]> = {
 .film .acqua{position:absolute;left:0;right:0;bottom:0;height:58%;transform-origin:50% 100%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
 @keyframes sale{from{transform:scaleY(.48)}to{transform:none}}
 .play{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px}
-.film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85)}
+.film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85);letter-spacing:-.02em}
 .colora{background:#fbf3e2}.colora svg{position:absolute;inset:0;width:100%;height:100%}
 .colora .orme ellipse{fill:none;stroke:#3a2f22;stroke-width:3;stroke-dasharray:4 5}.colora .volpe{fill:none;stroke:#2a2318;stroke-width:3.5;stroke-linejoin:round}.colora .pieno{fill:#f2a65a}.colora .occhio{fill:#2a2318}.colora .matita{fill:#f2a65a;stroke:#2a2318;stroke-width:2.5;stroke-linejoin:round}
 .campo{background:linear-gradient(#3c8a3f,#2e7d32)}.campo svg{position:absolute;inset:0;width:100%;height:100%}
@@ -95,9 +95,9 @@ const link: Record<IdProgetto, [string, string][]> = {
 .mini li>*,.mini li{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mini li{border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
 .mini a{flex:1;color:#fff;text-decoration:none;min-height:32px}.mini a:hover b{text-decoration:underline}
-.mini b{font:400 20px var(--serif)}.mini span{font:600 12px var(--mono);color:var(--crema)}
+.mini b{font:600 20px var(--serif);letter-spacing:-.005em}.mini span{font:600 12px var(--mono);color:var(--crema)}
 .azioni{display:flex;gap:10px;flex-wrap:wrap}
-.vai{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;color:#fff;text-decoration:none;font:600 16px var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.vai{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;color:#fff;text-decoration:none;font:600 16px var(--cond);letter-spacing:-.005em}
 .vai:hover{background:rgba(255,255,255,.2)}
 .rete{background:linear-gradient(160deg,rgba(14,18,24,.92),rgba(8,10,14,.96))}.rete svg{position:absolute;inset:0;width:100%;height:100%}
 .rete .fili path{fill:none;stroke:rgba(246,236,220,.28);stroke-width:1.5}
@@ -107,7 +107,7 @@ const link: Record<IdProgetto, [string, string][]> = {
 .rete .nodi rect{fill:rgba(246,236,220,.1);stroke:rgba(246,236,220,.5)}.rete .nodi .casa rect{stroke:var(--acc)}
 .rete .nodi text{font:600 13px var(--mono);fill:var(--crema);text-anchor:middle}
 .rete .cornice{fill:#1b1b1d;stroke:#8d9399;stroke-width:2}.rete .schermo{fill:#0b0d10}
-.rete .t-big{font:700 26px var(--cond);fill:#fff}.rete .t-sm{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.06em}
+.rete .t-big{font:700 26px var(--cond);fill:#fff;letter-spacing:-.02em}.rete .t-sm{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.06em}
 .rete .radar{fill:#14301f;stroke:#2f6b45}.rete .blip{fill:#7dff9a;animation:blip 1.8s ease-in-out infinite}.rete .sep{stroke:rgba(246,236,220,.25)}.rete .ok{fill:#7dff9a}
 @keyframes blip{50%{opacity:.2}}
 .fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua,.scorre .rete .flussi path,.scorre .rete .blip,.scorre .film .acqua{animation-play-state:paused}

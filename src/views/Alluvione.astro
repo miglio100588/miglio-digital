@@ -19,7 +19,7 @@ const video = { '@context': 'https://schema.org', '@type': 'Movie', name: F.tito
 .vis-film{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0d0d0d;border:1px solid rgba(255,255,255,.25)}
 .vis-film .ft{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.6)),repeating-linear-gradient(0deg,#2b2b2b 0 2px,#333 2px 4px)}
 .vis-film .acqua{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
-.vis-film .y{position:absolute;right:18px;top:10px;font:700 56px var(--cond);color:rgba(255,255,255,.85)}
+.vis-film .y{position:absolute;right:18px;top:10px;font:700 56px var(--cond);color:rgba(255,255,255,.85);letter-spacing:-.02em}
 .vis-film .durata{position:absolute;left:18px;bottom:14px;font:600 14px var(--mono);color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px}
 :global(.fermo) .vis-film .acqua{animation-play-state:paused}
 @keyframes sale{from{height:28%}to{height:58%}}

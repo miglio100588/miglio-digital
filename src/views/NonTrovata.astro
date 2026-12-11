@@ -72,15 +72,15 @@ track('page_not_found', { page_path: location.pathname, page_referrer: document.
 </script>
 <style>
 .nf{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;padding:30px 0 10px;min-height:56vh}
-.nf h1{font:400 clamp(44px,7vw,84px)/.95 var(--serif)}
+.nf h1{font:600 clamp(44px,7vw,84px)/.95 var(--serif);letter-spacing:-.02em}
 .indizi{list-style:none;margin:14px 0 0;padding:0;font:600 13px/1.6 var(--mono);color:var(--acc)}
 .indizi li::before{content:"🔎 ";}
 .nf-scena{margin:0}
 .nf-scena svg{width:100%;height:auto;display:block;overflow:visible}
 .impronte g{fill:rgba(246,236,220,.55);opacity:0;animation:passo .5s ease-out forwards}
 @keyframes passo{to{opacity:1}}
-.punto{font:400 44px var(--serif);fill:var(--acc);opacity:0;animation:passo .6s 2s ease-out forwards}
-.dubbio{font:italic 400 54px var(--serif);fill:#fff;transform-box:fill-box;transform-origin:50% 100%;animation:dubbio 2.4s ease-in-out infinite}
+.punto{font:600 44px var(--serif);fill:var(--acc);opacity:0;animation:passo .6s 2s ease-out forwards;letter-spacing:-.02em}
+.dubbio{font:300 54px var(--serif);fill:#fff;transform-box:fill-box;transform-origin:50% 100%;animation:dubbio 2.4s ease-in-out infinite;letter-spacing:-.02em}
 @keyframes dubbio{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(8deg)}}
 .orecchie{transform-box:fill-box;transform-origin:50% 100%;animation:orecchie 3.2s ease-in-out infinite}
 @keyframes orecchie{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-5deg)}94%{transform:rotate(3deg)}}
@@ -91,6 +91,6 @@ track('page_not_found', { page_path: location.pathname, page_referrer: document.
 :global(.fermo) .nf-scena *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.impronte g,.punto{opacity:1;animation:none}.dubbio,.orecchie,.lente,.occhio{animation:none}}
 .nf-libro{margin-top:30px}
-.nf-libro p{font:400 30px/1.1 var(--serif);margin:6px 0 0}
+.nf-libro p{font:600 30px/1.1 var(--serif);margin:6px 0 0;letter-spacing:-.02em}
 @media (max-width:760px){.nf{grid-template-columns:1fr;min-height:0}.nf-scena{order:-1;max-width:460px}.nf-libro .btn{width:100%;justify-content:center;text-align:center}}
 </style>
