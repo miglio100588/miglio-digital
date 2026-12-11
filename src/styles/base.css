@@ -24,11 +24,11 @@ a{color:var(--acc)}
 /* ---------- pagine interne ---------- */
 body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transparent 60%),radial-gradient(90% 50% at 0% 100%,#2b2e19 0,transparent 60%),var(--fondo);min-height:100vh}
 .interna .glass{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(16,12,9,.55);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.testata{max-width:1040px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 24px}
+.testata{max-width:1040px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px 24px}
 .logo{font:700 20px var(--cond);color:var(--crema);text-decoration:none;letter-spacing:-.005em}.logo b{color:var(--acc)}
 .testata-dx{display:contents}
-.briciole{justify-self:end;min-width:0}.lingua{grid-column:3}
-.briciole ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}
+.briciole{justify-self:end;min-width:0}.ferma{grid-column:3}.lingua{grid-column:4}
+.briciole ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap;align-items:center}
 .briciole li+li::before{content:"/";margin-right:8px;opacity:.7}
 .briciole a{color:var(--crema)}
 .lingua{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
@@ -61,7 +61,7 @@ body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transpare
 .altri p{margin:6px 0 0;font:600 30px/1.15 var(--serif);letter-spacing:-.02em}
 .nota-piccola{font-size:14px;opacity:.9}
 @media (max-width:760px){.hero-int{grid-template-columns:1fr}.griglia{grid-template-columns:1fr}
-  .testata{grid-template-columns:1fr auto}.lingua{grid-column:2;grid-row:1}.briciole{grid-column:1/-1;grid-row:2;justify-self:start}}
+  .testata{grid-template-columns:1fr auto auto}.ferma{grid-column:2;grid-row:1}.lingua{grid-column:3;grid-row:1}.briciole{grid-column:1/-1;grid-row:2;justify-self:start}}
 
 /* ---------- footer ---------- */
 /* allineato alla colonna del contenuto: contatti a sinistra, note legali a destra; su telefono uno sotto l'altro, tutto a sinistra */
@@ -94,3 +94,12 @@ body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transpare
 .scelta:hover{background:rgba(255,255,255,.2)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* pausa animazioni nelle pagine interne (WCAG 2.2.2) */
+html.fermo *,html.fermo *::before,html.fermo *::after{animation-play-state:paused!important}
+.ferma{justify-self:end;display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--crema);font:600 13px var(--mono);cursor:pointer}
+.ferma .ico-play,.ferma[aria-pressed="true"] .ico-pausa{display:none}.ferma[aria-pressed="true"] .ico-play{display:inline}
+.ferma:hover{background:rgba(255,255,255,.14)}
+.ferma[aria-pressed="true"],.ferma[aria-pressed="true"]:hover{background:var(--acc);color:#1a1210;border-color:var(--acc)}
+.ferma:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.briciole a,.testata .logo{display:inline-flex;align-items:center;min-height:44px}

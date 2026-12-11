@@ -170,7 +170,9 @@ function leggi() {
 /* journey_progress 25/50/75/100 */
 const soglie = new Set();
 function avanzamento(p) {
-  for (const s of [25, 50, 75, 100]) if (p * 100 >= s - 0.5 && !soglie.has(s)) { soglie.add(s); track('journey_progress', { percent: s }); }
+  const nuove = [25, 50, 75, 100].filter((s) => p * 100 >= s - 0.5 && !soglie.has(s));
+  nuove.forEach((s) => soglie.add(s));
+  if (nuove.length) track('journey_progress', { percent: nuove[nuove.length - 1], skipped: nuove.length - 1 }); // un salto (ancora, fine pagina) manda solo la soglia più alta
 }
 addEventListener('scroll', leggi, { passive: true });
 /* mentre il dito scorre, le animazioni decorative delle card stanno ferme: il telefono pensa solo allo scorrimento */

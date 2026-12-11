@@ -5,7 +5,7 @@
     "menu": "Menu",
     "briciole": "Sei qui",
     "home": "Home",
-    "sideGigs": "L'officina",
+    "sideGigs": "L’officina",
     "nuovaScheda": "(si apre in una nuova scheda)",
     "pausa": "Ferma le animazioni",
     "suono": "Suono",
@@ -33,18 +33,18 @@
   },
   "home": {
     "title": "Alberto Migliorini — Product Owner, Lean agent, progetti AI",
-    "description": "Alberto Migliorini, Product Owner nel digitale bancario e Lean agent. La sera, progetti con l'AI: libri, un documentario, app.",
+    "description": "Alberto Migliorini, Product Owner nel digitale bancario e Lean agent. La sera, progetti con l’AI: libri, un documentario, app.",
     "saltaPercorso": "Salta al percorso",
     "navPercorso": "Percorso",
     "navOfficina": "Officina",
     "navContatti": "Contatti",
-    "sottotitolo": "Di giorno faccio il Product Owner, con il Lean nel sangue. La sera apro l'officina e costruisco con l'AI.",
+    "sottotitolo": "Di giorno faccio il Product Owner, con il Lean nel sangue. La sera apro l’officina e costruisco con l’AI.",
     "lcdSpento": "MOTORE SPENTO",
     "lcdAvvio": "AVVIAMENTO…",
     "lcdAcceso": "MOTORE ACCESO · SCROLL ↓",
     "chiave": "Accendi il motore e parti",
     "targa": "ACCENSIONE",
-    "scendi": "↓ VENT'ANNI DI STRADA",
+    "scendi": "↓ VENT’ANNI DI STRADA",
     "hudUnita": "SCROLL MPH",
     "percorsoK": "IL PERCORSO",
     "percorsoTitolo": "Ogni miglio <em>conta.</em>",
@@ -125,15 +125,15 @@
         "anno": "Oggi",
         "tag": "SEMPRE",
         "luogo": "Product Owner · Lean Agent",
-        "testo": "Di giorno internet banking, API e open banking, con il Lean come metodo. La sera, l'officina."
+        "testo": "Di giorno internet banking, API e open banking, con il Lean come metodo. La sera, l’officina."
       }
     ],
-    "officinaK": "L'OFFICINA",
+    "officinaK": "L’OFFICINA",
     "officinaTitolo": "Progetti AI, <em>piccoli</em> e grandi.",
-    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l'AI. Tutti finiti in mano a persone vere.",
+    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l’AI. Tutti finiti in mano a persone vere.",
     "tuttiProgetti": "Tutti i progetti →",
     "chiTitolo": "Parliamone, <em>davanti a un caffè.</em>",
-    "chiTesto": "Da più di 13 anni lavoro nel digitale bancario, oggi come Product Owner: internet banking, open banking, Lean. Il mio mestiere è mettere d'accordo persone, tecnologia e business, dall'idea al rilascio. E prima di parlare di una cosa, la provo.",
+    "chiTesto": "Da più di 13 anni lavoro nel digitale bancario, oggi come Product Owner: internet banking, open banking, Lean. Il mio mestiere è mettere d’accordo persone, tecnologia e business, dall’idea al rilascio. E prima di parlare di una cosa, la provo.",
     "chips": [
       "PSPO I",
       "Scrum",
@@ -159,7 +159,7 @@
       "tipo": "LIBRI DA COLORARE",
       "marca": "ZIO ORESTE",
       "titolo": "Detective delle Tracce",
-      "testo": "Segui le impronte, indovina l'animale, coloralo: la collana per i 4-7 anni.",
+      "testo": "Segui le impronte, indovina l’animale, coloralo: la collana per i 4-7 anni.",
       "cta": "Scopri la collana →"
     },
     "ideagrafica": {
@@ -167,7 +167,7 @@
       "tipo": "APP",
       "marca": "IDEACALCIO.NET",
       "titolo": "IdeaGrafica",
-      "testo": "Campi, giocatori e frecce: l'allenatore disegna l'esercizio e stampa la scheda per il campo.",
+      "testo": "Campi, giocatori e frecce: l’allenatore disegna l’esercizio e stampa la scheda per il campo.",
       "cta": "Scopri IdeaGrafica →"
     },
     "sommelite": {
@@ -175,7 +175,7 @@
       "tipo": "SITO",
       "marca": "SOMMELITE.IT",
       "titolo": "SommElite",
-      "testo": "Il sito di due Migliori Sommelier d'Italia che formano lo staff di sala dei ristoranti. Bilingue, veloce, pensato per farsi trovare.",
+      "testo": "Il sito di due Migliori Sommelier d’Italia che formano lo staff di sala dei ristoranti. Bilingue, veloce, pensato per farsi trovare.",
       "cta": "Scopri il progetto →"
     },
     "tablet": {
@@ -183,15 +183,15 @@
       "tipo": "CASA",
       "marca": "API + DOMOTICA",
       "titolo": "I tablet che parlano con la casa",
-      "testo": "Vecchi tablet ripescati dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Ognuno su misura per chi lo usa, con il suo tema.",
+      "testo": "Vecchi tablet ripescati dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d’occhio. Ognuno su misura per chi lo usa, con il suo tema.",
       "cta": "Guarda come funzionano →"
     },
     "alluvione": {
       "num": "06",
       "tipo": "FILM",
       "marca": "13:41",
-      "titolo": "L'alluvione del Polesine, 1951",
-      "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d'archivio, una voce e il montaggio fatto con l'AI.",
+      "titolo": "L’alluvione del Polesine, 1951",
+      "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d’archivio, una voce e il montaggio fatto con l’AI.",
       "cta": "Guarda il film →"
     },
     "epoi": {
@@ -219,38 +219,38 @@
     }
   },
   "sideGigs": {
-    "title": "L'officina — side gigs e progetti AI di Alberto Migliorini",
-    "description": "Libri per bambini, un'app per allenatori, un pannello domestico e un film sull'alluvione del 1951: i progetti costruiti la sera con l'AI.",
+    "title": "L’officina — side gigs e progetti AI di Alberto Migliorini",
+    "description": "Libri per bambini, un’app per allenatori, un pannello domestico e un film sull’alluvione del 1951: i progetti costruiti la sera con l’AI.",
     "k": "SIDE GIGS",
-    "titolo": "L'officina",
-    "testo": "Quello che costruisco la sera, con l'AI e con le mani. Tutto è usato da persone vere: bambini, allenatori, volontari, la mia famiglia.",
+    "titolo": "L’officina",
+    "testo": "Quello che costruisco la sera, con l’AI e con le mani. Tutto è usato da persone vere: bambini, allenatori, volontari, la mia famiglia.",
     "apri": "Apri"
   },
   "zioOreste": {
     "title": "Zio Oreste — libri per bambini | miglio.digital",
     "description": "Zio Oreste firma libri per bambini: È ora della pappa!, bilingue italiano-inglese, e la collana da colorare Detective delle Tracce.",
-    "k": "L'officina · libri",
+    "k": "L’officina · libri",
     "titolo": "Zio Oreste",
-    "testo": "Zio Oreste è il nome con cui firmo i libri per bambini. Idee, testi e illustrazioni nascono con l'AI; poi li rivedo a mano, riga per riga.",
+    "testo": "Zio Oreste è il nome con cui firmo i libri per bambini. Idee, testi e illustrazioni nascono con l’AI; poi li rivedo a mano, riga per riga.",
     "pappaTesto": "Il libro bilingue per la tavola: 50 cibi, 50 filastrocche, italiano e inglese. Da 0 a 3 anni.",
     "pappaCta": "Scopri il libro →",
     "colorareTitolo": "Detective delle Tracce",
-    "colorareTesto": "La collana da colorare per 4-7 anni: segui le impronte, indovina l'animale, coloralo.",
+    "colorareTesto": "La collana da colorare per 4-7 anni: segui le impronte, indovina l’animale, coloralo.",
     "colorareCta": "Scopri la collana →"
   },
   "pappa": {
-    "title": "È ora della pappa! It's time to eat! — libro bilingue di Zio Oreste",
-    "description": "Cinquanta cibi e cinquanta filastrocche in italiano e in inglese, da leggere a tavola con i più piccoli. Il libro bilingue di Zio Oreste, su Amazon in cartaceo ed eBook.",
+    "title": "È ora della pappa! Libro bilingue di Zio Oreste",
+    "description": "Cinquanta cibi e cinquanta filastrocche in italiano e in inglese, da leggere a tavola con i più piccoli. Su Amazon in cartaceo ed eBook.",
     "briciola": "La pappa",
     "k": "Zio Oreste · libro bilingue",
     "titolo": "È ora della pappa!",
-    "titoloAlt": "It's time to eat!",
+    "titoloAlt": "It’s time to eat!",
     "lead": "Piccole parole da assaporare insieme. Un libro per i piccoli, un aiuto per i grandi.",
     "amazon": "Vedi su Amazon.it",
-    "dentroCta": "Cosa c'è dentro",
+    "dentroCta": "Cosa c’è dentro",
     "copertinaAlt": "Segnaposto della copertina: È ora della pappa!",
     "copertinaLingue": "ITALIANO · ENGLISH",
-    "dentroTitolo": "Cosa c'è dentro",
+    "dentroTitolo": "Cosa c’è dentro",
     "dentro": [
       {
         "n": "50",
@@ -268,7 +268,7 @@
     "comeTitolo": "Come si legge",
     "come1Titolo": "Una parola alla volta.",
     "come1Testo": "Scegliete una parola, leggete la frase, giocate con la voce. Lasciate al piccolo il tempo di ascoltare. Per mamma, papà e nonni.",
-    "come2Titolo": "L'inglese senza paura.",
+    "come2Titolo": "L’inglese senza paura.",
     "come2Testo": "Ogni parola inglese ha la sua pronuncia facilitata, scritta come si legge. Niente simboli strani: basta leggerla.",
     "pronuncia": "Mela → <span lang=\"en\">apple</span> → si legge àpol",
     "filastroccaIt": "Una mela nel cestino,<br>ha la buccia e un bel picciolino.<br>Rosso o verde il suo vestito,<br>che bel frutto colorito!",
@@ -281,7 +281,7 @@
         "a": "Per i più piccoli, dalle prime pappe ai primi anni. Lo legge un adulto; il bambino ascolta, indica, ripete."
       },
       {
-        "q": "Bisogna sapere l'inglese?",
+        "q": "Bisogna sapere l’inglese?",
         "a": "No. Ogni parola inglese ha accanto la pronuncia facilitata."
       },
       {
@@ -290,7 +290,7 @@
       },
       {
         "q": "Chi è Zio Oreste?",
-        "a": "È il nome con cui Alberto Migliorini firma i libri per bambini. Idee, testi e illustrazioni nascono con l'AI; poi li rivede a mano, riga per riga."
+        "a": "È il nome con cui Alberto Migliorini firma i libri per bambini. Idee, testi e illustrazioni nascono con l’AI; poi li rivede a mano, riga per riga."
       }
     ],
     "altriK": "Sempre di Zio Oreste",
@@ -298,17 +298,17 @@
     "altriCta": "Scoprili →"
   },
   "colorare": {
-    "title": "Detective delle Tracce — libri da colorare per bambini 4-7 anni | Zio Oreste",
-    "description": "Segui le impronte, indovina gli animali e colorali: 10 casi per piccoli detective della natura. Mistero nel Bosco, Mistero nella Savana e Doppio Mistero, di Zio Oreste.",
+    "title": "Detective delle Tracce — libri da colorare 4-7 anni",
+    "description": "Segui le impronte, indovina l’animale e coloralo: 10 casi per piccoli detective della natura, nel bosco e nella savana. Di Zio Oreste.",
     "briciola": "Libri da colorare",
     "k": "Zio Oreste · collana per 4-7 anni",
     "titolo": "Detective delle Tracce",
-    "lead": "Stanotte è piovuto e sul sentiero sono spuntate tante impronte. Chi è passato di qui? Segui gli indizi, scopri l'animale, poi coloralo.",
+    "lead": "Stanotte è piovuto e sul sentiero sono spuntate tante impronte. Chi è passato di qui? Segui gli indizi, scopri l’animale, poi coloralo.",
     "passiTitolo": "Come funziona un caso",
     "passi": [
       {
         "b": "1 · Osserva",
-        "t": "Guarda l'impronta."
+        "t": "Guarda l’impronta."
       },
       {
         "b": "2 · Indovina",
@@ -384,16 +384,16 @@
   },
   "ideagrafica": {
     "title": "IdeaGrafica — disegnare esercizi di calcio | miglio.digital",
-    "description": "IdeaGrafica è lo strumento di Ideacalcio.net per disegnare esercizi di calcio: campi, giocatori, frecce e una scheda pronta da stampare per l'allenamento.",
-    "k": "L'officina · app",
+    "description": "IdeaGrafica è lo strumento di Ideacalcio.net per disegnare esercizi di calcio: campi, giocatori, frecce e una scheda pronta da stampare per l’allenamento.",
+    "k": "L’officina · app",
     "titolo": "IdeaGrafica",
     "lead": "Un modo semplice per disegnare gli esercizi di calcio: campo, giocatori, frecce. E una scheda pronta da portare al campo.",
     "cta": "Apri IdeaGrafica su Ideacalcio.net"
   },
   "tablet": {
-    "title": "I tablet di casa — due pannelli su misura | miglio.digital",
-    "description": "Vecchi tablet diventati pannelli: uno a muro con meteo, radar, allerte e la casa (Daikin, Shelly, BTicino), uno per un tifoso con partite e meteo, in tre temi. Come funzionano, in un'anteprima interattiva.",
-    "k": "L'officina · casa",
+    "title": "I tablet di casa — pannelli su misura | miglio.digital",
+    "description": "Vecchi tablet diventati pannelli di casa: meteo, radar, allerte, luci e clima a colpo d’occhio, più uno per un tifoso. Come funzionano, in anteprima.",
+    "k": "L’officina · casa",
     "titolo": "I tablet che parlano con la casa",
     "lead": "Vecchi tablet ripescati dal cassetto e diventati pannelli di casa: quello che serve sapere, scritto in grande, da leggere mentre passi.",
     "istruzioni": "Tocca un nodo, o spostati con il tasto Tab, per vedere cosa arriva sul pannello.",
@@ -412,7 +412,7 @@
         "id": "radar",
         "gruppo": "fonti",
         "nome": "Radar",
-        "spiega": "Radar → la pioggia che arriva, nell'ultima ora."
+        "spiega": "Radar → la pioggia che arriva, nell’ultima ora."
       },
       {
         "id": "allerte",
@@ -457,9 +457,9 @@
     },
     "privacyNota": "Per scelta, qui non trovi dati veri della casa: i numeri sullo schermo sono finti.",
     "muroTitolo": "Il pannello a muro",
-    "muroTesto": "Da una parte quello che succede fuori, dall'altra la casa. In mezzo, uno schermo che si capisce al volo.",
+    "muroTesto": "Da una parte quello che succede fuori, dall’altra la casa. In mezzo, uno schermo che si capisce al volo.",
     "ipad": {
-      "titolo": "L'iPad del tifoso",
+      "titolo": "L’iPad del tifoso",
       "testo": "Un vecchio iPad diventato il pannello di un tifoso: quando si gioca, che tempo farà, se domani si va in bici. Stessi dati, tre vestiti: sceglie chi lo usa.",
       "temiLabel": "Scegli il tema",
       "temi": [
@@ -489,7 +489,7 @@
         "scuolaK": "DOMANI A SCUOLA",
         "scuola": "BICI",
         "scuolaNota": "niente pioggia 7:30–13",
-        "milanK": "MILAN",
+        "milanK": "LA MIA SQUADRA",
         "milan": "DOM 20:45 · vs Squadra Rossa",
         "canale": "canale TV"
       },
@@ -497,28 +497,28 @@
     }
   },
   "alluvione": {
-    "title": "Il film sull'alluvione del Polesine, 1951 | miglio.digital",
-    "description": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po del 1951: foto d'archivio, una voce narrante e il montaggio fatto con l'AI.",
-    "k": "L'officina · film",
-    "titolo": "L'alluvione del Polesine, 1951",
+    "title": "Il film sull’alluvione del Polesine, 1951 | miglio.digital",
+    "description": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po del 1951: foto d’archivio, una voce narrante e il montaggio fatto con l’AI.",
+    "k": "L’officina · film",
+    "titolo": "L’alluvione del Polesine, 1951",
     "lead": "Il 14 novembre 1951 il Po rompe gli argini e allaga il Polesine. Per i 75 anni, i volontari di Protezione Civile hanno voluto raccontarlo in un film di 13 minuti.",
     "durata": "13:41",
-    "cta": "Guardalo nell'archivio dei 75 anni",
-    "nota": "Il film è nell'archivio online dei 75 anni dell'alluvione, insieme a foto e testimonianze, e sul sito della Protezione Civile di Occhiobello.",
+    "cta": "Guardalo nell’archivio dei 75 anni",
+    "nota": "Il film è nell’archivio online dei 75 anni dell’alluvione, insieme a foto e testimonianze, e sul sito della Protezione Civile di Occhiobello.",
     "cta2": "Sul sito della Protezione Civile",
-    "anteprima": "Guarda il film nell'archivio dei 75 anni"
+    "anteprima": "Guarda il film nell’archivio dei 75 anni"
   },
   "hp": {
     "title": "HP LaserJet P1006 su Linux | miglio.digital",
     "description": "Far stampare davvero una HP LaserJet P1006 su Linux Mint e Ubuntu: firmware ricaricato a ogni accensione e fronte/retro manuale. Codice aperto su GitHub.",
-    "k": "L'officina · e poi…",
+    "k": "L’officina · e poi…",
     "titolo": "HP P1006 su Linux",
     "lead": "Una stampante del 2008 che su Linux sembrava funzionare, ma non stampava niente. Ora stampa, anche fronte e retro. Il codice è aperto: se hai lo stesso problema, è tuo.",
     "cta": "Il codice su GitHub"
   },
   "privacy": {
     "title": "Privacy e cookie | miglio.digital",
-    "description": "Cosa misura miglio.digital, con quali strumenti, e come cambiare idea sui cookie.",
+    "description": "Cosa misura miglio.digital, con quali strumenti, quali cookie usa solo se li accetti e come cambiare idea in qualunque momento.",
     "titolo": "Privacy e cookie",
     "aggiornata": "Aggiornata il 9 dicembre 2026.",
     "sezioni": [
@@ -555,26 +555,26 @@
   },
   "nonTrovata": {
     "title": "Qui le tracce finiscono — pagina non trovata | miglio.digital",
-    "description": "Questa pagina non esiste.",
+    "description": "Questa pagina non esiste o è stata spostata. Torna alla home di miglio.digital o fai un giro nell’officina dei progetti serali.",
     "k": "CASO N. 404",
     "titolo": "Qui le tracce <em>finiscono.</em>",
-    "testo": "Zio Oreste ha seguito le impronte fin qui, lente in mano. Ma la pagina che cercavi non c'è: forse è un vecchio indirizzo, forse è scappata nel bosco.",
+    "testo": "Zio Oreste ha seguito le impronte fin qui, lente in mano. Ma la pagina che cercavi non c’è: forse è un vecchio indirizzo, forse è scappata nel bosco.",
     "indizi": [
-      "Indizio n. 1: l'indirizzo non porta da nessuna parte.",
+      "Indizio n. 1: l’indirizzo non porta da nessuna parte.",
       "Indizio n. 2: la strada di casa è qui sotto."
     ],
     "cta": "Torna alla home",
     "cta2": "Vedi i progetti",
     "libroK": "Ti piacciono i misteri?",
     "libro": "Risolvi un caso vero con Detective delle Tracce →",
-    "scena": "Il coniglio Zio Oreste, con cappello da detective e lente d'ingrandimento, guarda un sentiero di impronte che si interrompe."
+    "scena": "Il coniglio Zio Oreste, con cappello da detective e lente d’ingrandimento, guarda un sentiero di impronte che si interrompe."
   },
   "sommelite": {
-    "title": "SommElite — il sito per la formazione di sala e vino | miglio.digital",
-    "description": "SommElite è il sito che ho realizzato per un progetto di formazione di sala e consulenza vino per ristoratori: bilingue, veloce e pensato per i motori di ricerca.",
-    "k": "L'officina · sito",
+    "title": "SommElite — sito per formazione di sala e vino",
+    "description": "SommElite è il sito che ho realizzato per un progetto di formazione di sala e consulenza vino per ristoratori: bilingue, veloce, facile da trovare.",
+    "k": "L’officina · sito",
     "titolo": "SommElite",
-    "lead": "Due Migliori Sommelier d'Italia AIS formano le brigate di sala su servizio, vino e clienti. Il loro sito l'ho costruito io: chiaro per chi gestisce un ristorante, veloce sul telefono, facile da trovare.",
+    "lead": "Due Migliori Sommelier d’Italia AIS formano le brigate di sala su servizio, vino e clienti. Il loro sito l’ho costruito io: chiaro per chi gestisce un ristorante, veloce sul telefono, facile da trovare.",
     "punti": [
       "Italiano e inglese, pagina per pagina",
       "Testi scritti per chi ha un locale: problemi veri, risposte concrete",

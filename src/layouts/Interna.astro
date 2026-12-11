@@ -27,6 +27,7 @@ const altra = p.lang === 'it' ? 'en' : 'it';
           </ol>
         </nav>
       )}
+      <button type="button" class="ferma" id="fermaInt" aria-pressed="false" aria-label={T.comune.pausa} data-track="motion_toggle"><span aria-hidden="true" class="ico-pausa">❚❚</span><span aria-hidden="true" class="ico-play">▶</span></button>
       <nav class="lingua" aria-label={T.comune.lingua}>
         {p.lang === 'it'
           ? <><span aria-current="true" lang="it">IT</span><a href={percorso('en', p.path)} hreflang="en" lang="en" data-track="language_switch" data-p-to="en">EN<span class="sr"> – English</span></a></>
@@ -39,3 +40,11 @@ const altra = p.lang === 'it' ? 'en' : 'it';
   </main>
   <slot name="fine" />
 </Base>
+<script>
+const r = document.documentElement, btn = document.getElementById('fermaInt') as HTMLButtonElement;
+const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const salvato = localStorage.getItem('animazioni');
+const set = (v: boolean, salva: boolean) => { r.classList.toggle('fermo', v); btn.setAttribute('aria-pressed', String(v)); if (salva) localStorage.setItem('animazioni', v ? 'ferme' : 'vive'); };
+set(salvato ? salvato === 'ferme' : ridotto, false);
+btn.addEventListener('click', () => set(!r.classList.contains('fermo'), true));
+</script>

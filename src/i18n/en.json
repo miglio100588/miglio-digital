@@ -25,7 +25,7 @@
     }
   },
   "contatti": {
-    "telegramTesto": "Hi Alberto, I saw miglio.digital and I'm writing about ",
+    "telegramTesto": "Hi Alberto, I saw miglio.digital and I’m writing about ",
     "telegram": "Telegram",
     "linkedin": "LinkedIn",
     "github": "GitHub",
@@ -55,7 +55,7 @@
         "anno": "2005",
         "tag": "CUSTOMERS",
         "luogo": "Cashier, Marina di Venezia",
-        "testo": "Seven summers at a campsite till, with guests from half of Europe. That's where I learned to put the customer first, in more than one language."
+        "testo": "Seven summers at a campsite till, with guests from half of Europe. That’s where I learned to put the customer first, in more than one language."
       },
       {
         "s": 222,
@@ -83,7 +83,7 @@
         "anno": "2014",
         "tag": "AUTOMATION",
         "luogo": "Digital Channel Specialist",
-        "testo": "If a colleague does it three times, I automate it. And I gather every channel's numbers into a single dashboard."
+        "testo": "If a colleague does it three times, I automate it. And I gather every channel’s numbers into a single dashboard."
       },
       {
         "s": 672,
@@ -130,10 +130,10 @@
     ],
     "officinaK": "THE WORKSHOP",
     "officinaTitolo": "AI projects, <em>small</em> and big.",
-    "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All of them in real people's hands.",
+    "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All of them in real people’s hands.",
     "tuttiProgetti": "All projects →",
-    "chiTitolo": "Let's talk, <em>over a coffee.</em>",
-    "chiTesto": "I've spent 13+ years in digital banking, now as a Product Owner: internet banking, open banking, Lean. My job is getting people, tech and business on the same page, from idea to release. And before I talk about something, I try it.",
+    "chiTitolo": "Let’s talk, <em>over a coffee.</em>",
+    "chiTesto": "I’ve spent 13+ years in digital banking, now as a Product Owner: internet banking, open banking, Lean. My job is getting people, tech and business on the same page, from idea to release. And before I talk about something, I try it.",
     "chips": [
       "PSPO I",
       "Scrum",
@@ -175,7 +175,7 @@
       "tipo": "WEBSITE",
       "marca": "SOMMELITE.IT",
       "titolo": "SommElite",
-      "testo": "The website of two of Italy's Best Sommeliers, who train restaurant floor staff. Bilingual, fast, built to be found.",
+      "testo": "The website of two of Italy’s Best Sommeliers, who train restaurant floor staff. Bilingual, fast, built to be found.",
       "cta": "Discover the project →"
     },
     "tablet": {
@@ -191,7 +191,7 @@
       "tipo": "FILM",
       "marca": "13:41",
       "titolo": "The 1951 Polesine flood",
-      "testo": "The Civil Protection volunteers' film for the 75th anniversary of the Po levee breach: archive photos, one voice, edited with AI.",
+      "testo": "The Civil Protection volunteers’ film for the 75th anniversary of the Po levee breach: archive photos, one voice, edited with AI.",
       "cta": "Watch the film →"
     },
     "epoi": {
@@ -219,19 +219,19 @@
     }
   },
   "sideGigs": {
-    "title": "The workshop — side gigs and AI projects by Alberto Migliorini",
-    "description": "Children's books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
+    "title": "The workshop — side gigs and AI projects",
+    "description": "Children’s books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
     "k": "SIDE GIGS",
     "titolo": "The workshop",
     "testo": "What I build in the evenings, with AI and with my hands. All of it used by real people: children, coaches, volunteers, my family.",
     "apri": "Open"
   },
   "zioOreste": {
-    "title": "Zio Oreste — children's books | miglio.digital",
-    "description": "Zio Oreste writes children's books: È ora della pappa!, bilingual Italian-English, and the Detective delle Tracce colouring series.",
+    "title": "Zio Oreste — children’s books | miglio.digital",
+    "description": "Zio Oreste writes children’s books: È ora della pappa!, bilingual Italian-English, and the Detective delle Tracce colouring series.",
     "k": "The workshop · books",
     "titolo": "Zio Oreste",
-    "testo": "Zio Oreste is the name I sign my children's books with. Ideas, words and pictures start with AI; then I check them by hand, line by line.",
+    "testo": "Zio Oreste is the name I sign my children’s books with. Ideas, words and pictures start with AI; then I check them by hand, line by line.",
     "pappaTesto": "The bilingual book for the table: 50 foods, 50 rhymes, Italian and English. Ages 0 to 3.",
     "pappaCta": "About the book →",
     "colorareTitolo": "Detective delle Tracce",
@@ -239,18 +239,18 @@
     "colorareCta": "About the series →"
   },
   "pappa": {
-    "title": "È ora della pappa! It's time to eat! — a bilingual book by Zio Oreste",
-    "description": "Fifty foods and fifty rhymes in Italian and English, to read at the table with little ones. Zio Oreste's bilingual book, on Amazon in paperback and eBook.",
+    "title": "È ora della pappa! A bilingual book by Zio Oreste",
+    "description": "Fifty foods and fifty rhymes in Italian and English, to read at the table with little ones. Zio Oreste’s bilingual book, on Amazon.",
     "briciola": "Time to eat",
     "k": "Zio Oreste · bilingual book",
     "titolo": "È ora della pappa!",
-    "titoloAlt": "It's time to eat!",
+    "titoloAlt": "It’s time to eat!",
     "lead": "Little words to savour together. A book for the little ones, a help for the grown-ups.",
     "amazon": "See it on Amazon.it",
-    "dentroCta": "What's inside",
+    "dentroCta": "What’s inside",
     "copertinaAlt": "Cover placeholder: È ora della pappa!",
     "copertinaLingue": "ITALIANO · ENGLISH",
-    "dentroTitolo": "What's inside",
+    "dentroTitolo": "What’s inside",
     "dentro": [
       {
         "n": "50",
@@ -290,7 +290,7 @@
       },
       {
         "q": "Who is Zio Oreste?",
-        "a": "It's the name Alberto Migliorini signs the children's books with. Ideas, words and pictures start with AI; then every line is checked by hand."
+        "a": "It’s the name Alberto Migliorini signs the children’s books with. Ideas, words and pictures start with AI; then every line is checked by hand."
       }
     ],
     "altriK": "Also by Zio Oreste",
@@ -298,8 +298,8 @@
     "altriCta": "Discover them →"
   },
   "colorare": {
-    "title": "Detective delle Tracce — colouring books for ages 4-7 | Zio Oreste",
-    "description": "Follow the tracks, guess the animals and colour them in: 10 cases for little nature detectives. Mistero nel Bosco, Mistero nella Savana and Doppio Mistero, by Zio Oreste.",
+    "title": "Detective delle Tracce — colouring books, ages 4-7",
+    "description": "Follow the tracks, guess the animal and colour it in: 10 cases for little nature detectives, in the woods and the savannah. By Zio Oreste.",
     "briciola": "Colouring books",
     "k": "Zio Oreste · series for ages 4-7 · in Italian",
     "titolo": "Detective delle Tracce",
@@ -375,7 +375,7 @@
       },
       {
         "q": "Are the footprints real?",
-        "a": "They are simplified and not to scale: they are for playing. That's why there are clues too."
+        "a": "They are simplified and not to scale: they are for playing. That’s why there are clues too."
       }
     ],
     "altriK": "Also by Zio Oreste",
@@ -384,15 +384,15 @@
   },
   "ideagrafica": {
     "title": "IdeaGrafica — draw football drills | miglio.digital",
-    "description": "IdeaGrafica is Ideacalcio.net's tool for drawing football drills: pitches, players, arrows and a sheet ready to print for training.",
+    "description": "IdeaGrafica is Ideacalcio.net’s tool for drawing football drills: pitches, players, arrows and a sheet ready to print for training.",
     "k": "The workshop · app",
     "titolo": "IdeaGrafica",
     "lead": "A simple way to draw football drills: pitch, players, arrows. And a sheet ready to take to training.",
     "cta": "Open IdeaGrafica on Ideacalcio.net"
   },
   "tablet": {
-    "title": "The home tablets — two made-to-measure panels | miglio.digital",
-    "description": "Old tablets turned into panels: one on the wall with weather, radar, alerts and the house (Daikin, Shelly, BTicino), one for a football fan with matches and weather, in three themes. How they work, in an interactive preview.",
+    "title": "The home tablets — made-to-measure panels",
+    "description": "Old tablets turned into home panels: weather, radar, alerts, lights and climate at a glance, plus one for a football fan. How they work, in a preview.",
     "k": "The workshop · home",
     "titolo": "The tablets that talk to the house",
     "lead": "Old tablets rescued from a drawer and turned into home panels: what you need to know, in big type, readable as you walk by.",
@@ -406,7 +406,7 @@
         "id": "meteo",
         "gruppo": "fonti",
         "nome": "Weather",
-        "spiega": "Weather → temperature, sky, and today's low and high."
+        "spiega": "Weather → temperature, sky, and today’s low and high."
       },
       {
         "id": "radar",
@@ -455,12 +455,12 @@
       "luci": "LIGHTS · AWAY",
       "nota": "Sample values."
     },
-    "privacyNota": "By design, there's no real data from the house here: the numbers on screen are made up.",
+    "privacyNota": "By design, there’s no real data from the house here: the numbers on screen are made up.",
     "muroTitolo": "The wall panel",
-    "muroTesto": "What's happening outside on one side, the house on the other. In between, a screen you get at a glance.",
+    "muroTesto": "What’s happening outside on one side, the house on the other. In between, a screen you get at a glance.",
     "ipad": {
-      "titolo": "The fan's iPad",
-      "testo": "An old iPad turned into a football fan's panel: when the match is, what the weather will be, whether tomorrow is a bike day. Same data, three looks: whoever uses it picks one.",
+      "titolo": "The fan’s iPad",
+      "testo": "An old iPad turned into a football fan’s panel: when the match is, what the weather will be, whether tomorrow is a bike day. Same data, three looks: whoever uses it picks one.",
       "temiLabel": "Pick a theme",
       "temi": [
         {
@@ -489,7 +489,7 @@
         "scuolaK": "SCHOOL TOMORROW",
         "scuola": "BIKE",
         "scuolaNota": "no rain 7:30–13",
-        "milanK": "MILAN",
+        "milanK": "MY TEAM",
         "milan": "SUN 20:45 · vs Red Team",
         "canale": "TV channel"
       },
@@ -498,13 +498,13 @@
   },
   "alluvione": {
     "title": "The film about the 1951 Polesine flood | miglio.digital",
-    "description": "The Civil Protection volunteers' film for the 75th anniversary of the 1951 Po levee breach: archive photos, one narrating voice and AI-assisted editing.",
+    "description": "The Civil Protection volunteers’ film for the 75th anniversary of the 1951 Po levee breach: archive photos, one narrating voice and AI-assisted editing.",
     "k": "The workshop · film",
     "titolo": "The 1951 Polesine flood",
     "lead": "On 14 November 1951 the Po broke its banks and flooded the Polesine. For the 75th anniversary, the Civil Protection volunteers wanted to tell the story in a 13-minute film.",
     "durata": "13:41",
     "cta": "Watch it in the 75th-anniversary archive",
-    "nota": "The film is in the online archive for the flood's 75th anniversary, alongside photos and first-hand accounts, and on the Occhiobello Civil Protection website.",
+    "nota": "The film is in the online archive for the flood’s 75th anniversary, alongside photos and first-hand accounts, and on the Occhiobello Civil Protection website.",
     "cta2": "On the Civil Protection website",
     "anteprima": "Watch the film in the 75th-anniversary archive"
   },
@@ -513,12 +513,12 @@
     "description": "Making an HP LaserJet P1006 actually print on Linux Mint and Ubuntu: firmware reloaded at every power-on and manual duplex. Open source on GitHub.",
     "k": "The workshop · and then…",
     "titolo": "HP P1006 on Linux",
-    "lead": "A 2008 printer that seemed to work on Linux but printed nothing. Now it prints, double-sided too. The code is open: if you have the same problem, it's yours.",
+    "lead": "A 2008 printer that seemed to work on Linux but printed nothing. Now it prints, double-sided too. The code is open: if you have the same problem, it’s yours.",
     "cta": "The code on GitHub"
   },
   "privacy": {
     "title": "Privacy and cookies | miglio.digital",
-    "description": "What miglio.digital measures, with which tools, and how to change your mind about cookies.",
+    "description": "What miglio.digital measures, with which tools, which cookies it sets only if you accept, and how to change your mind at any time.",
     "titolo": "Privacy and cookies",
     "aggiornata": "Last updated 9 December 2026.",
     "sezioni": [
@@ -528,7 +528,7 @@
       },
       {
         "h": "What I measure",
-        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don't collect names, emails or other data that identify you, and there are no forms."
+        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don’t collect names, emails or other data that identify you, and there are no forms."
       },
       {
         "h": "Which tools",
@@ -540,7 +540,7 @@
       },
       {
         "h": "External links",
-        "p": "Links to Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net and Civil Protection open other people's sites, with their own privacy rules."
+        "p": "Links to Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net and Civil Protection open other people’s sites, with their own privacy rules."
       },
       {
         "h": "Changing your mind",
@@ -555,10 +555,10 @@
   },
   "nonTrovata": {
     "title": "The tracks end here — page not found | miglio.digital",
-    "description": "This page doesn't exist.",
+    "description": "This page doesn’t exist or has moved. Head back to the miglio.digital home page or take a look around the evening projects workshop.",
     "k": "CASE NO. 404",
     "titolo": "The tracks <em>end here.</em>",
-    "testo": "Zio Oreste followed the footprints all the way here, magnifying glass in hand. But the page you were looking for isn't here: maybe an old address, maybe it ran off into the woods.",
+    "testo": "Zio Oreste followed the footprints all the way here, magnifying glass in hand. But the page you were looking for isn’t here: maybe an old address, maybe it ran off into the woods.",
     "indizi": [
       "Clue no. 1: the address leads nowhere.",
       "Clue no. 2: the way home is right below."
@@ -570,11 +570,11 @@
     "scena": "Zio Oreste the rabbit, in a detective hat and holding a magnifying glass, looks at a trail of footprints that suddenly stops."
   },
   "sommelite": {
-    "title": "SommElite — the website for front-of-house and wine training | miglio.digital",
-    "description": "SommElite is the website I built for a front-of-house training and wine consulting project for restaurateurs: bilingual, fast and search-friendly.",
+    "title": "SommElite — front-of-house and wine training website",
+    "description": "SommElite is the website I built for a front-of-house training and wine consulting project for restaurateurs: bilingual, fast and easy to find.",
     "k": "The workshop · website",
     "titolo": "SommElite",
-    "lead": "Two of Italy's Best Sommeliers (AIS) train restaurant floor teams on service, wine and guests. I built their website: clear for restaurant owners, fast on a phone, easy to find.",
+    "lead": "Two of Italy’s Best Sommeliers (AIS) train restaurant floor teams on service, wine and guests. I built their website: clear for restaurant owners, fast on a phone, easy to find.",
     "punti": [
       "Italian and English, page by page",
       "Copy written for restaurant owners: real problems, concrete answers",
