@@ -22,7 +22,7 @@ function quadrante(el, max, step, label, rd) {
   for (let i = 0; i <= (max / step) * 2; i++) {
     const v = (i * step) / 2, a = ((a0 + ((a1 - a0) * v) / max) * Math.PI) / 180, M = i % 2 === 0, r1 = M ? r - 15 : r - 8;
     s += `<line class="tk ${rd && v >= rd ? 'rossa' : ''}" x1="${c + r1 * Math.sin(a)}" y1="${c - r1 * Math.cos(a)}" x2="${c + r * Math.sin(a)}" y2="${c - r * Math.cos(a)}" stroke-width="${M ? 3 : 1.4}"/>`;
-    if (M) { const rn = r - 33; s += `<text class="num" x="${c + rn * Math.sin(a)}" y="${c - rn * Math.cos(a) + 5}" text-anchor="middle">${v}</text>`; }
+    if (M) { const rn = r - 40; s += `<text class="num" x="${c + rn * Math.sin(a)}" y="${c - rn * Math.cos(a) + 9}" text-anchor="middle">${v}</text>`; }
   }
   s += `<text class="marca" x="150" y="112" text-anchor="middle">Miglio</text><text class="lab" x="150" y="205" text-anchor="middle">${label}</text><g class="agoG"><line class="ago" x1="150" y1="166" x2="150" y2="44"/></g><circle cx="150" cy="150" r="12" fill="url(#cr)"/></svg>`;
   el.innerHTML = s;
