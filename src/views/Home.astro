@@ -42,7 +42,7 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
       <div class="dial" id="dA" aria-hidden="true"></div>
       <div class="centro">
         <h1>Alberto <em>Migliorini</em></h1>
-        <p>{H.sottotitolo}</p>
+        <p set:html={H.sottotitolo} />
         <div class="lcd glass scuro" id="lcd" role="status" aria-live="polite">{H.lcdSpento}</div>
       </div>
       <div class="dial" id="dB" aria-hidden="true"></div>
