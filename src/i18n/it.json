@@ -3,13 +3,13 @@
   "comune": {
     "salta": "Salta al contenuto",
     "menu": "Menu",
-    "briciole": "Briciole di pane",
+    "briciole": "Sei qui",
     "home": "Home",
-    "sideGigs": "Side gigs",
+    "sideGigs": "L'officina",
     "nuovaScheda": "(si apre in una nuova scheda)",
     "pausa": "Ferma le animazioni",
     "suono": "Suono",
-    "riprendi": "Riavvia le animazioni",
+    "riprendi": "Riprendi le animazioni",
     "lingua": "Lingua",
     "torna": "← Torna a miglio.digital",
     "footerFirma": "Costruito a mano a Rovigo, in una domenica d'inverno.",
@@ -18,9 +18,9 @@
     "preferenzeCookie": "Preferenze cookie",
     "consenso": {
       "titolo": "Posso misurare le visite?",
-      "testo": "Uso Google Analytics per capire quali pagine servono davvero. Con il tuo consenso salva qualche cookie; se rifiuti, conto le visite in forma anonima e senza cookie.",
-      "accetta": "Accetta",
-      "rifiuta": "Rifiuta",
+      "testo": "Uso Google Analytics per capire quali pagine servono davvero. Se accetti, salva qualche cookie. Se rifiuti, conto le visite lo stesso, in forma anonima e senza cookie.",
+      "accetta": "Accetto",
+      "rifiuta": "Rifiuto",
       "dettagli": "Dettagli nella privacy"
     }
   },
@@ -39,38 +39,38 @@
     "navOfficina": "Officina",
     "navContatti": "Contatti",
     "luogo": "ROVIGO · POLESINE",
-    "sottotitolo": "Di giorno Product Owner, Lean agent nel sangue. La sera l'officina AI è sempre aperta.",
+    "sottotitolo": "Di giorno faccio il Product Owner, con il Lean nel sangue. La sera apro l'officina e costruisco con l'AI.",
     "lcdSpento": "MOTORE SPENTO",
     "lcdAvvio": "AVVIAMENTO…",
-    "lcdAcceso": "IN MOTO · SCORRI",
-    "chiave": "Accensione: avvia il viaggio",
+    "lcdAcceso": "IN MOTO · SCENDI ↓",
+    "chiave": "Accendi il motore e parti",
     "targa": "ACCENSIONE",
     "scendi": "↓ VENT'ANNI DI STRADA",
     "hudUnita": "SCROLL KM/H",
     "percorsoK": "IL PERCORSO",
     "percorsoTitolo": "Ogni miglio <em>conta.</em>",
-    "percorsoTesto": "Dal primo stipendio a oggi, sempre con le mani dentro alle cose.",
+    "percorsoTesto": "Dal primo stipendio a oggi, sempre con le mani in pasta.",
     "tappe": [
       {
         "s": 110,
         "anno": "2005",
-        "tag": "MANI",
+        "tag": "CLIENTI",
         "luogo": "Marina di Venezia",
-        "testo": "Sette estati alla cassa di un campeggio. Si impara a risolvere, con la coda davanti."
+        "testo": "Sette estati alla cassa di un campeggio, con ospiti da mezza Europa. Lì ho imparato a mettere al centro il cliente, e a farlo in più lingue."
       },
       {
         "s": 235,
         "anno": "2007",
         "tag": "CODICE",
         "luogo": "Perito informatico",
-        "testo": "Diploma con 100. Matematica e informatica, le mie materie preferite."
+        "testo": "Diplomato con 100. Matematica e informatica erano già le mie preferite."
       },
       {
         "s": 360,
         "anno": "2011",
         "tag": "TESI",
         "luogo": "Ingegneria, Ferrara",
-        "testo": "Una tesi pratica: PC che si installano da soli. Meno ore, meno errori."
+        "testo": "Una tesi sul campo: PC che si installano da soli. Meno ore perse, meno errori."
       },
       {
         "s": 485,
@@ -84,7 +84,7 @@
         "anno": "2015",
         "tag": "WEB",
         "luogo": "Siti e analytics",
-        "testo": "Rifaccio siti e landing. E imparo a misurare prima di decidere."
+        "testo": "Rifaccio siti e landing. E mi do una regola: prima misuro, poi decido."
       },
       {
         "s": 735,
@@ -98,14 +98,14 @@
         "anno": "2021",
         "tag": "CAMBIO",
         "luogo": "Analisi IT",
-        "testo": "Una fusione e tanti processi da ridisegnare. Dal codice al quadro d'insieme."
+        "testo": "Una fusione e tanti processi da ridisegnare. Alzo lo sguardo dal codice al quadro intero."
       },
       {
         "s": 985,
         "anno": "2022",
         "tag": "TEAM",
         "luogo": "Product Owner",
-        "testo": "Un internet banking da ripensare, con un team internazionale."
+        "testo": "Un internet banking da ripensare, insieme a un team internazionale."
       },
       {
         "s": 1110,
@@ -119,15 +119,15 @@
         "anno": "Oggi",
         "tag": "SEMPRE",
         "luogo": "Product Owner · Lean agent",
-        "testo": "Di giorno internet banking e Lean. La sera l'officina AI è sempre aperta."
+        "testo": "Di giorno internet banking e Lean. La sera, l'officina."
       }
     ],
     "officinaK": "L'OFFICINA",
     "officinaTitolo": "Progetti AI, <em>piccoli</em> e grandi.",
-    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l'AI. Tutti usati da persone vere.",
+    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l'AI. Tutti finiti in mano a persone vere.",
     "tuttiProgetti": "Tutti i progetti →",
     "chiTitolo": "Parliamone, <em>davanti a un caffè.</em>",
-    "chiTesto": "Oltre 13 anni nel digitale bancario, oggi da Product Owner: internet banking, open banking, Lean. Metto d'accordo persone, tecnologia e business, dall'idea al rilascio. E prima di parlare di una cosa, la provo.",
+    "chiTesto": "Da più di 13 anni lavoro nel digitale bancario, oggi come Product Owner: internet banking, open banking, Lean. Il mio mestiere è mettere d'accordo persone, tecnologia e business, dall'idea al rilascio. E prima di parlare di una cosa, la provo.",
     "chips": [
       "PSPO I",
       "Scrum",
@@ -161,14 +161,14 @@
       "marca": "IDEACALCIO.NET",
       "titolo": "IdeaGrafica",
       "testo": "Campi, giocatori e frecce: l'allenatore disegna l'esercizio e stampa la scheda per il campo.",
-      "cta": "Cos'è IdeaGrafica →"
+      "cta": "Scopri IdeaGrafica →"
     },
     "tablet": {
       "num": "04",
       "tipo": "CASA",
       "marca": "API + DOMOTICA",
       "titolo": "I tablet che parlano con la casa",
-      "testo": "Vecchi tablet tirati fuori dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Ognuno su misura per chi lo guarda, anche con il suo tema.",
+      "testo": "Vecchi tablet ripescati dal cassetto e diventati pannelli di casa: meteo, partite, luci e clima a colpo d'occhio. Ognuno su misura per chi lo usa, con il suo tema.",
       "cta": "Guarda come funzionano →"
     },
     "alluvione": {
@@ -177,7 +177,7 @@
       "marca": "13:41",
       "titolo": "L'alluvione del Polesine, 1951",
       "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d'archivio, una voce e il montaggio fatto con l'AI.",
-      "cta": "Il film →"
+      "cta": "Guarda il film →"
     },
     "epoi": {
       "num": "06",
@@ -203,19 +203,19 @@
     }
   },
   "sideGigs": {
-    "title": "Side gigs — i progetti serali di Alberto Migliorini",
+    "title": "L'officina — side gigs e progetti AI di Alberto Migliorini",
     "description": "Libri per bambini, un'app per allenatori, un pannello domestico e un film sull'alluvione del 1951: i progetti costruiti la sera con l'AI.",
-    "k": "L'OFFICINA",
-    "titolo": "Side gigs",
+    "k": "SIDE GIGS",
+    "titolo": "L'officina",
     "testo": "Quello che costruisco la sera, con l'AI e con le mani. Tutto è usato da persone vere: bambini, allenatori, volontari, la mia famiglia.",
     "apri": "Apri"
   },
   "zioOreste": {
     "title": "Zio Oreste — libri per bambini | miglio.digital",
     "description": "Zio Oreste firma libri per bambini: È ora della pappa!, bilingue italiano-inglese, e la collana da colorare Detective delle Tracce.",
-    "k": "Side gigs · libri",
+    "k": "L'officina · libri",
     "titolo": "Zio Oreste",
-    "testo": "È la firma dei libri per bambini nati nell'officina serale: idee, testi e illustrazioni costruiti con l'aiuto dell'AI e rivisti a mano, riga per riga.",
+    "testo": "Zio Oreste è il nome con cui firmo i libri per bambini. Idee, testi e illustrazioni nascono con l'AI; poi li rivedo a mano, riga per riga.",
     "pappaTesto": "Il libro bilingue per la tavola: 50 cibi, 50 filastrocche, italiano e inglese. Da 0 a 3 anni.",
     "pappaCta": "Scopri il libro →",
     "colorareTitolo": "Detective delle Tracce",
@@ -274,7 +274,7 @@
       },
       {
         "q": "Chi è Zio Oreste?",
-        "a": "È la firma dei libri per bambini nati nell'officina serale di Alberto Migliorini: idee, testi e illustrazioni costruiti con l'aiuto dell'AI e rivisti a mano, riga per riga."
+        "a": "È il nome con cui Alberto Migliorini firma i libri per bambini. Idee, testi e illustrazioni nascono con l'AI; poi li rivede a mano, riga per riga."
       }
     ],
     "altriK": "Sempre di Zio Oreste",
@@ -369,7 +369,7 @@
   "ideagrafica": {
     "title": "IdeaGrafica — disegnare esercizi di calcio | miglio.digital",
     "description": "IdeaGrafica è lo strumento di Ideacalcio.net per disegnare esercizi di calcio: campi, giocatori, frecce e una scheda pronta da stampare per l'allenamento.",
-    "k": "Side gigs · app",
+    "k": "L'officina · app",
     "titolo": "IdeaGrafica",
     "lead": "Un modo semplice per disegnare gli esercizi di calcio: campo, giocatori, frecce. E una scheda pronta da portare al campo.",
     "cta": "Apri IdeaGrafica su Ideacalcio.net"
@@ -377,9 +377,9 @@
   "tablet": {
     "title": "I tablet di casa — due pannelli su misura | miglio.digital",
     "description": "Vecchi tablet diventati pannelli: uno a muro con meteo, radar, allerte e la casa (Daikin, Shelly, BTicino), uno per un tifoso con partite e meteo, in tre temi. Come funzionano, in un'anteprima interattiva.",
-    "k": "Side gigs · casa",
+    "k": "L'officina · casa",
     "titolo": "I tablet che parlano con la casa",
-    "lead": "Vecchi tablet che erano nel cassetto, diventati pannelli di casa. Mettono insieme quello che serve sapere, in grande, da leggere passando.",
+    "lead": "Vecchi tablet ripescati dal cassetto e diventati pannelli di casa: quello che serve sapere, scritto in grande, da leggere mentre passi.",
     "istruzioni": "Tocca un nodo, o spostati con il tasto Tab, per vedere cosa arriva sul pannello.",
     "istruzioniVuoto": "Scegli un nodo per vedere cosa arriva sul pannello.",
     "fontiLabel": "Da fuori",
@@ -483,7 +483,7 @@
   "alluvione": {
     "title": "Il film sull'alluvione del Polesine, 1951 | miglio.digital",
     "description": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po del 1951: foto d'archivio, una voce narrante e il montaggio fatto con l'AI.",
-    "k": "Side gigs · film",
+    "k": "L'officina · film",
     "titolo": "L'alluvione del Polesine, 1951",
     "lead": "Il 14 novembre 1951 il Po rompe gli argini e allaga il Polesine. Per i 75 anni, i volontari di Protezione Civile hanno voluto raccontarlo in un film di 13 minuti.",
     "durata": "13:41",
@@ -493,9 +493,9 @@
   "hp": {
     "title": "HP LaserJet P1006 su Linux | miglio.digital",
     "description": "Far stampare davvero una HP LaserJet P1006 su Linux Mint e Ubuntu: firmware ricaricato a ogni accensione e fronte/retro manuale. Codice aperto su GitHub.",
-    "k": "Side gigs · e poi…",
+    "k": "L'officina · e poi…",
     "titolo": "HP P1006 su Linux",
-    "lead": "Una stampante del 2008 che su Linux sembrava funzionare, ma non stampava niente. Ora stampa, anche fronte e retro. Il codice è aperto, per chi ha lo stesso problema.",
+    "lead": "Una stampante del 2008 che su Linux sembrava funzionare, ma non stampava niente. Ora stampa, anche fronte e retro. Il codice è aperto: se hai lo stesso problema, è tuo.",
     "cta": "Il codice su GitHub"
   },
   "privacy": {

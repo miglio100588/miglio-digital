@@ -3,9 +3,9 @@
   "comune": {
     "salta": "Skip to content",
     "menu": "Menu",
-    "briciole": "Breadcrumb",
+    "briciole": "You are here",
     "home": "Home",
-    "sideGigs": "Side gigs",
+    "sideGigs": "The workshop",
     "nuovaScheda": "(opens in a new tab)",
     "pausa": "Pause animations",
     "suono": "Sound",
@@ -18,7 +18,7 @@
     "preferenzeCookie": "Cookie preferences",
     "consenso": {
       "titolo": "May I measure visits?",
-      "testo": "I use Google Analytics to see which pages are actually useful. With your consent it stores a few cookies; if you decline, visits are counted anonymously and without cookies.",
+      "testo": "I use Google Analytics to see which pages are actually useful. If you accept, it stores a few cookies. If you decline, I still count visits, anonymously and cookie-free.",
       "accetta": "Accept",
       "rifiuta": "Decline",
       "dettagli": "Details in the privacy notice"
@@ -39,11 +39,11 @@
     "navOfficina": "Workshop",
     "navContatti": "Contact",
     "luogo": "ROVIGO · POLESINE",
-    "sottotitolo": "Product Owner by day, Lean agent at heart. At night, the AI workshop is always open.",
+    "sottotitolo": "Product Owner by day, Lean to the bone. In the evening I open the workshop and build things with AI.",
     "lcdSpento": "ENGINE OFF",
     "lcdAvvio": "STARTING…",
-    "lcdAcceso": "RUNNING · SCROLL",
-    "chiave": "Ignition: start the journey",
+    "lcdAcceso": "ENGINE ON · SCROLL ↓",
+    "chiave": "Start the engine and go",
     "targa": "IGNITION",
     "scendi": "↓ TWENTY YEARS ON THE ROAD",
     "hudUnita": "SCROLL KM/H",
@@ -54,23 +54,23 @@
       {
         "s": 110,
         "anno": "2005",
-        "tag": "HANDS",
+        "tag": "CUSTOMERS",
         "luogo": "Marina di Venezia",
-        "testo": "Seven summers at a campsite till. You learn to fix things with a queue waiting."
+        "testo": "Seven summers at a campsite till, with guests from half of Europe. That's where I learned to put the customer first, in more than one language."
       },
       {
         "s": 235,
         "anno": "2007",
         "tag": "CODE",
         "luogo": "IT diploma",
-        "testo": "Top marks. Maths and computing were my favourite subjects."
+        "testo": "Top marks. Maths and computing were already my favourites."
       },
       {
         "s": 360,
         "anno": "2011",
         "tag": "THESIS",
         "luogo": "Engineering, Ferrara",
-        "testo": "A hands-on thesis: PCs that set themselves up. Fewer hours, fewer errors."
+        "testo": "A hands-on thesis: PCs that set themselves up. Fewer hours lost, fewer errors."
       },
       {
         "s": 485,
@@ -84,7 +84,7 @@
         "anno": "2015",
         "tag": "WEB",
         "luogo": "Websites and analytics",
-        "testo": "Rebuilding sites and landing pages. Learning to measure before deciding."
+        "testo": "I rebuild sites and landing pages. And I set myself a rule: measure first, then decide."
       },
       {
         "s": 735,
@@ -98,14 +98,14 @@
         "anno": "2021",
         "tag": "CHANGE",
         "luogo": "IT analysis",
-        "testo": "A merger and many processes to redesign. From code to the big picture."
+        "testo": "A merger and plenty of processes to redesign. I look up from the code to the whole picture."
       },
       {
         "s": 985,
         "anno": "2022",
         "tag": "TEAM",
         "luogo": "Product Owner",
-        "testo": "Rethinking internet banking with an international team."
+        "testo": "Rethinking an internet bank, together with an international team."
       },
       {
         "s": 1110,
@@ -119,15 +119,15 @@
         "anno": "Today",
         "tag": "ALWAYS",
         "luogo": "Product Owner · Lean agent",
-        "testo": "Internet banking and Lean by day. At night, the AI workshop is always open."
+        "testo": "Internet banking and Lean by day. The workshop by night."
       }
     ],
     "officinaK": "THE WORKSHOP",
     "officinaTitolo": "AI projects, <em>small</em> and big.",
-    "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All used by real people.",
+    "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All of them in real people's hands.",
     "tuttiProgetti": "All projects →",
     "chiTitolo": "Let's talk, <em>over a coffee.</em>",
-    "chiTesto": "13+ years in digital banking, now as a Product Owner: internet banking, open banking, Lean. I get people, tech and business on the same page, from idea to release. And before I talk about something, I try it.",
+    "chiTesto": "I've spent 13+ years in digital banking, now as a Product Owner: internet banking, open banking, Lean. My job is getting people, tech and business on the same page, from idea to release. And before I talk about something, I try it.",
     "chips": [
       "PSPO I",
       "Scrum",
@@ -145,7 +145,7 @@
       "marca": "ZIO ORESTE",
       "titolo": "È ora della pappa!",
       "testo": "Fifty foods and fifty rhymes, in Italian and English, to read at the table with little ones.",
-      "cta": "About the book →"
+      "cta": "Discover the book →"
     },
     "colorare": {
       "num": "02",
@@ -161,14 +161,14 @@
       "marca": "IDEACALCIO.NET",
       "titolo": "IdeaGrafica",
       "testo": "Pitches, players and arrows: coaches draw the drill and print the sheet for training.",
-      "cta": "What IdeaGrafica is →"
+      "cta": "Discover IdeaGrafica →"
     },
     "tablet": {
       "num": "04",
       "tipo": "HOME",
       "marca": "APIS + SMART HOME",
       "titolo": "The tablets that talk to the house",
-      "testo": "Old tablets pulled out of a drawer and turned into home panels: weather, matches, lights and climate at a glance. Each made to measure for whoever looks at it, with its own theme too.",
+      "testo": "Old tablets rescued from a drawer and turned into home panels: weather, matches, lights and climate at a glance. Each one made for whoever uses it, with its own theme.",
       "cta": "See how they work →"
     },
     "alluvione": {
@@ -177,7 +177,7 @@
       "marca": "13:41",
       "titolo": "The 1951 Polesine flood",
       "testo": "The Civil Protection volunteers' film for the 75th anniversary of the Po levee breach: archive photos, one voice, edited with AI.",
-      "cta": "The film →"
+      "cta": "Watch the film →"
     },
     "epoi": {
       "num": "06",
@@ -203,19 +203,19 @@
     }
   },
   "sideGigs": {
-    "title": "Side gigs — Alberto Migliorini's evening projects",
+    "title": "The workshop — side gigs and AI projects by Alberto Migliorini",
     "description": "Children's books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
-    "k": "THE WORKSHOP",
-    "titolo": "Side gigs",
+    "k": "SIDE GIGS",
+    "titolo": "The workshop",
     "testo": "What I build in the evenings, with AI and with my hands. All of it used by real people: children, coaches, volunteers, my family.",
     "apri": "Open"
   },
   "zioOreste": {
     "title": "Zio Oreste — children's books | miglio.digital",
     "description": "Zio Oreste writes children's books: È ora della pappa!, bilingual Italian-English, and the Detective delle Tracce colouring series.",
-    "k": "Side gigs · books",
+    "k": "The workshop · books",
     "titolo": "Zio Oreste",
-    "testo": "The pen name behind the children's books born in the evening workshop: ideas, words and illustrations built with the help of AI and checked by hand, line by line.",
+    "testo": "Zio Oreste is the name I sign my children's books with. Ideas, words and pictures start with AI; then I check them by hand, line by line.",
     "pappaTesto": "The bilingual book for the table: 50 foods, 50 rhymes, Italian and English. Ages 0 to 3.",
     "pappaCta": "About the book →",
     "colorareTitolo": "Detective delle Tracce",
@@ -274,7 +274,7 @@
       },
       {
         "q": "Who is Zio Oreste?",
-        "a": "The pen name behind the children's books born in Alberto Migliorini's evening workshop: ideas, words and illustrations built with the help of AI and checked by hand, line by line."
+        "a": "It's the name Alberto Migliorini signs the children's books with. Ideas, words and pictures start with AI; then every line is checked by hand."
       }
     ],
     "altriK": "Also by Zio Oreste",
@@ -369,7 +369,7 @@
   "ideagrafica": {
     "title": "IdeaGrafica — draw football drills | miglio.digital",
     "description": "IdeaGrafica is Ideacalcio.net's tool for drawing football drills: pitches, players, arrows and a sheet ready to print for training.",
-    "k": "Side gigs · app",
+    "k": "The workshop · app",
     "titolo": "IdeaGrafica",
     "lead": "A simple way to draw football drills: pitch, players, arrows. And a sheet ready to take to training.",
     "cta": "Open IdeaGrafica on Ideacalcio.net"
@@ -377,9 +377,9 @@
   "tablet": {
     "title": "The home tablets — two made-to-measure panels | miglio.digital",
     "description": "Old tablets turned into panels: one on the wall with weather, radar, alerts and the house (Daikin, Shelly, BTicino), one for a football fan with matches and weather, in three themes. How they work, in an interactive preview.",
-    "k": "Side gigs · home",
+    "k": "The workshop · home",
     "titolo": "The tablets that talk to the house",
-    "lead": "Old tablets that were sitting in a drawer, now home panels. They bring together what you need to know, big, readable in passing.",
+    "lead": "Old tablets rescued from a drawer and turned into home panels: what you need to know, in big type, readable as you walk by.",
     "istruzioni": "Tap a node, or move with the Tab key, to see what reaches the panel.",
     "istruzioniVuoto": "Pick a node to see what reaches the panel.",
     "fontiLabel": "From outside",
@@ -444,7 +444,7 @@
     "muroTesto": "What's happening outside on one side, the house on the other. In between, a screen you get at a glance.",
     "ipad": {
       "titolo": "The fan's iPad",
-      "testo": "An old iPad turned into a football fan's panel: when the match is, what the weather will be, whether tomorrow is a bike day. Same data, three outfits: the user picks.",
+      "testo": "An old iPad turned into a football fan's panel: when the match is, what the weather will be, whether tomorrow is a bike day. Same data, three looks: whoever uses it picks one.",
       "temiLabel": "Pick a theme",
       "temi": [
         {
@@ -483,7 +483,7 @@
   "alluvione": {
     "title": "The film about the 1951 Polesine flood | miglio.digital",
     "description": "The Civil Protection volunteers' film for the 75th anniversary of the 1951 Po levee breach: archive photos, one narrating voice and AI-assisted editing.",
-    "k": "Side gigs · film",
+    "k": "The workshop · film",
     "titolo": "The 1951 Polesine flood",
     "lead": "On 14 November 1951 the Po broke its banks and flooded the Polesine. For the 75th anniversary, the Civil Protection volunteers wanted to tell the story in a 13-minute film.",
     "durata": "13:41",
@@ -493,9 +493,9 @@
   "hp": {
     "title": "HP LaserJet P1006 on Linux | miglio.digital",
     "description": "Making an HP LaserJet P1006 actually print on Linux Mint and Ubuntu: firmware reloaded at every power-on and manual duplex. Open source on GitHub.",
-    "k": "Side gigs · and then…",
+    "k": "The workshop · and then…",
     "titolo": "HP P1006 on Linux",
-    "lead": "A 2008 printer that seemed to work on Linux but printed nothing. Now it prints, double-sided too. The code is open, for anyone with the same problem.",
+    "lead": "A 2008 printer that seemed to work on Linux but printed nothing. Now it prints, double-sided too. The code is open: if you have the same problem, it's yours.",
     "cta": "The code on GitHub"
   },
   "privacy": {
