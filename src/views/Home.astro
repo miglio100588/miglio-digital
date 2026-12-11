@@ -64,7 +64,8 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'tablet', 'alluvione', 'ep
   <div class="p-sticky">
     <div class="p-tit glass" id="pTit"><div class="kk acc">{H.percorsoK}</div>
       <h2 id="percorso-t" set:html={H.percorsoTitolo} />
-      <p>{H.percorsoTesto}</p></div>
+      <p>{H.percorsoTesto}</p>
+      <a class="p-li" href={LINK.linkedin + 'details/experience/'} target="_blank" rel="noopener" data-track="linkedin_esperienze">{H.percorsoLinkedin} <span aria-hidden="true">→</span><span class="sr"> {C.nuovaScheda}</span></a></div>
   </div>
   <ol class="sr" id="lista">{H.tappe.map((x) => <li>{x.anno} — {x.luogo}: {x.testo}</li>)}</ol>
 </section>
@@ -181,6 +182,7 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .p-tit{position:absolute;left:5vw;top:18vh;max-width:440px;border-radius:26px;padding:22px 24px;pointer-events:auto}
 .p-tit h2{font:700 clamp(36px,4.6vw,58px)/.92 var(--cond);margin:6px 0;letter-spacing:-.02em}
 .p-tit p{margin:0;font-size:15px;color:var(--crema)}
+.p-li{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:600 15px Inter,sans-serif;color:var(--acc);text-underline-offset:3px}
 .cart{position:fixed;left:0;top:0;z-index:5;width:330px;border-radius:20px;padding:14px 18px 12px;opacity:0;will-change:transform,opacity;pointer-events:none;transform-origin:0 0}
 .cart .a{display:flex;align-items:baseline;gap:10px;font:700 44px/1 var(--cond);color:#fff;letter-spacing:-.02em}
 .cart .a small{font:600 11px var(--mono);letter-spacing:.08em;color:var(--acc);padding:3px 7px;border:1px solid rgba(255,178,126,.7);border-radius:4px}

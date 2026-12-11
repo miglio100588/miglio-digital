@@ -109,9 +109,9 @@
       {
         "s": 1110,
         "anno": "2024",
-        "tag": "METHOD",
-        "luogo": "PSPO I",
-        "testo": "Scrum.org certified. The method, in black and white."
+        "tag": "PSPO I",
+        "luogo": "Certified Product Owner",
+        "testo": "Professional Scrum Product Owner I, awarded by Scrum.org. What I was already doing every day, now on paper too."
       },
       {
         "s": 1235,
@@ -135,7 +135,8 @@
       "Lean",
       "AI-first",
       "IT · EN"
-    ]
+    ],
+    "percorsoLinkedin": "All my experience on LinkedIn"
   },
   "progetti": {
     "pappa": {
