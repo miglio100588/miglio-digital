@@ -89,7 +89,7 @@ function spegni() {
 let presa = null, dopoTrascina = false;
 key.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
-  presa = { y: e.clientY, mosso: false, passo: 0 };
+  presa = { y: e.clientY, mosso: false, passo: 0 }; dopoTrascina = false; toccato = true; // chi tocca la leva annulla l'accensione automatica
   try { key.setPointerCapture(e.pointerId); } catch (_) {}
 });
 key.addEventListener('pointermove', (e) => {
@@ -100,7 +100,7 @@ key.addEventListener('pointermove', (e) => {
   const verso = acceso ? -dy : dy, corsa = 60;
   const quanto = Math.max(0, Math.min(1, verso / corsa)); // quanto ho spinto verso lo scatto
   if (quanto >= 0.55) { // supera il punto di resistenza: scatta
-    presa = null; dopoTrascina = true; toccato = true; gesto = true;
+    presa = null; dopoTrascina = true; toccato = true; gesto = true; setTimeout(() => (dopoTrascina = false), 400);
     acceso ? spegni() : accendi(false);
     return;
   }
@@ -108,20 +108,21 @@ key.addEventListener('pointermove', (e) => {
   posLeva(acceso ? ON + (OFF - ON) * cede : OFF - (OFF - ON) * cede);
   const p = Math.floor(cede * 12); if (p > presa.passo) { presa.passo = p; gesto = true; tic(0.4 + cede * 2); }
 });
-const rilascia = () => { if (presa?.mosso) { dopoTrascina = true; scattaLeva(acceso); } presa = null; };
+const rilascia = () => { if (presa?.mosso) { dopoTrascina = true; scattaLeva(acceso); setTimeout(() => (dopoTrascina = false), 80); } presa = null; mostraSuono(); };
 key.addEventListener('pointerup', rilascia); key.addEventListener('pointercancel', rilascia);
+key.addEventListener('keydown', () => { toccato = true; });
 key.onclick = () => {
   if (dopoTrascina) { dopoTrascina = false; return; }
   toccato = true; gesto = true;
-  acceso ? spegni() : accendi(false, true);
+  acceso ? spegni() : accendi(false, true); mostraSuono();
 };
 setTimeout(() => { if (!toccato && !acceso) accendi(true); }, ridotto ? 0 : 5000);
 
 /* ================= suono ================= */
 const audio = $('audio');
-const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo()));
+const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo() && gesto)); // prima di un gesto il browser non fa suonare nulla: mostriamo «muto»
 audio.onclick = () => {
-  const v = !suonoAttivo(); impostaSuono(v); mostraSuono(); gesto = true;
+  const v = gesto ? !suonoAttivo() : true; gesto = true; impostaSuono(v); mostraSuono(); if (v) scatto(true);
   track('sound_toggle', { state: v ? 'on' : 'off' });
   if (v && motoreVivo) avviamento(0.3);
 };
@@ -253,7 +254,8 @@ function frame(now) {
   /* fermo: si ridisegna solo se cambia lo scroll */
   const assestato = Math.abs(pT - pS) < 0.00005;
   if (fermo && assestato && !sporco) return;
-  if (now - ultimaDisegno < 32) return; // al massimo ~30 fps: metà lavoro, movimento ancora fluido
+  const oltre = yy > percorso.offsetTop + percorso.offsetHeight - innerHeight * 0.5; // officina e contatti coprono quasi tutta la scena
+  if (now - ultimaDisegno < (oltre ? 100 : 32)) return; // ~30 fps nel percorso, ~10 dietro l'officina
   const dtf = Math.min(120, now - ultimaDisegno); ultimaDisegno = now;
   if (fermo) now = tFermo; else tFermo = now;
   sporco = false;
@@ -380,7 +382,7 @@ tr.addEventListener('focusin', (e) => {
 
 /* ================= pausa ================= */
 function setPausa(v, utente) {
-  fermo = v; sporco = true;
+  fermo = v; sporco = true; tlAvvio?.paused(v); if (v) giri(0, 0);
   pausa.setAttribute('aria-pressed', v); pausa.textContent = v ? '▶' : '❚❚';
   pausa.setAttribute('aria-label', v ? D.riprendi : D.pausa);
   document.documentElement.classList.toggle('fermo', v);
