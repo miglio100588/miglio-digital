@@ -9,7 +9,8 @@ const TG = 150; // periodo del prato e della ghiaia: corto, così il piano non a
 const LUNGO = 7200; // profondità del piano
 const LARGO = 9000; // larghezza del piano
 const VIA = 150; // larghezza della strada
-const MARGINE = 24; // il piano arriva un po' oltre il bordo inferiore dello schermo
+const MARGINE = 24;
+const LONTANO = 4600; // oltre questa distanza gli oggetti sono spariti nella foschia // il piano arriva un po' oltre il bordo inferiore dello schermo
 
 /* cielo: stessa palette del mockup (alba, giorno, pomeriggio, tramonto, sera, notte) */
 const ORE: [number, string, string, string][] = [
@@ -48,29 +49,29 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   /* il piano: prato + strada, con alberi e papaveri in piedi */
   /* due scene 3D separate: il terreno (sempre dietro) e gli oggetti in piedi. Così il telefono non deve ordinare gli alberi insieme al prato */
   const terra = el('suolo');
+  const nebbia = el('nebbia'); // la foschia sta sopra il prato ma dietro agli alberi: quelli vicini restano nitidi
   const suolo = el('suolo');
   /* il prato è a fasce: vicino a piena risoluzione, lontano a risoluzione ridotta (R), oltre solo il colore di `fondo`.
      Un piano unico e grande costringe il telefono a disegnare centinaia di milioni di pixel e finisce la memoria grafica.
      Ogni fascia è grande 1/R e poi ingrandita R volte: il browser la disegna piccola. */
-  const FASCE = [{ y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
+  const FASCE = [{ y0: 3000, y1: 6600, R: 6 }, { y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
   const via = el('via', terra); // la strada: stretta, lunga fino all'orizzonte, nitida
   const oggetti = el('oggetti', suolo); // alberi e papaveri: scorrono di T in T
-  const vicini: { d: HTMLElement; y: number }[] = []; // quelli del primo periodo, che a fine giro passano sotto lo schermo
+  const tutti: { d: HTMLElement; y: number }[] = []; // ogni oggetto: sbiadisce con la distanza (foschia) e si nasconde quando passa sotto lo schermo
   const N = 4; // oltre i 4 periodi (4,8 km di strada finta) gli alberi sono puntini: non servono
   for (let k = 0; k < N; k++) {
     rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(); // stesso motivo in ogni periodo
     for (let j = 0; j < 4; j++) { // uguale in ogni periodo: il motivo si ripete senza salti
       const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 170 + rnd() * 1400), y = k * T + (j + rnd() * 0.8) * (T / 4), h = 170 + rnd() * 110;
-      const a = el('albero', oggetti); if (k === 0) vicini.push({ d: a, y });
+      const a = el('albero', oggetti); tutti.push({ d: a, y });
       a.style.cssText = `left:${(LARGO / 2 + x - h * 0.55).toFixed(0)}px;top:${(y - h).toFixed(0)}px;width:${(h * 1.1).toFixed(0)}px;height:${h.toFixed(0)}px${rnd() < 0.5 ? ';--fl:-1' : ''}`;
     }
     if (k < 2) for (let j = 0; j < 6; j++) { // papaveri solo vicino: lontano non si vedono e costerebbero strati
       const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 8 + rnd() * 40), y = k * T + rnd() * T;
-      const f = el('fiori', oggetti); if (k === 0) vicini.push({ d: f, y });
+      const f = el('fiori', oggetti); tutti.push({ d: f, y });
       f.style.cssText = `left:${(LARGO / 2 + x - 22).toFixed(0)}px;top:${(y - 22).toFixed(0)}px`;
     }
   }
-  const nebbia = el('nebbia');
   const tinta = el('tinta'); // sera e notte sul prato
   const lucciole = el('lucciole');
   for (let i = 0; i < 14; i++) { const l = el('lu', lucciole); l.style.cssText = `left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 100).toFixed(1)}%;animation-delay:${(-rnd() * 6).toFixed(2)}s;animation-duration:${(4 + rnd() * 4).toFixed(2)}s`; }
@@ -111,7 +112,12 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     set(via, 'transform', `translate3d(0,${(-offG).toFixed(1)}px,0)`, 'n');
     set(oggetti, 'transform', `translate3d(0,${(-off).toFixed(1)}px,0)`, 'g');
     /* un oggetto passato sotto il bordo dello schermo si nasconde, prima di finire dietro la telecamera */
-    vicini.forEach((v, i) => set(v.d, 'visibility', v.y - off < -40 ? 'hidden' : 'visible', 'v' + i));
+    /* distanza di ogni oggetto: lontano sbiadisce nella foschia (e così non «spunta» quando il motivo ricomincia), vicino sotto lo schermo sparisce */
+    tutti.forEach((v, i) => {
+      const d = v.y - off;
+      const a = d < -40 ? 0 : Math.max(0, Math.min(1, (LONTANO - d) / 1500));
+      op(v.d, Math.round(a * 20) / 20, 'v' + i);
+    });
     const terreno = 1 - Math.max(0, Math.min(1, (oltre - 0.01) / 0.05));
     op(terra, terreno, 'te'); op(suolo, terreno, 'su');
     ore.forEach((d, i) => op(d, pesoOra(p, i), 'o' + i));
@@ -124,7 +130,12 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     op(luna, notte, 'lu');
     op(tinta, Math.min(1, sera * 0.55 + notte * 0.6), 't');
     set(tinta, 'background', notte > 0.2 ? 'rgba(8,10,26,.85)' : 'rgba(60,28,30,.6)', 'tb');
-    set(nebbia, 'opacity', (Math.max(0.45, 1 - p / 0.25) * (1 - notte * 0.5)).toFixed(3), 'ne');
+    /* la foschia prende il colore del cielo all'orizzonte, ora per ora */
+    let r = 0, g = 0, b = 0, tot = 0;
+    ORE.forEach((o, i) => { const w = pesoOra(p, i); if (!w) return; const c = parseInt(o[3].slice(1), 16); r += w * (c >> 16); g += w * ((c >> 8) & 255); b += w * (c & 255); tot += w; });
+    const q = (x: number) => Math.round(x / tot / 6) * 6; // a gradini: il colore cambia di rado e non si ridisegna a ogni fotogramma
+    set(nebbia, 'background', `linear-gradient(rgba(${q(r)},${q(g)},${q(b)},0),rgba(${q(r)},${q(g)},${q(b)},.6) 42%,rgba(${q(r)},${q(g)},${q(b)},.22) 70%,rgba(${q(r)},${q(g)},${q(b)},0))`, 'nb');
+    set(nebbia, 'opacity', (0.75 * (1 - notte * 0.6)).toFixed(3), 'ne');
     set(colli, 'filter', `brightness(${(1 - notte * 0.75 - sera * 0.25).toFixed(2)})`, 'co');
     op(lucciole, notte, 'lc');
   }

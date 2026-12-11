@@ -1,14 +1,15 @@
 ---
 /** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /side-gigs/ (griglia). */
 import { t, percorso, type Lang } from '../lib/i18n';
-export type IdProgetto = 'pappa' | 'ideagrafica' | 'tablet' | 'alluvione' | 'epoi';
+export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'tablet' | 'alluvione' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
 const { lang, id, titolo: H = 'h3' } = Astro.props;
 const P = (t(lang).progetti as any)[id];
 const L = (p: string) => percorso(lang, p);
-const xl = id !== 'ideagrafica' && id !== 'epoi';
+const xl = id !== 'ideagrafica' && id !== 'epoi' && id !== 'colorare';
 const link: Record<IdProgetto, [string, string][]> = {
-  pappa: [[P.cta, '/side-gigs/zio-oreste/e-ora-della-pappa/'], [P.cta2, '/side-gigs/zio-oreste/libri-da-colorare/']],
+  pappa: [[P.cta, '/side-gigs/zio-oreste/e-ora-della-pappa/']],
+  colorare: [[P.cta, '/side-gigs/zio-oreste/libri-da-colorare/']],
   ideagrafica: [[P.cta, '/side-gigs/ideagrafica/']],
   tablet: [[P.cta, '/side-gigs/tablet-di-casa/']],
   alluvione: [[P.cta, '/side-gigs/alluvione-polesine-1951/']],
@@ -20,6 +21,15 @@ const link: Record<IdProgetto, [string, string][]> = {
   <H class="pz-t">{P.titolo}</H>
   {id === 'pappa' && (
     <div class="vis pappa" aria-hidden="true"><div class="piatto"><svg viewBox="0 0 100 100" focusable="false"><path class="disegno" d="M20,60 C25,35 45,25 55,40 C62,52 75,40 80,55 C84,70 60,82 45,76 C30,72 18,72 20,60 Z M38,50 a3,3 0 1,0 0.1,0 M60,52 a3,3 0 1,0 0.1,0 M42,64 C48,70 56,70 62,64"/></svg></div></div>
+  )}
+  {id === 'colorare' && (
+    <div class="vis colora" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
+      <g class="orme"><ellipse cx="40" cy="150" rx="9" ry="11"/><ellipse cx="78" cy="128" rx="9" ry="11"/><ellipse cx="112" cy="146" rx="9" ry="11"/><ellipse cx="148" cy="120" rx="9" ry="11"/></g>
+      <path class="volpe" d="M196 132 C190 104 200 84 214 74 L206 44 L228 64 C236 60 246 60 254 64 L276 44 L268 74 C282 84 290 104 284 132 C276 152 258 160 240 160 C222 160 204 152 196 132 Z"/>
+      <path class="pieno" d="M214 120 C222 132 258 132 266 120 C262 146 250 152 240 152 C230 152 218 146 214 120 Z"/>
+      <circle class="occhio" cx="226" cy="100" r="4"/><circle class="occhio" cx="254" cy="100" r="4"/>
+      <path class="matita" d="M150 40 L176 14 L186 24 L160 50 L146 54 Z"/>
+    </svg></div>
   )}
   {id === 'ideagrafica' && (
     <div class="vis campo" aria-hidden="true"><svg viewBox="0 0 300 160" focusable="false"><rect x="10" y="10" width="280" height="140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" rx="3"/><line x1="150" y1="10" x2="150" y2="150" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="150" cy="80" r="22" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path class="schema" d="M40,120 C90,30 150,130 200,60 S270,90 260,40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><circle class="g1" cx="40" cy="120" r="8" fill="#fff" stroke="#c62828" stroke-width="3"/><circle class="g2" cx="200" cy="60" r="8" fill="#fff" stroke="#1565c0" stroke-width="3"/></svg></div>
@@ -56,14 +66,14 @@ const link: Record<IdProgetto, [string, string][]> = {
       ))}
     </ul>
   ) : (
-    <div class="azioni">{link[id].map(([testo, p]) => <a class="vai glass" href={L(p)} data-project={id === 'pappa' && p.includes('colorare') ? 'libri-da-colorare' : id}>{testo}</a>)}</div>
+    <div class="azioni">{link[id].map(([testo, p]) => <a class="vai glass" href={L(p)} data-project={id === 'colorare' ? 'libri-da-colorare' : id}>{testo}</a>)}</div>
   )}
 </article>
 
 <style is:global>
 .pz{flex:0 0 auto;width:min(80vw,500px);height:min(72vh,560px);border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .pz.xl{width:min(88vw,820px)}
-.pz .meta{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--mono);letter-spacing:.14em;color:var(--crema)}
+.pz .meta{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--mono);letter-spacing:.07em;color:var(--crema)}
 .pz .meta b{color:var(--acc);font-weight:600}
 .pz .pz-t{font:400 clamp(30px,3.6vw,48px)/1 var(--serif);margin:0;color:#fff;text-transform:none}
 .pz p{margin:0;color:var(--crema);font-size:15px}
@@ -77,6 +87,8 @@ const link: Record<IdProgetto, [string, string][]> = {
 @keyframes sale{from{transform:scaleY(.48)}to{transform:none}}
 .play{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px}
 .film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85)}
+.colora{background:#fbf3e2}.colora svg{position:absolute;inset:0;width:100%;height:100%}
+.colora .orme ellipse{fill:none;stroke:#3a2f22;stroke-width:3;stroke-dasharray:4 5}.colora .volpe{fill:none;stroke:#2a2318;stroke-width:3.5;stroke-linejoin:round}.colora .pieno{fill:#f2a65a}.colora .occhio{fill:#2a2318}.colora .matita{fill:#f2a65a;stroke:#2a2318;stroke-width:2.5;stroke-linejoin:round}
 .campo{background:linear-gradient(#3c8a3f,#2e7d32)}.campo svg{position:absolute;inset:0;width:100%;height:100%}
 .term{font:500 13px/1.6 var(--mono);color:#c4f5c4;padding:14px;background:rgba(6,8,6,.86)}
 .mini{display:grid;gap:8px;list-style:none;margin:0;padding:0}

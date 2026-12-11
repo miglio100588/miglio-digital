@@ -145,11 +145,18 @@
       "marca": "ZIO ORESTE",
       "titolo": "È ora della pappa!",
       "testo": "Fifty foods and fifty rhymes, in Italian and English, to read at the table with little ones.",
-      "cta": "About the book →",
-      "cta2": "Colouring books →"
+      "cta": "About the book →"
+    },
+    "colorare": {
+      "num": "02",
+      "tipo": "COLOURING BOOKS",
+      "marca": "ZIO ORESTE",
+      "titolo": "Detective delle Tracce",
+      "testo": "Follow the tracks, guess the animal, colour it in: the series for ages 4-7, in Italian.",
+      "cta": "Discover the series →"
     },
     "ideagrafica": {
-      "num": "02",
+      "num": "03",
       "tipo": "APP",
       "marca": "IDEACALCIO.NET",
       "titolo": "IdeaGrafica",
@@ -157,7 +164,7 @@
       "cta": "What IdeaGrafica is →"
     },
     "tablet": {
-      "num": "03",
+      "num": "04",
       "tipo": "HOME",
       "marca": "APIS + SMART HOME",
       "titolo": "The tablets that talk to the house",
@@ -165,7 +172,7 @@
       "cta": "See how they work →"
     },
     "alluvione": {
-      "num": "04",
+      "num": "05",
       "tipo": "FILM",
       "marca": "13:41",
       "titolo": "The 1951 Polesine flood",
@@ -173,7 +180,7 @@
       "cta": "The film →"
     },
     "epoi": {
-      "num": "05",
+      "num": "06",
       "tipo": "SMALL",
       "marca": "+",
       "titolo": "And then…",

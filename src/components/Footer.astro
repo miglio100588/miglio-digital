@@ -8,18 +8,23 @@ const altra: Lang = lang === 'it' ? 'en' : 'it';
 ---
 <footer class="piede">
   {watermark && <div class="wm" aria-hidden="true">miglio<b>.</b></div>}
-  <div class="piede-box glass scuro">
-    <nav class="piede-contatti" aria-label={T.comune.footerContatti}>
-      <a href={telegramPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.telegram}<span class="sr"> {T.comune.nuovaScheda}</span></a>
-      <a href={whatsappPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.whatsapp}<span class="sr"> {T.comune.nuovaScheda}</span></a>
-      <a href={LINK.linkedin} target="_blank" rel="noopener">{T.contatti.linkedin}<span class="sr"> {T.comune.nuovaScheda}</span></a>
-      <a href={LINK.github} target="_blank" rel="noopener">{T.contatti.github}<span class="sr"> {T.comune.nuovaScheda}</span></a>
-    </nav>
-    <div class="piede-legale">
-      <a href={percorso(lang, '/privacy/')}>{T.comune.privacy}</a>
-      <button type="button" class="link-btn" data-apri-consenso data-track="cookie_preferences">{T.comune.preferenzeCookie}</button>
-      <a href={percorso(altra, path)} hreflang={altra} lang={altra} data-track="language_switch" data-p-to={altra}>{altra === 'en' ? 'English' : 'Italiano'}</a>
+  <div class="piede-in">
+    <div class="piede-a">
+      <p class="piede-t" id="piede-t">{T.comune.footerContatti}</p>
+      <nav class="piede-contatti" aria-labelledby="piede-t">
+        <a href={telegramPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.telegram}<span class="sr"> {T.comune.nuovaScheda}</span></a>
+        <a href={whatsappPrecompilato(T.contatti.telegramTesto)} target="_blank" rel="noopener">{T.contatti.whatsapp}<span class="sr"> {T.comune.nuovaScheda}</span></a>
+        <a href={LINK.linkedin} target="_blank" rel="noopener">{T.contatti.linkedin}<span class="sr"> {T.comune.nuovaScheda}</span></a>
+        <a href={LINK.github} target="_blank" rel="noopener">{T.contatti.github}<span class="sr"> {T.comune.nuovaScheda}</span></a>
+      </nav>
     </div>
-    <p class="firma">{T.comune.footerFirma}</p>
+    <div class="piede-b">
+      <div class="piede-legale">
+        <a href={percorso(lang, '/privacy/')}>{T.comune.privacy}</a>
+        <button type="button" class="link-btn" data-apri-consenso data-track="cookie_preferences">{T.comune.preferenzeCookie}</button>
+        <a href={percorso(altra, path)} hreflang={altra} lang={altra} data-track="language_switch" data-p-to={altra}>{altra === 'en' ? 'English' : 'Italiano'}</a>
+      </div>
+      <p class="firma">{T.comune.footerFirma}</p>
+    </div>
   </div>
 </footer>

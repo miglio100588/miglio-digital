@@ -122,11 +122,11 @@ const Q = P.schermo;
 
 <style>
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .tb{max-width:960px;margin:24px auto 0}
+  .tb{max-width:960px;margin:24px 0 0}
   .scena{position:relative;display:grid;grid-template-columns:1fr minmax(300px,380px) 1fr;gap:0 clamp(48px,9vw,110px);align-items:center;padding:20px 0}
   .fili{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
   .gruppo,.tablet{position:relative;z-index:1}
-  .gl{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  .gl{font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
   .nodi{display:grid;gap:12px}
   .g-fonti .gl{text-align:right}
   .nodo{min-height:56px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(246,236,220,.55);
@@ -154,10 +154,10 @@ const Q = P.schermo;
   .r-meteo:global(.on),.r-radar:global(.on){border-radius:8px}
   .r-all:global(.on){box-shadow:0 0 0 4px rgba(255,178,126,.5),0 0 16px #ffb27e}
 
-  .spiega{min-height:3.2em;margin:18px auto 0;max-width:60ch;text-align:center;font:600 18px/1.4 var(--mono);color:var(--crema)}
-  .elenco{max-width:60ch;margin:12px auto;padding-left:20px}
-  .privacy{max-width:960px;margin:48px auto 40px}
-  .ip .nota-piccola{text-align:center;margin-top:18px}
+  .spiega{min-height:3.2em;margin:18px 0 0;max-width:60ch;font:500 16px/1.5 Inter,sans-serif;color:var(--crema)}
+  .elenco{max-width:60ch;margin:12px 0;padding-left:20px}
+  .privacy{max-width:960px;margin:48px 0 40px}
+  .ip .nota-piccola{margin-top:18px}
 
   /* fili: percorsi calcolati da JS */
   .fili :global(path){fill:none;stroke-linecap:round}
@@ -176,7 +176,7 @@ const Q = P.schermo;
 
   .tb h2,.ip h2{margin:0 0 8px}
   .sez-testo{max-width:62ch;margin:0 0 18px}
-  .ip{max-width:960px;margin:64px auto 0}
+  .ip{max-width:960px;margin:64px 0 0}
   .temi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
   .tema-ctl{position:relative}
   .tema-ctl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -194,13 +194,13 @@ const Q = P.schermo;
   .c-match{grid-row:1/3}
   .carta{margin:0;padding:18px;border-radius:12px;background:#1c1c1e;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
   .carta p{margin:0}
-  .ck{font:600 13px var(--mono);letter-spacing:.12em;color:#d0d0d0;display:flex;align-items:center;gap:8px}
+  .ck{font:600 13px var(--mono);letter-spacing:.06em;color:#d0d0d0;display:flex;align-items:center;gap:8px}
   .quad{width:12px;height:12px;display:inline-block;flex:none}
   .c-match .quad{background:#ffd60a}.c-scuola .quad{background:#4cd964}.c-milan .quad{background:#ff453a}
-  .grande{font:700 clamp(40px,7vw,64px)/1 Inter,'Helvetica Neue',Arial,sans-serif}
+  .grande{font:600 clamp(40px,7vw,64px)/1 Inter,'Helvetica Neue',Arial,sans-serif}
   .med{font-size:clamp(15px,2vw,19px);line-height:1.3}
-  .forte{font-weight:700}
-  .parola{font:800 clamp(48px,8vw,76px)/1 Inter,Arial,sans-serif;color:#4cd964}
+  .forte{font-weight:600}
+  .parola{font:600 clamp(48px,8vw,76px)/1 Inter,Arial,sans-serif;color:#4cd964}
   .meteo{display:flex;align-items:center;gap:8px;font-size:clamp(15px,2vw,19px);color:#8fd3ff}
   .canale{font-size:15px;color:#d0d0d0}
   .mario-deco{display:none}
@@ -210,8 +210,8 @@ const Q = P.schermo;
   /* tema retro: numeri in stile pixel, emulati con mono bold */
   .ischermo.tema-retro{background:#070b24 repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px);font-family:var(--mono)}
   .tema-retro .carta{background:#10173f;border:2px solid #5b6bff;border-radius:0;box-shadow:4px 4px 0 #000}
-  .tema-retro .ck{color:#9fd0ff;letter-spacing:.2em}
-  .tema-retro .grande,.tema-retro .parola{font-family:var(--mono);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tema-retro .ck{color:#9fd0ff;letter-spacing:.1em}
+  .tema-retro .grande,.tema-retro .parola{font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
   .tema-retro .grande{color:#ffe66d;font-size:clamp(32px,5.6vw,56px)}
   .tema-retro .parola{color:#7dff9a;font-size:clamp(40px,7vw,72px)}
   .tema-retro .med,.tema-retro .canale{color:#fff;font-family:var(--mono);font-weight:600}

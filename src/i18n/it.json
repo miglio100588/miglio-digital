@@ -145,11 +145,18 @@
       "marca": "ZIO ORESTE",
       "titolo": "È ora della pappa!",
       "testo": "Cinquanta cibi e cinquanta filastrocche, in italiano e in inglese, da leggere a tavola con i più piccoli.",
-      "cta": "Scopri il libro →",
-      "cta2": "Libri da colorare →"
+      "cta": "Scopri il libro →"
+    },
+    "colorare": {
+      "num": "02",
+      "tipo": "LIBRI DA COLORARE",
+      "marca": "ZIO ORESTE",
+      "titolo": "Detective delle Tracce",
+      "testo": "Segui le impronte, indovina l'animale, coloralo: la collana per i 4-7 anni.",
+      "cta": "Scopri la collana →"
     },
     "ideagrafica": {
-      "num": "02",
+      "num": "03",
       "tipo": "APP",
       "marca": "IDEACALCIO.NET",
       "titolo": "IdeaGrafica",
@@ -157,7 +164,7 @@
       "cta": "Cos'è IdeaGrafica →"
     },
     "tablet": {
-      "num": "03",
+      "num": "04",
       "tipo": "CASA",
       "marca": "API + DOMOTICA",
       "titolo": "I tablet che parlano con la casa",
@@ -165,7 +172,7 @@
       "cta": "Guarda come funzionano →"
     },
     "alluvione": {
-      "num": "04",
+      "num": "05",
       "tipo": "FILM",
       "marca": "13:41",
       "titolo": "L'alluvione del Polesine, 1951",
@@ -173,7 +180,7 @@
       "cta": "Il film →"
     },
     "epoi": {
-      "num": "05",
+      "num": "06",
       "tipo": "PICCOLI",
       "marca": "+",
       "titolo": "E poi…",

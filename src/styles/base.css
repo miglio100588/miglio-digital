@@ -3,6 +3,9 @@
  --cond:'Barlow Condensed',sans-serif;--mono:'IBM Plex Mono',monospace;--serif:'Instrument Serif',serif;
  --cromo:linear-gradient(90deg,#4f555c,#eef1f4 28%,#9ea4ab 46%,#ffffff 62%,#7b8188 82%,#3f444a)}
 *{box-sizing:border-box}
+/* niente grassetti o corsivi «finti»: si usano solo i pesi caricati (Inter arriva a 600) */
+html{font-synthesis:none}
+b,strong{font-weight:600}
 html,body{margin:0;background:var(--fondo);color:var(--crema);font:17px/1.6 Inter,system-ui,sans-serif}
 html{overflow-x:hidden}
 body{overflow-x:clip}
@@ -21,10 +24,11 @@ a{color:var(--acc)}
 /* ---------- pagine interne ---------- */
 body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transparent 60%),radial-gradient(90% 50% at 0% 100%,#2b2e19 0,transparent 60%),var(--fondo);min-height:100vh}
 .interna .glass{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(16,12,9,.55);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.testata{max-width:1040px;margin:0 auto;padding:20px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.testata{max-width:1040px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 24px}
 .logo{font:700 20px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--crema);text-decoration:none}.logo b{color:var(--acc)}
-.testata-dx{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.briciole ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.testata-dx{display:contents}
+.briciole{justify-self:end;min-width:0}.lingua{grid-column:3}
+.briciole ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}
 .briciole li+li::before{content:"/";margin-right:8px;opacity:.7}
 .briciole a{color:var(--crema)}
 .lingua{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
@@ -33,7 +37,7 @@ body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transpare
 .pagina{max-width:1040px;margin:0 auto;padding:0 16px 80px}
 .hero-int{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:40px 0 30px}
 .hero-int.solo{grid-template-columns:1fr;padding-bottom:10px}
-.k{font:600 12px var(--mono);letter-spacing:.2em;color:var(--acc);text-transform:uppercase}
+.k{font:600 12px var(--mono);letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
 .pagina h1{font:400 clamp(44px,7vw,84px)/.95 var(--serif);margin:10px 0 6px}
 .pagina h1 span{display:block;font-style:italic;font-size:.62em;margin-top:8px}
 .pagina h1 em{font-style:italic}
@@ -56,18 +60,29 @@ body.interna{background:radial-gradient(120% 60% at 80% -10%,#5a3a2a 0,transpare
 .altri{border-radius:22px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .altri p{margin:6px 0 0;font:400 30px/1.15 var(--serif)}
 .nota-piccola{font-size:14px;opacity:.9}
-@media (max-width:760px){.hero-int{grid-template-columns:1fr}.griglia{grid-template-columns:1fr}}
+@media (max-width:760px){.hero-int{grid-template-columns:1fr}.griglia{grid-template-columns:1fr}
+  .testata{grid-template-columns:1fr auto}.lingua{grid-column:2;grid-row:1}.briciole{grid-column:1/-1;grid-row:2;justify-self:start}}
 
 /* ---------- footer ---------- */
-.piede{position:relative;z-index:2;padding:4vh 16px 6vh;text-align:center}
-.wm{font:700 clamp(90px,22vw,300px)/.8 var(--cond);text-transform:uppercase;color:rgba(255,255,255,.14);-webkit-text-stroke:1px rgba(255,255,255,.35)}
-.wm b{color:rgba(255,122,42,.55)}
-.piede-box{display:inline-flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;padding:16px 22px;border-radius:24px;max-width:100%}
-.piede-contatti,.piede-legale{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center}
-.piede-contatti a{font:600 18px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none;padding:8px 4px;min-height:44px;display:inline-flex;align-items:center}
+/* allineato alla colonna del contenuto: contatti a sinistra, note legali a destra; su telefono uno sotto l'altro, tutto a sinistra */
+.piede{position:relative;z-index:2;padding:56px 16px 40px}
+.wm{max-width:1040px;margin:0 auto 18px;font:700 clamp(90px,22vw,300px)/.8 var(--cond);text-transform:uppercase;color:rgba(255,255,255,.14);-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.wm b{font-weight:inherit;color:rgba(255,122,42,.55)}
+.piede-in{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(246,236,220,.22)}
+.piede-t{margin:0 0 4px;font:500 15px Inter,sans-serif;color:var(--crema)}
+.piede-contatti{display:flex;gap:0 26px;flex-wrap:wrap}
+.piede-contatti a{font:600 24px var(--cond);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .piede-contatti a:hover{color:var(--acc)}
-.piede-legale a,.link-btn{font:500 14px Inter,sans-serif;color:var(--crema);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:8px 2px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
-.firma{margin:0;font-size:14px;color:var(--crema)}
+.piede-b{text-align:right}
+.piede-legale{display:flex;gap:0 20px;flex-wrap:wrap;justify-content:flex-end}
+.piede-legale a,.link-btn{font:500 15px Inter,sans-serif;color:var(--crema);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+.piede-legale a:hover,.link-btn:hover{color:#fff}
+.firma{margin:4px 0 0;font-size:14px;color:var(--crema);opacity:.85}
+@media (max-width:760px){
+  .piede-in{flex-direction:column;align-items:stretch}
+  .piede-contatti{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .piede-b{text-align:left}.piede-legale{justify-content:flex-start}
+}
 
 /* ---------- consenso ---------- */
 .consenso{position:fixed;z-index:150;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;border-radius:22px;padding:18px 20px;font-size:15px;line-height:1.5}

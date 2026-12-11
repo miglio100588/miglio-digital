@@ -229,17 +229,13 @@ const dist = () => tr.scrollWidth - innerWidth;
 /* sul telefono l'officina è una colonna di card che scorre normale: niente pin (era la causa dei salti) */
 const mmOff = gsap.matchMedia();
 mmOff.add('(min-width: 761px)', () => {
-  const skewTo = gsap.quickTo(tr, 'skewX', { duration: 0.5, ease: 'power3' });
   gsap.to(tr, {
     x: () => -dist(), ease: 'none',
     scrollTrigger: {
       trigger: '#pin', start: 'top top', end: () => '+=' + dist(), pin: true, anticipatePin: 1, scrub: ridotto ? true : 1.2, invalidateOnRefresh: true,
-      onUpdate: (s) => { barra.style.width = s.progress * 100 + '%'; if (!ridotto && !fermo) skewTo(gsap.utils.clamp(-6, 6, s.getVelocity() / -300)); },
+      onUpdate: (s) => { barra.style.width = s.progress * 100 + '%'; }, // niente inclinazione: deformava il testo delle card
     },
   });
-  const fine = () => skewTo(0);
-  ScrollTrigger.addEventListener('scrollEnd', fine);
-  return () => ScrollTrigger.removeEventListener('scrollEnd', fine);
 });
 
 document.querySelectorAll('.piatto .disegno').forEach((dis) => {
