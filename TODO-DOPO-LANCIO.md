@@ -19,5 +19,7 @@ Note non bloccanti raccolte durante la costruzione di v2. I testi si correggono 
 - [ ] Verificare dal telefono che Telegram precompili il messaggio (`t.me/miglio100588?text=…`).
 
 ## Misurazione
-- [ ] Dimensioni personalizzate GA4 e key event: vedi checklist nella consegna.
+- [ ] GA4: segnare come eventi chiave contact_click e book_amazon_click appena compaiono in Amministrazione › Eventi (l'11/12 la lista era ancora vuota: GA4 impiega fino a 24-48 ore).
+- [ ] Link al sito da profili esterni con UTM (chiedere ad Alberto prima di toccarli): LinkedIn, GitHub, Linktree, bio Telegram. La firma Gmail è già fatta (utm_source=gmail, utm_medium=email, utm_campaign=firma_email).
+- [ ] Firma nell'app Gmail del telefono: va impostata dall'app (Impostazioni › account › Firma per dispositivi mobili), è separata da quella web.
 - [ ] Dopo 3 e 7 giorni: Search Console › Pagine, GA4, errori di scansione.
