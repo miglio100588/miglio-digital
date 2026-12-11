@@ -11,11 +11,11 @@
 # Scorciatoie
 /en/home              /en/               301
 /libri                /officina/zio-oreste/   301
-/books                /en/workshop/zio-oreste/   301
-# Sezione rinominata l'11/12/2026: /side-gigs/ → /officina/ (EN /en/workshop/), stesso nome del menu
+/books                /en/side-gigs/zio-oreste/   301
+# Sezione: IT /officina/ (come il menu), EN /en/side-gigs/. Vecchi /side-gigs/ (IT) e /en/workshop/ → nuovi
 /side-gigs            /officina/               301
 /side-gigs/*          /officina/:splat         301
-/en/side-gigs         /en/workshop/            301
-/en/side-gigs/*       /en/workshop/:splat      301
-/en/officina          /en/workshop/            301
-/en/officina/*        /en/workshop/:splat      301
+/en/workshop          /en/side-gigs/           301
+/en/workshop/*        /en/side-gigs/:splat     301
+/en/officina          /en/side-gigs/           301
+/en/officina/*        /en/side-gigs/:splat     301

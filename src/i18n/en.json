@@ -5,7 +5,7 @@
     "menu": "Menu",
     "briciole": "You are here",
     "home": "Home",
-    "sideGigs": "The workshop",
+    "sideGigs": "Side gigs",
     "nuovaScheda": "(opens in a new tab)",
     "pausa": "Pause animations",
     "suono": "Sound",
@@ -36,9 +36,9 @@
     "description": "Alberto Migliorini, Product Owner in digital banking and Lean agent. In the evenings, AI projects: books, a documentary, apps.",
     "saltaPercorso": "Skip to the journey",
     "navPercorso": "Journey",
-    "navOfficina": "Workshop",
+    "navOfficina": "Side gigs",
     "navContatti": "Contact",
-    "sottotitolo": "Product Owner by day, Lean to the bone.<br>In the evening I open the workshop and build things with AI.",
+    "sottotitolo": "Product Owner by day, Lean to the bone.<br>In the evening I work on my side gigs, built with AI.",
     "lcdSpento": "ENGINE OFF",
     "lcdAvvio": "STARTING…",
     "lcdAcceso": "ENGINE ON · SCROLL ↓",
@@ -125,10 +125,10 @@
         "anno": "Today",
         "tag": "ALWAYS",
         "luogo": "Product Owner · Lean Agent",
-        "testo": "Internet banking, APIs and open banking by day, with Lean as the method. The workshop by night."
+        "testo": "Internet banking, APIs and open banking by day, with Lean as the method. Side gigs by night."
       }
     ],
-    "officinaK": "THE WORKSHOP",
+    "officinaK": "SIDE GIGS",
     "officinaTitolo": "AI projects, <em>small</em> and big.",
     "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All of them in real people’s hands.",
     "tuttiProgetti": "All projects →",
@@ -219,17 +219,17 @@
     }
   },
   "sideGigs": {
-    "title": "The workshop — AI side projects by Alberto Migliorini",
+    "title": "Side gigs — AI side projects by Alberto Migliorini",
     "description": "Children’s books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
     "k": "SIDE GIGS",
-    "titolo": "The workshop",
+    "titolo": "Side gigs",
     "testo": "What I build in the evenings, with AI and with my hands. All of it used by real people: children, coaches, volunteers, my family.",
     "apri": "Open"
   },
   "zioOreste": {
     "title": "Zio Oreste — children’s books | miglio.digital",
     "description": "Zio Oreste writes children’s books: È ora della pappa!, bilingual Italian-English, and the Detective delle Tracce colouring series.",
-    "k": "The workshop · books",
+    "k": "Side gigs · books",
     "titolo": "Zio Oreste",
     "testo": "Zio Oreste is the name I sign my children’s books with. Ideas, words and pictures start with AI; then I check them by hand, line by line.",
     "pappaTesto": "The bilingual book for the table: 50 foods, 50 rhymes, Italian and English. Ages 0 to 3.",
@@ -385,7 +385,7 @@
   "ideagrafica": {
     "title": "IdeaGrafica — draw football drills | miglio.digital",
     "description": "IdeaGrafica is Ideacalcio.net’s tool for drawing football drills: pitches, players, arrows and a sheet ready to print for training.",
-    "k": "The workshop · app",
+    "k": "Side gigs · app",
     "titolo": "IdeaGrafica",
     "lead": "A simple way to draw football drills: pitch, players, arrows. And a sheet ready to take to training.",
     "cta": "Open IdeaGrafica on Ideacalcio.net"
@@ -393,7 +393,7 @@
   "tablet": {
     "title": "The home tablets — made-to-measure panels",
     "description": "Old tablets turned into home panels: weather, radar, alerts, lights and climate at a glance, plus one for a football fan. How they work, in a preview.",
-    "k": "The workshop · home",
+    "k": "Side gigs · home",
     "titolo": "The tablets that talk to the house",
     "lead": "Old tablets rescued from a drawer and turned into home panels: what you need to know, in big type, readable as you walk by.",
     "istruzioni": "Tap a node, or move with the Tab key, to see what reaches the panel.",
@@ -499,7 +499,7 @@
   "alluvione": {
     "title": "The film about the 1951 Polesine flood | miglio.digital",
     "description": "The Civil Protection volunteers’ film for the 75th anniversary of the 1951 Po levee breach: archive photos, one narrating voice and AI-assisted editing.",
-    "k": "The workshop · film",
+    "k": "Side gigs · film",
     "titolo": "The 1951 Polesine flood",
     "lead": "On 14 November 1951 the Po broke its banks and flooded the Polesine. For the 75th anniversary, the Civil Protection volunteers wanted to tell the story in a 13-minute film.",
     "durata": "13:41",
@@ -511,7 +511,7 @@
   "hp": {
     "title": "HP LaserJet P1006 on Linux | miglio.digital",
     "description": "Making an HP LaserJet P1006 actually print on Linux Mint and Ubuntu: firmware reloaded at every power-on and manual duplex. Open source on GitHub.",
-    "k": "The workshop · and then…",
+    "k": "Side gigs · and then…",
     "titolo": "HP P1006 on Linux",
     "lead": "A 2008 printer that seemed to work on Linux but printed nothing. Now it prints, double-sided too. The code is open: if you have the same problem, it’s yours.",
     "cta": "The code on GitHub"
@@ -555,7 +555,7 @@
   },
   "nonTrovata": {
     "title": "The tracks end here — page not found | miglio.digital",
-    "description": "This page doesn’t exist or has moved. Head back to the miglio.digital home page or take a look around the evening projects workshop.",
+    "description": "This page doesn’t exist or has moved. Head back to the miglio.digital home page or take a look at the evening side gigs.",
     "k": "CASE NO. 404",
     "titolo": "The tracks <em>end here.</em>",
     "testo": "Zio Oreste followed the footprints all the way here, magnifying glass in hand. But the page you were looking for isn’t here: maybe an old address, maybe it ran off into the woods.",
@@ -572,7 +572,7 @@
   "sommelite": {
     "title": "SommElite — front-of-house and wine training",
     "description": "Two of Italy’s Best Sommeliers (AIS) train restaurant floor staff in service, wine sales and guest care, working with restaurants across Italy.",
-    "k": "The workshop · website",
+    "k": "Side gigs · website",
     "titolo": "SommElite",
     "lead": "SommElite trains restaurant floor teams in service, wine sales and guest care, and supports owners on their wine list and cellar, all across Italy. It is run by two of Italy’s Best Sommeliers (AIS): one runs a restaurant every day, the other teaches front-of-house and sales. The goal: a higher average bill and a restaurant that runs smoothly even when the owner isn’t there.",
     "punti": [
