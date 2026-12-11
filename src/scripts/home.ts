@@ -116,7 +116,7 @@ key.onclick = () => {
   toccato = true; gesto = true;
   acceso ? spegni() : accendi(false, true); mostraSuono();
 };
-setTimeout(() => { if (!toccato && !acceso) accendi(true); }, ridotto ? 0 : 5000);
+setTimeout(() => { if (!toccato && !acceso && !fermo) accendi(true); }, 5000); // niente accensione da sola se le animazioni sono ferme
 
 /* ================= suono ================= */
 const audio = $('audio');
