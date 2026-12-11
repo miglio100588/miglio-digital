@@ -85,7 +85,8 @@ const SEG = 200, RW = 640, CAM_H = 1000, FOV = 100, CD = 1 / Math.tan(((FOV / 2)
 let DRAW = 150, QUAL = 0; // QUAL: 0 piena, 1 ridotta (righe più grosse) se il dispositivo fatica
 function size() {
   W = innerWidth; H = innerHeight; MOB = W < 760;
-  DPR = Math.min(MOB ? 1.25 : 1.5, devicePixelRatio || 1);
+  /* risoluzione interna ridotta: la scena è fotografica e sfocata, l'ingrandimento CSS non si nota e i pixel da dipingere calano di 4-6 volte */
+  DPR = (MOB ? 0.5 : 0.55) * (QUAL ? 0.8 : 1);
   cv.width = (W * DPR) | 0; cv.height = (H * DPR) | 0; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   hz = H * (MOB ? 0.56 : 0.52); K = CD * CAM_H * (H / 2); cx.imageSmoothingQuality = 'low';
 }
@@ -136,7 +137,7 @@ async function caricaTexture() {
   I.pap = pc;
   let [nc, ng] = off(160, 160); const d = ng.createImageData(160, 160);
   for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 22; }
-  ng.putImageData(d, 0, 0); PAT.grana = cx.createPattern(nc, 'repeat');
+  ng.putImageData(d, 0, 0); velo.style.setProperty('--grana', `url(${nc.toDataURL()})`);
   pronto = true; sporco = true;
   requestAnimationFrame(() => cv.classList.add('pronto'));
 }
@@ -180,7 +181,8 @@ function airone(t, col) {
   cx.beginPath(); cx.moveTo(-6, -1); cx.quadraticCurveTo(-2, -16 * fl, -10, -26 * fl); cx.quadraticCurveTo(0, -12 * fl, 6, -1); cx.fill(); cx.restore();
 }
 /* qualità adattiva: se un frame costa troppo, si alleggerisce */
-let costo = 0;
+let costo = 0, ultimaDisegno = 0, ultimaNotte = -1;
+const velo = $('velo');
 function frame(now) {
   requestAnimationFrame(frame);
   /* velocità di scroll per HUD e lancette (anche prima delle texture) */
@@ -192,6 +194,8 @@ function frame(now) {
   /* fermo: si ridisegna solo se cambia lo scroll */
   const assestato = Math.abs(pT - pS) < 0.00005;
   if (fermo && assestato && !sporco) return;
+  if (now - ultimaDisegno < 32) return; // al massimo ~30 fps: metà lavoro, movimento ancora fluido
+  ultimaDisegno = now;
   if (fermo) now = tFermo; else tFermo = now;
   sporco = false;
   const t0 = performance.now();
@@ -260,9 +264,8 @@ function frame(now) {
     lucciole.forEach((l) => { const lx = l.x * W + Math.sin((now / 2000) * l.v + l.f) * 40, ly = hz + 12 + l.y * (H - hz) * 0.6 + Math.cos(now / 1700 + l.f) * 12, b = Math.max(0, Math.sin((now / 500) * l.v + l.f)); if (b < 0.2) return; let lg = cx.createRadialGradient(lx, ly, 0, lx, ly, 9); lg.addColorStop(0, `rgba(215,255,120,${b * notte})`); lg.addColorStop(1, 'rgba(215,255,120,0)'); cx.fillStyle = lg; cx.fillRect(lx - 9, ly - 9, 18, 18); });
     cx.globalCompositeOperation = 'source-over';
   }
-  g = cx.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.35, W / 2, H * 0.55, Math.max(W, H) * 0.8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(10,8,6,${0.42 + notte * 0.2})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-  PAT.grana.setTransform(new DOMMatrix([1, 0, 0, 1, fermo ? 0 : (Math.random() * 160) | 0, fermo ? 0 : (Math.random() * 160) | 0])); cx.fillStyle = PAT.grana; cx.fillRect(0, 0, W, H);
-  cx.fillStyle = `rgba(20,16,12,${0.06 + notte * 0.08})`; cx.fillRect(0, 0, W, H);
+  /* vignetta, grana e velo notturno sono nello strato CSS #velo: qui si aggiorna solo la sua opacità */
+  const nv = Math.round(notte * 20) / 20; if (nv !== ultimaNotte) { ultimaNotte = nv; velo.style.setProperty('--notte', String(nv)); }
   /* cartelli in vetro */
   const curSeg = posZ / SEG;
   tappe.forEach((t) => {
@@ -279,7 +282,7 @@ function frame(now) {
   pTit.style.opacity = Math.max(0, 1 - (p - 0.01) / 0.04);
   /* qualità adattiva */
   costo = costo * 0.9 + (performance.now() - t0) * 0.1;
-  if (!QUAL && costo > 22) QUAL = 1;
+  if (!QUAL && costo > 22) { QUAL = 1; size(); }
 }
 function avviaMondo() { caricaTexture(); requestAnimationFrame(frame); }
 if (document.readyState === 'complete') setTimeout(avviaMondo, 50);
