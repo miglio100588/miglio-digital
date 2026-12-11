@@ -11,7 +11,7 @@ for (const [w, h] of [[1280, 800], [390, 844]]) {
   p.on('pageerror', (e) => errs.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(url, { waitUntil: 'load' });
-  await p.waitForFunction(() => document.getElementById('mondo')?.classList.contains('pronto'), null, { timeout: 30000 });
+  await p.waitForFunction(() => document.querySelector('#mondo .suolo'), null, { timeout: 30000 });
   await p.waitForTimeout(800);
   if (out) await p.screenshot({ path: `${out}/hero-${w}.png` });
   let fuori = 0, visti = new Set();

@@ -6,7 +6,7 @@
 
 const T = 1200; // periodo del motivo (alberi e papaveri si ripetono ogni T px di strada)
 const LUNGO = 7200; // profondità del piano
-const LARGO = 5200; // larghezza del piano
+const LARGO = 9000; // larghezza del piano
 const VIA = 150; // larghezza della strada
 const MARGINE = 24; // il piano arriva un po' oltre il bordo inferiore dello schermo
 
@@ -51,12 +51,12 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   const N = Math.ceil((LUNGO + T) / T);
   for (let k = 0; k < N; k++) {
     rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(); // stesso motivo in ogni periodo
-    for (let j = 0; j < 5; j++) {
-      const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 90 + rnd() * 900), y = k * T + rnd() * T, h = 260 + rnd() * 170;
+    for (let j = 0; j < 4; j++) { // uguale in ogni periodo: il motivo si ripete senza salti
+      const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 170 + rnd() * 1400), y = k * T + (j + rnd() * 0.8) * (T / 4), h = 170 + rnd() * 110;
       const a = el('albero', nastro);
       a.style.cssText = `left:${(LARGO / 2 + x - h * 0.55).toFixed(0)}px;top:${(y - h).toFixed(0)}px;width:${(h * 1.1).toFixed(0)}px;height:${h.toFixed(0)}px${rnd() < 0.5 ? ';--fl:-1' : ''}`;
     }
-    for (let j = 0; j < 8; j++) {
+    if (k < 3) for (let j = 0; j < 6; j++) { // papaveri solo vicino: lontano non si vedono e costerebbero strati
       const lato = j % 2 ? 1 : -1, x = lato * (VIA / 2 + 8 + rnd() * 40), y = k * T + rnd() * T;
       const f = el('fiori', nastro);
       f.style.cssText = `left:${(LARGO / 2 + x - 22).toFixed(0)}px;top:${(y - 22).toFixed(0)}px`;

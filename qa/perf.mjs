@@ -9,7 +9,7 @@ for (const [w, h, tag] of [[390, 844, 'mobile'], [1280, 800, 'desktop']]) {
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(thr) });
   await p.goto(url, { waitUntil: 'load' });
-  await p.waitForFunction(() => document.getElementById('mondo')?.classList.contains('pronto'), null, { timeout: 30000 }).catch(() => {});
+  await p.waitForFunction(() => document.querySelector('#mondo .suolo'), null, { timeout: 30000 }).catch(() => {});
   await p.waitForTimeout(1500);
   const r = await p.evaluate(async () => {
     const dt = []; let last = performance.now(), run = true; let lt = 0;
