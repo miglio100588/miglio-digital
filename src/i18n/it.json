@@ -12,7 +12,7 @@
     "riprendi": "Riprendi le animazioni",
     "lingua": "Lingua",
     "torna": "← Torna a miglio.digital",
-    "footerFirma": "Costruito a mano a Rovigo, in una domenica d'inverno.",
+    "footerFirma": "Made with ♥ and Claude in Polesine",
     "footerContatti": "Scrivimi",
     "privacy": "Privacy",
     "preferenzeCookie": "Preferenze cookie",
@@ -38,7 +38,6 @@
     "navPercorso": "Percorso",
     "navOfficina": "Officina",
     "navContatti": "Contatti",
-    "luogo": "ROVIGO · POLESINE",
     "sottotitolo": "Di giorno faccio il Product Owner, con il Lean nel sangue. La sera apro l'officina e costruisco con l'AI.",
     "lcdSpento": "MOTORE SPENTO",
     "lcdAvvio": "AVVIAMENTO…",
@@ -184,16 +183,23 @@
       "tipo": "PICCOLI",
       "marca": "+",
       "titolo": "E poi…",
-      "testo": "Piccoli attrezzi nati per risolvere un problema vero.",
+      "testo": "Piccoli attrezzi e siti, ognuno nato per un problema vero.",
       "righe": [
         {
           "nome": "HP P1006 su Linux",
           "etichetta": "GITHUB",
-          "link": "/side-gigs/hp-p1006-linux/"
+          "link": "/side-gigs/hp-p1006-linux/",
+          "progetto": "hp-p1006-linux"
         },
         {
-          "nome": "Template video AI",
-          "etichetta": "REMOTION"
+          "nome": "SommElite, il sito",
+          "etichetta": "ONLINE",
+          "link": "https://sommelite.it/",
+          "progetto": "sommelite"
+        },
+        {
+          "nome": "Gestione della cantina personale",
+          "etichetta": "PRESTO"
         },
         {
           "nome": "Radici di famiglia",

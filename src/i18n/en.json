@@ -12,7 +12,7 @@
     "riprendi": "Resume animations",
     "lingua": "Language",
     "torna": "← Back to miglio.digital",
-    "footerFirma": "Hand-built in Rovigo, on a winter Sunday.",
+    "footerFirma": "Made with ♥ and Claude in Polesine",
     "footerContatti": "Get in touch",
     "privacy": "Privacy",
     "preferenzeCookie": "Cookie preferences",
@@ -38,7 +38,6 @@
     "navPercorso": "Journey",
     "navOfficina": "Workshop",
     "navContatti": "Contact",
-    "luogo": "ROVIGO · POLESINE",
     "sottotitolo": "Product Owner by day, Lean to the bone. In the evening I open the workshop and build things with AI.",
     "lcdSpento": "ENGINE OFF",
     "lcdAvvio": "STARTING…",
@@ -184,16 +183,23 @@
       "tipo": "SMALL",
       "marca": "+",
       "titolo": "And then…",
-      "testo": "Small tools, each born to fix a real problem.",
+      "testo": "Small tools and sites, each born from a real problem.",
       "righe": [
         {
           "nome": "HP P1006 on Linux",
           "etichetta": "GITHUB",
-          "link": "/side-gigs/hp-p1006-linux/"
+          "link": "/side-gigs/hp-p1006-linux/",
+          "progetto": "hp-p1006-linux"
         },
         {
-          "nome": "AI video template",
-          "etichetta": "REMOTION"
+          "nome": "SommElite, the website",
+          "etichetta": "LIVE",
+          "link": "https://sommelite.it/",
+          "progetto": "sommelite"
+        },
+        {
+          "nome": "Personal wine cellar manager",
+          "etichetta": "SOON"
         },
         {
           "nome": "Family roots",

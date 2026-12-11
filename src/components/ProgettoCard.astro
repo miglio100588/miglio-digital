@@ -56,13 +56,13 @@ const link: Record<IdProgetto, [string, string][]> = {
     <div class="vis film" aria-hidden="true"><div class="ft"></div><div class="acqua"></div><div class="y">1951</div><div class="play glass">▶</div></div>
   )}
   {id === 'epoi' && (
-    <div class="vis term" aria-hidden="true">$ hp-p1006 --duplex<br>firmware ✓<br>$ nuovo-video --brand<br>render 1080p ✓</div>
+    <div class="vis term" aria-hidden="true">$ hp-p1006 --duplex<br>firmware ✓<br>$ deploy sommelite.it<br>online ✓</div>
   )}
   <p>{P.testo}</p>
   {id === 'epoi' ? (
     <ul class="mini">
       {P.righe.map((r: any) => (
-        <li>{r.link ? <a href={L(r.link)} data-project="hp-p1006-linux"><b>{r.nome}</b><span>{r.etichetta} →</span></a> : <><b>{r.nome}</b><span>{r.etichetta}</span></>}</li>
+        <li>{r.link ? <a href={r.link.startsWith('http') ? r.link : L(r.link)} data-project={r.progetto}><b>{r.nome}</b><span>{r.etichetta} →</span></a> : <><b>{r.nome}</b><span>{r.etichetta}</span></>}</li>
       ))}
     </ul>
   ) : (
