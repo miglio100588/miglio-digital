@@ -6,8 +6,8 @@ import { SITO } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), S = T.sideGigs;
-const ordine = ['pappa', 'colorare', 'ideagrafica', 'tablet', 'alluvione', 'epoi'] as const;
-const pagine = ['/side-gigs/zio-oreste/e-ora-della-pappa/', '/side-gigs/zio-oreste/libri-da-colorare/', '/side-gigs/ideagrafica/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/'];
+const ordine = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'epoi'] as const;
+const pagine = ['/side-gigs/zio-oreste/e-ora-della-pappa/', '/side-gigs/zio-oreste/libri-da-colorare/', '/side-gigs/ideagrafica/', '/side-gigs/sommelite/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/'];
 const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: (T.progetti as any)[id].titolo, url: SITO + percorso(lang, pagine[i]) })) };
 ---
 <Interna lang={lang} path="/side-gigs/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>
@@ -27,5 +27,6 @@ quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('proj
 <style is:global>
 .griglia-pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .griglia-pz .pz,.griglia-pz .pz.xl{width:auto;height:auto;min-height:480px}
+.griglia-pz .pz:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:760px){.griglia-pz{grid-template-columns:1fr}.griglia-pz .pz{min-height:0}.griglia-pz .vis{min-height:200px}}
 </style>

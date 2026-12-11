@@ -41,11 +41,11 @@
     "sottotitolo": "Di giorno faccio il Product Owner, con il Lean nel sangue. La sera apro l'officina e costruisco con l'AI.",
     "lcdSpento": "MOTORE SPENTO",
     "lcdAvvio": "AVVIAMENTO…",
-    "lcdAcceso": "IN MOTO · SCENDI ↓",
+    "lcdAcceso": "MOTORE ACCESO · SCROLL ↓",
     "chiave": "Accendi il motore e parti",
     "targa": "ACCENSIONE",
     "scendi": "↓ VENT'ANNI DI STRADA",
-    "hudUnita": "SCROLL KM/H",
+    "hudUnita": "SCROLL MPH",
     "percorsoK": "IL PERCORSO",
     "percorsoTitolo": "Ogni miglio <em>conta.</em>",
     "percorsoTesto": "Dal primo stipendio a oggi, sempre con le mani in pasta.",
@@ -170,8 +170,16 @@
       "testo": "Campi, giocatori e frecce: l'allenatore disegna l'esercizio e stampa la scheda per il campo.",
       "cta": "Scopri IdeaGrafica →"
     },
-    "tablet": {
+    "sommelite": {
       "num": "04",
+      "tipo": "SITO",
+      "marca": "SOMMELITE.IT",
+      "titolo": "SommElite",
+      "testo": "Il sito di due Migliori Sommelier d'Italia che formano lo staff di sala dei ristoranti. Bilingue, veloce, pensato per farsi trovare.",
+      "cta": "Scopri il progetto →"
+    },
+    "tablet": {
+      "num": "05",
       "tipo": "CASA",
       "marca": "API + DOMOTICA",
       "titolo": "I tablet che parlano con la casa",
@@ -179,7 +187,7 @@
       "cta": "Guarda come funzionano →"
     },
     "alluvione": {
-      "num": "05",
+      "num": "06",
       "tipo": "FILM",
       "marca": "13:41",
       "titolo": "L'alluvione del Polesine, 1951",
@@ -187,7 +195,7 @@
       "cta": "Guarda il film →"
     },
     "epoi": {
-      "num": "06",
+      "num": "07",
       "tipo": "PICCOLI",
       "marca": "+",
       "titolo": "E poi…",
@@ -198,12 +206,6 @@
           "etichetta": "GITHUB",
           "link": "/side-gigs/hp-p1006-linux/",
           "progetto": "hp-p1006-linux"
-        },
-        {
-          "nome": "SommElite, il sito",
-          "etichetta": "ONLINE",
-          "link": "https://sommelite.it/",
-          "progetto": "sommelite"
         },
         {
           "nome": "Gestione della cantina personale",
@@ -501,8 +503,10 @@
     "titolo": "L'alluvione del Polesine, 1951",
     "lead": "Il 14 novembre 1951 il Po rompe gli argini e allaga il Polesine. Per i 75 anni, i volontari di Protezione Civile hanno voluto raccontarlo in un film di 13 minuti.",
     "durata": "13:41",
-    "cta": "Guarda il film sul sito della Protezione Civile",
-    "nota": "Il video è pubblicato sul sito della Protezione Civile di Occhiobello."
+    "cta": "Guardalo nell'archivio dei 75 anni",
+    "nota": "Il film è nell'archivio online dei 75 anni dell'alluvione, insieme a foto e testimonianze, e sul sito della Protezione Civile di Occhiobello.",
+    "cta2": "Sul sito della Protezione Civile",
+    "anteprima": "Guarda il film nell'archivio dei 75 anni"
   },
   "hp": {
     "title": "HP LaserJet P1006 su Linux | miglio.digital",
@@ -564,5 +568,19 @@
     "libroK": "Ti piacciono i misteri?",
     "libro": "Risolvi un caso vero con Detective delle Tracce →",
     "scena": "Il coniglio Zio Oreste, con cappello da detective e lente d'ingrandimento, guarda un sentiero di impronte che si interrompe."
+  },
+  "sommelite": {
+    "title": "SommElite — il sito per la formazione di sala e vino | miglio.digital",
+    "description": "SommElite è il sito che ho realizzato per un progetto di formazione di sala e consulenza vino per ristoratori: bilingue, veloce e pensato per i motori di ricerca.",
+    "k": "L'officina · sito",
+    "titolo": "SommElite",
+    "lead": "Due Migliori Sommelier d'Italia AIS formano le brigate di sala su servizio, vino e clienti. Il loro sito l'ho costruito io: chiaro per chi gestisce un ristorante, veloce sul telefono, facile da trovare.",
+    "punti": [
+      "Italiano e inglese, pagina per pagina",
+      "Testi scritti per chi ha un locale: problemi veri, risposte concrete",
+      "Dati strutturati per Google e per gli assistenti AI",
+      "Un contatto diretto, senza moduli lunghi"
+    ],
+    "cta": "Visita sommelite.it"
   }
 }

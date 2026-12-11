@@ -10,6 +10,8 @@ export const LINK = {
   linkedin: 'https://www.linkedin.com/in/albertomigliorini88/',
   github: 'https://github.com/miglio100588',
   ideagrafica: 'https://www.ideacalcio.net/ideagrafica',
+  sommelite: 'https://sommelite.it/',
+  archivio1951: 'https://occhiobello-1951.it/archivio/?vista=filmati#a-500',
   film: 'https://protezionecivileocchiobello.it/2026/11/18/75-anni-rotta-po-video-alluvione-polesine-1951/',
   hpRepo: 'https://github.com/miglio100588/hp-laserjet-p1006-linux-mint-ubuntu',
   amazon: (asin: string) => `https://www.amazon.it/dp/${asin}`,

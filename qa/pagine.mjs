@@ -2,7 +2,7 @@
 // Uso: node qa/pagine.mjs URL-base [chrome] [cartella]
 import { chromium } from 'playwright';
 const [base = 'http://localhost:4330', exe, out] = process.argv.slice(2);
-const pagine = ['/', '/side-gigs/', '/side-gigs/zio-oreste/', '/side-gigs/ideagrafica/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/', '/privacy/', '/404.html', '/en/', '/en/side-gigs/'];
+const pagine = ['/', '/side-gigs/', '/side-gigs/zio-oreste/', '/side-gigs/ideagrafica/', '/side-gigs/sommelite/', '/side-gigs/tablet-di-casa/', '/side-gigs/alluvione-polesine-1951/', '/side-gigs/hp-p1006-linux/', '/privacy/', '/404.html', '/en/', '/en/side-gigs/'];
 const b = await chromium.launch({ ...(exe ? { executablePath: exe } : {}) });
 for (const [w, h, nome] of [[412, 915, 'tel'], [1280, 800, 'desk']].filter((x) => !process.env.SOLO || x[2] === process.env.SOLO)) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 500, hasTouch: w < 500 });

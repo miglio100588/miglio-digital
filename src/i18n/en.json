@@ -45,7 +45,7 @@
     "chiave": "Start the engine and go",
     "targa": "IGNITION",
     "scendi": "↓ TWENTY YEARS ON THE ROAD",
-    "hudUnita": "SCROLL KM/H",
+    "hudUnita": "SCROLL MPH",
     "percorsoK": "THE JOURNEY",
     "percorsoTitolo": "Every mile <em>counts.</em>",
     "percorsoTesto": "From my first paycheck to today, always hands-on.",
@@ -170,8 +170,16 @@
       "testo": "Pitches, players and arrows: coaches draw the drill and print the sheet for training.",
       "cta": "Discover IdeaGrafica →"
     },
-    "tablet": {
+    "sommelite": {
       "num": "04",
+      "tipo": "WEBSITE",
+      "marca": "SOMMELITE.IT",
+      "titolo": "SommElite",
+      "testo": "The website of two of Italy's Best Sommeliers, who train restaurant floor staff. Bilingual, fast, built to be found.",
+      "cta": "Discover the project →"
+    },
+    "tablet": {
+      "num": "05",
       "tipo": "HOME",
       "marca": "APIS + SMART HOME",
       "titolo": "The tablets that talk to the house",
@@ -179,7 +187,7 @@
       "cta": "See how they work →"
     },
     "alluvione": {
-      "num": "05",
+      "num": "06",
       "tipo": "FILM",
       "marca": "13:41",
       "titolo": "The 1951 Polesine flood",
@@ -187,7 +195,7 @@
       "cta": "Watch the film →"
     },
     "epoi": {
-      "num": "06",
+      "num": "07",
       "tipo": "SMALL",
       "marca": "+",
       "titolo": "And then…",
@@ -198,12 +206,6 @@
           "etichetta": "GITHUB",
           "link": "/side-gigs/hp-p1006-linux/",
           "progetto": "hp-p1006-linux"
-        },
-        {
-          "nome": "SommElite, the website",
-          "etichetta": "LIVE",
-          "link": "https://sommelite.it/",
-          "progetto": "sommelite"
         },
         {
           "nome": "Personal wine cellar manager",
@@ -501,8 +503,10 @@
     "titolo": "The 1951 Polesine flood",
     "lead": "On 14 November 1951 the Po broke its banks and flooded the Polesine. For the 75th anniversary, the Civil Protection volunteers wanted to tell the story in a 13-minute film.",
     "durata": "13:41",
-    "cta": "Watch the film on the Civil Protection website",
-    "nota": "The video is published on the Occhiobello Civil Protection website (in Italian)."
+    "cta": "Watch it in the 75th-anniversary archive",
+    "nota": "The film is in the online archive for the flood's 75th anniversary, alongside photos and first-hand accounts, and on the Occhiobello Civil Protection website.",
+    "cta2": "On the Civil Protection website",
+    "anteprima": "Watch the film in the 75th-anniversary archive"
   },
   "hp": {
     "title": "HP LaserJet P1006 on Linux | miglio.digital",
@@ -564,5 +568,19 @@
     "libroK": "Like a good mystery?",
     "libro": "Solve a real case with Detective delle Tracce →",
     "scena": "Zio Oreste the rabbit, in a detective hat and holding a magnifying glass, looks at a trail of footprints that suddenly stops."
+  },
+  "sommelite": {
+    "title": "SommElite — the website for front-of-house and wine training | miglio.digital",
+    "description": "SommElite is the website I built for a front-of-house training and wine consulting project for restaurateurs: bilingual, fast and search-friendly.",
+    "k": "The workshop · website",
+    "titolo": "SommElite",
+    "lead": "Two of Italy's Best Sommeliers (AIS) train restaurant floor teams on service, wine and guests. I built their website: clear for restaurant owners, fast on a phone, easy to find.",
+    "punti": [
+      "Italian and English, page by page",
+      "Copy written for restaurant owners: real problems, concrete answers",
+      "Structured data for Google and AI assistants",
+      "One direct contact, no long forms"
+    ],
+    "cta": "Visit sommelite.it"
   }
 }

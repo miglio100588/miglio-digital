@@ -28,7 +28,7 @@ function quadrante(el, max, step, label, rd) {
   el.innerHTML = s;
   return { g: el.querySelector('.agoG'), a0, a1, max };
 }
-const A = quadrante(dA, 240, 20, 'KM/H', 200), B = quadrante(dB, 8, 1, '×1000 RPM', 6.5);
+const A = quadrante(dA, 160, 20, 'MPH', 130), B = quadrante(dB, 8, 1, '×1000 RPM', 6.5);
 const ang = (d, v) => d.a0 + ((d.a1 - d.a0) * Math.min(v, d.max)) / d.max;
 const setD = (d, v) => gsap.set(d.g, { rotation: ang(d, v), svgOrigin: '150 150' });
 setD(A, 0); setD(B, 0);
@@ -67,7 +67,7 @@ function accendi(auto = false, preCorsa = false) {
   if (!R) {
     lcd.textContent = D.lcdAvvio;
     /* autotest: le lancette fanno tutta la scala e tornano */
-    tl.to(A.g, { rotation: ang(A, 240), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
+    tl.to(A.g, { rotation: ang(A, 160), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
       .to(A.g, { rotation: ang(A, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75).to(B.g, { rotation: ang(B, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75);
     /* avviamento: il contagiri trema basso mentre gira il motorino */
     tl.call(() => { if (gesto) avviamento(CR); }, [], T);
@@ -188,9 +188,9 @@ function frame(now) {
   requestAnimationFrame(frame);
   /* velocità di scroll per HUD, lancette e suono */
   const yy = scrollY; const v = Math.abs(yy - lastY); lastY = yy; velS += (v * 3 - velS) * 0.08;
-  const kmh = Math.min(240, Math.round(velS));
+  const kmh = Math.min(240, Math.round(velS)), mph = Math.min(160, Math.round(velS / 1.5)); // la musica ragiona in km/h, il cruscotto in miglia
   const nelPercorso = yy < topPerc + altPerc - innerHeight * 0.5;
-  if (hud.classList.contains('on')) { hudV.textContent = kmh; hudAgo.setAttribute('transform', `rotate(${-135 + (270 * kmh) / 240} 60 60)`); }
+  if (hud.classList.contains('on')) { hudV.textContent = mph; hudAgo.setAttribute('transform', `rotate(${-135 + (270 * mph) / 160} 60 60)`); }
   hud.classList.toggle('on', acceso && nelPercorso);
   if (now - ultimoGiri > 100) { ultimoGiri = now; if (motoreVivo && gesto) musica(kmh, fermo || document.hidden ? 0 : 1); }
   /* niente da fare se lo scroll è fermo e la scena ha raggiunto la posizione */
@@ -200,7 +200,7 @@ function frame(now) {
   pS += (pT - pS) * (ridotto ? 1 : 1 - Math.pow(0.8, dtf / 16.7));
   if (Math.abs(pT - pS) < 0.00001) pS = pT;
   const p = Math.min(1, pS);
-  if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, kmh); setD(B, 0.9 + kmh / 40); }
+  if (motoreVivo && p < 0.02 && kmh > 0) { setD(A, mph); setD(B, 0.9 + kmh / 40); }
   scena.aggiorna(p, pS * NSEG * PX, Math.max(0, pS - 1));
   /* cartelli: uno alla volta. Salgono dall'orizzonte, restano fermi a leggere, poi se ne vanno in alto.
      Niente ingrandimenti: il testo resta nitido e non «balla» */

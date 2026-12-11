@@ -1,16 +1,17 @@
 ---
 /** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /side-gigs/ (griglia). */
 import { t, percorso, type Lang } from '../lib/i18n';
-export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'tablet' | 'alluvione' | 'epoi';
+export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
 const { lang, id, titolo: H = 'h3' } = Astro.props;
 const P = (t(lang).progetti as any)[id];
 const L = (p: string) => percorso(lang, p);
-const xl = id !== 'ideagrafica' && id !== 'epoi' && id !== 'colorare';
+const xl = id !== 'ideagrafica' && id !== 'epoi' && id !== 'colorare' && id !== 'sommelite';
 const link: Record<IdProgetto, [string, string][]> = {
   pappa: [[P.cta, '/side-gigs/zio-oreste/e-ora-della-pappa/']],
   colorare: [[P.cta, '/side-gigs/zio-oreste/libri-da-colorare/']],
   ideagrafica: [[P.cta, '/side-gigs/ideagrafica/']],
+  sommelite: [[P.cta, '/side-gigs/sommelite/']],
   tablet: [[P.cta, '/side-gigs/tablet-di-casa/']],
   alluvione: [[P.cta, '/side-gigs/alluvione-polesine-1951/']],
   epoi: [],
@@ -33,6 +34,13 @@ const link: Record<IdProgetto, [string, string][]> = {
   )}
   {id === 'ideagrafica' && (
     <div class="vis campo" aria-hidden="true"><svg viewBox="0 0 300 160" focusable="false"><rect x="10" y="10" width="280" height="140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" rx="3"/><line x1="150" y1="10" x2="150" y2="150" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="150" cy="80" r="22" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path class="schema" d="M40,120 C90,30 150,130 200,60 S270,90 260,40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><circle class="g1" cx="40" cy="120" r="8" fill="#fff" stroke="#c62828" stroke-width="3"/><circle class="g2" cx="200" cy="60" r="8" fill="#fff" stroke="#1565c0" stroke-width="3"/></svg></div>
+  )}
+  {id === 'sommelite' && (
+    <div class="vis vino" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
+      <path class="calice" d="M122 28 H178 C180 66 172 92 150 100 C128 92 120 66 122 28 Z M150 100 V146 M128 150 H172"/>
+      <path class="rosso" d="M124 56 H176 C174 78 166 92 150 97 C134 92 126 78 124 56 Z"/>
+      <path class="onda" d="M124 56 C137 51 163 61 176 56"/>
+    </svg></div>
   )}
   {id === 'tablet' && (
     <div class="vis rete" aria-hidden="true"><svg viewBox="0 0 520 250" focusable="false">
@@ -89,6 +97,9 @@ const link: Record<IdProgetto, [string, string][]> = {
 .film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85);letter-spacing:-.02em}
 .colora{background:#fbf3e2}.colora svg{position:absolute;inset:0;width:100%;height:100%}
 .colora .orme ellipse{fill:none;stroke:#3a2f22;stroke-width:3;stroke-dasharray:4 5}.colora .volpe{fill:none;stroke:#2a2318;stroke-width:3.5;stroke-linejoin:round}.colora .pieno{fill:#f2a65a}.colora .occhio{fill:#2a2318}.colora .matita{fill:#f2a65a;stroke:#2a2318;stroke-width:2.5;stroke-linejoin:round}
+.vino{background:radial-gradient(circle at 50% 40%,#5a1a24,#2a0c12 70%)}.vino svg{position:absolute;inset:0;width:100%;height:100%}.vino .calice{fill:none;stroke:rgba(255,240,230,.85);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.vino .rosso{fill:#9e1b32}.vino .onda{fill:none;stroke:#d8475e;stroke-width:2}
+@media (prefers-reduced-motion:no-preference){.vino .rosso,.vino .onda{transform-origin:150px 76px;animation:ruota 5s ease-in-out infinite}html.scorre .vino .rosso,html.scorre .vino .onda{animation-play-state:paused}}
+@keyframes ruota{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateX(2px)}}
 .campo{background:linear-gradient(#3c8a3f,#2e7d32)}.campo svg{position:absolute;inset:0;width:100%;height:100%}
 .term{font:500 13px/1.6 var(--mono);color:#c4f5c4;padding:14px;background:rgba(6,8,6,.86)}
 .mini{display:grid;gap:8px;list-style:none;margin:0;padding:0}
@@ -110,6 +121,6 @@ const link: Record<IdProgetto, [string, string][]> = {
 .rete .t-big{font:700 26px var(--cond);fill:#fff;letter-spacing:-.02em}.rete .t-sm{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.06em}
 .rete .radar{fill:#14301f;stroke:#2f6b45}.rete .blip{fill:#7dff9a;animation:blip 1.8s ease-in-out infinite}.rete .sep{stroke:rgba(246,236,220,.25)}.rete .ok{fill:#7dff9a}
 @keyframes blip{50%{opacity:.2}}
-.fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua,.scorre .rete .flussi path,.scorre .rete .blip,.scorre .film .acqua{animation-play-state:paused}
+.fermo .vino .rosso,.fermo .vino .onda,.fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua,.scorre .rete .flussi path,.scorre .rete .blip,.scorre .film .acqua{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rete .flussi path,.rete .blip,.film .acqua{animation:none}}
 </style>
