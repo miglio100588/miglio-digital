@@ -5,12 +5,13 @@ import { LINK, SITO } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), S = T.sommelite;
-const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SommElite', url: LINK.sommelite, inLanguage: ['it', 'en'], description: S.description, creator: { '@type': 'Person', name: 'Alberto Migliorini', url: SITO + '/' } };
+const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SommElite', about: S.description, url: LINK.sommelite, inLanguage: ['it', 'en'], description: S.description, creator: { '@type': 'Person', name: 'Alberto Migliorini', url: SITO + '/' } };
 ---
 <Interna lang={lang} path="/side-gigs/sommelite/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs, '/side-gigs/'], ['SommElite']]} schema={[sito]}>
   <div class="hero-int">
     <div><div class="k">{S.k}</div><h1>{S.titolo}</h1><p class="lead">{S.lead}</p>
       <ul class="punti">{S.punti.map((p: string) => <li>{p}</li>)}</ul>
+      <p class="nota-autore">{S.nota}</p>
       <div class="cta"><a class="btn" href={LINK.sommelite} target="_blank" rel="noopener" data-track="project_click" data-p-project="sommelite">{S.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div></div>
     <div class="vis-big vino" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
       <path class="calice" d="M122 28 H178 C180 66 172 92 150 100 C128 92 120 66 122 28 Z M150 100 V146 M128 150 H172"/>
@@ -24,6 +25,7 @@ const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Somm
 .vis-big svg{width:100%;height:100%;display:block}
 .calice{fill:none;stroke:rgba(255,240,230,.85);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.rosso{fill:#9e1b32}.onda{fill:none;stroke:#d8475e;stroke-width:2}
 .punti{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:60ch}
+.nota-autore{margin:18px 0 0;font-size:14px;color:rgba(246,236,220,.72)}
 .punti li{position:relative;padding-left:22px;color:var(--crema)}
 .punti li::before{content:'';position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#9e1b32;box-shadow:0 0 0 2px rgba(255,240,230,.5)}
 @media (prefers-reduced-motion:no-preference){.rosso,.onda{transform-origin:150px 76px;animation:ruota 5s ease-in-out infinite}}

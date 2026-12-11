@@ -175,7 +175,7 @@
       "tipo": "WEBSITE",
       "marca": "SOMMELITE.IT",
       "titolo": "SommElite",
-      "testo": "The website of two of Italy’s Best Sommeliers, who train restaurant floor staff. Bilingual, fast, built to be found.",
+      "testo": "Two of Italy’s Best Sommeliers (AIS) train restaurant floor staff: service, wine sales and guests who come back.",
       "cta": "Discover the project →"
     },
     "tablet": {
@@ -570,17 +570,18 @@
     "scena": "Zio Oreste the rabbit, in a detective hat and holding a magnifying glass, looks at a trail of footprints that suddenly stops."
   },
   "sommelite": {
-    "title": "SommElite — front-of-house and wine training website",
-    "description": "SommElite is the website I built for a front-of-house training and wine consulting project for restaurateurs: bilingual, fast and easy to find.",
+    "title": "SommElite — front-of-house and wine training",
+    "description": "Two of Italy’s Best Sommeliers (AIS) train restaurant floor staff in service, wine sales and guest care, working with restaurants across Italy.",
     "k": "The workshop · website",
     "titolo": "SommElite",
-    "lead": "Two of Italy’s Best Sommeliers (AIS) train restaurant floor teams on service, wine and guests. I built their website: clear for restaurant owners, fast on a phone, easy to find.",
+    "lead": "SommElite trains restaurant floor teams in service, wine sales and guest care, and supports owners on their wine list and cellar, all across Italy. It is run by two of Italy’s Best Sommeliers (AIS): one runs a restaurant every day, the other teaches front-of-house and sales. The goal: a higher average bill and a restaurant that runs smoothly even when the owner isn’t there.",
     "punti": [
-      "Italian and English, page by page",
-      "Copy written for restaurant owners: real problems, concrete answers",
-      "Structured data for Google and AI assistants",
-      "One direct contact, no long forms"
+      "A dining room that runs without the owner: every role knows what to do",
+      "Waiters who can talk about wine and suggest the right bottle for each table",
+      "Complaints handled well, turning into loyal guests",
+      "A wine list that earns its margin and a cellar with no dead stock"
     ],
-    "cta": "Visit sommelite.it"
+    "cta": "Discover SommElite at sommelite.it",
+    "nota": "I designed and built the sommelite.it website."
   }
 }

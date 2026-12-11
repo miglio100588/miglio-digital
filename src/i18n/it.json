@@ -175,7 +175,7 @@
       "tipo": "SITO",
       "marca": "SOMMELITE.IT",
       "titolo": "SommElite",
-      "testo": "Il sito di due Migliori Sommelier d’Italia che formano lo staff di sala dei ristoranti. Bilingue, veloce, pensato per farsi trovare.",
+      "testo": "Due Migliori Sommelier d’Italia AIS formano lo staff di sala dei ristoranti: servizio, vendita del vino e clienti che tornano.",
       "cta": "Scopri il progetto →"
     },
     "tablet": {
@@ -570,17 +570,18 @@
     "scena": "Il coniglio Zio Oreste, con cappello da detective e lente d’ingrandimento, guarda un sentiero di impronte che si interrompe."
   },
   "sommelite": {
-    "title": "SommElite — sito per formazione di sala e vino",
-    "description": "SommElite è il sito che ho realizzato per un progetto di formazione di sala e consulenza vino per ristoratori: bilingue, veloce, facile da trovare.",
+    "title": "SommElite — formazione di sala e vino per ristoratori",
+    "description": "Due Migliori Sommelier d’Italia AIS formano lo staff di sala dei ristoranti su servizio, vendita del vino e cura del cliente, in tutta Italia.",
     "k": "L’officina · sito",
     "titolo": "SommElite",
-    "lead": "Due Migliori Sommelier d’Italia AIS formano le brigate di sala su servizio, vino e clienti. Il loro sito l’ho costruito io: chiaro per chi gestisce un ristorante, veloce sul telefono, facile da trovare.",
+    "lead": "SommElite forma le brigate di sala su servizio, vendita del vino e gestione del cliente, e affianca i titolari su carta dei vini e cantina, in tutta Italia. La firmano due Migliori Sommelier d’Italia AIS: uno guida ogni giorno un ristorante, l’altro insegna sala e vendita. L’obiettivo è uno scontrino medio più alto e un locale che funziona anche quando il titolare non c’è.",
     "punti": [
-      "Italiano e inglese, pagina per pagina",
-      "Testi scritti per chi ha un locale: problemi veri, risposte concrete",
-      "Dati strutturati per Google e per gli assistenti AI",
-      "Un contatto diretto, senza moduli lunghi"
+      "Una sala che gira anche senza il titolare: ogni ruolo sa cosa fare",
+      "Camerieri che sanno raccontare e consigliare il vino giusto per ogni tavolo",
+      "Reclami gestiti bene, che diventano clienti fedeli",
+      "Una carta dei vini che fa margine e una cantina senza bottiglie ferme"
     ],
-    "cta": "Visita sommelite.it"
+    "cta": "Scopri SommElite su sommelite.it",
+    "nota": "Il sito sommelite.it l’ho progettato e realizzato io."
   }
 }
