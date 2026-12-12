@@ -33,7 +33,7 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
     ? <><span class="lg on" aria-current="true">IT</span><a class="lg" href="/en/" hreflang="en" lang="en" data-track="language_switch" data-p-to="en">EN<span class="sr"> – English</span></a></>
     : <><a class="lg" href="/" hreflang="it" lang="it" data-track="language_switch" data-p-to="it">IT<span class="sr"> – Italiano</span></a><span class="lg on" aria-current="true">EN</span></>}
 </nav>
-<div class="hud glass" id="hud" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#cr)" stroke-width="4"/><g id="hudTk"></g><line id="hudAgo" x1="60" y1="60" x2="60" y2="22" stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="rgba(255,255,255,.8)"/><text class="v" id="hudV" x="60" y="88" text-anchor="middle">0</text><text class="u" x="60" y="104" text-anchor="middle">{H.hudUnita}</text></svg></div>
+<div class="hud glass" id="hud" aria-hidden="true"><div class="led" id="hudTk"></div><div class="lett"><b class="v" id="hudV">0</b><small class="u">{H.hudUnita}</small></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d9399"/><stop offset=".55" stop-color="#f4f6f8"/><stop offset=".8" stop-color="#5c6268"/><stop offset="1" stop-color="#d9dde1"/></linearGradient></defs></svg>
 <main>
 <section class="hero">
@@ -98,7 +98,7 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
         <span class="semaforo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </button>
     </div>
-    <div class="vento" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="vento" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="scendi glass scuro" aria-hidden="true">{H.scendi}</div>
   </div>
 </section>
@@ -221,11 +221,14 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .elica.invito .semaforo i:first-child{animation:occhio 1.6s ease-in-out infinite}
 @keyframes occhio{0%,100%{background:radial-gradient(circle at 40% 35%,#3a3426,#15130f 70%);box-shadow:inset 0 0 0 1px #000}50%{background:radial-gradient(circle at 40% 35%,#fff3b0,#ffb81c 45%,#9a5a00);box-shadow:0 0 10px 2px rgba(255,180,30,.6)}}
 /* a motore acceso, un filo di vento che scende e invita a scorrere; sparisce appena si scorre */
-.vento{position:relative;height:34px;width:40px;margin:10px auto -6px;opacity:0;transition:opacity .8s}
+.vento{position:relative;z-index:2;height:88px;width:70px;margin:8px auto -6px;opacity:0;transition:opacity .6s;pointer-events:none}
 .vento.on{opacity:1}
-.vento i{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border:solid rgba(246,236,220,.75);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;animation:soffio 2.2s ease-in infinite}
-.vento i:nth-child(2){animation-delay:.25s}.vento i:nth-child(3){animation-delay:.5s}
-@keyframes soffio{0%{opacity:0;translate:0 -6px}35%{opacity:.8}100%{opacity:0;translate:0 22px}}
+.vento i{position:absolute;left:50%;top:0;width:32px;height:32px;margin-left:-16px;border:solid var(--acc);border-width:0 5px 5px 0;border-radius:2px;transform:rotate(45deg);filter:drop-shadow(0 0 6px rgba(255,122,42,.9));opacity:0;animation:soffio 1.5s ease-in infinite}
+.vento i:nth-child(2){animation-delay:.2s}.vento i:nth-child(3){animation-delay:.4s}.vento i:nth-child(4){animation-delay:.6s}
+@keyframes soffio{0%{opacity:0;translate:0 -6px}25%{opacity:1}100%{opacity:0;translate:0 52px}}
+.vento.on~.scendi{animation:spinta 1.5s ease-in-out infinite;color:#fff;border-color:var(--acc)}
+@keyframes spinta{0%,100%{translate:0 0}50%{translate:0 6px}}
+@media (max-height:700px){.vento{height:58px;margin:0 auto -22px}}
 
 .scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.1em;color:var(--crema)}
 #percorso{height:950vh;position:relative}
@@ -258,10 +261,18 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .contatti{display:flex;flex-direction:column;gap:10px}
 .contatti a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:18px;color:#fff;text-decoration:none;font:600 20px var(--cond);letter-spacing:-.005em}
 .contatti a:hover{background:rgba(255,255,255,.18)}
-.hud{position:fixed;right:18px;bottom:18px;z-index:70;width:120px;height:120px;border-radius:50%;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s;pointer-events:none}
-.hud.on{opacity:1;transform:none}.hud svg{width:100%;height:100%}
+/* spie di cambiata stile volante di F1: si riempiono con la velocità di scroll (verdi, gialle, rosse; al massimo lampeggiano) */
+.hud{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;pointer-events:none}
+.hud.on{opacity:1;transform:none}
+.led{display:flex;gap:4px}
+.led i{width:9px;height:18px;border-radius:3px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);transition:background .08s,box-shadow .08s}
+.led i.on{background:var(--c);box-shadow:0 0 8px 1px var(--c)}
+.led i:nth-child(-n+5){--c:#35e05a}.led i:nth-child(n+6):nth-child(-n+10){--c:#ffc21c}.led i:nth-child(n+11){--c:#ff3b2a}
+.led.max i.on{animation:limite .18s steps(2) infinite}
+@keyframes limite{50%{background:rgba(255,255,255,.1);box-shadow:none}}
+.lett{display:flex;flex-direction:column;align-items:flex-end;line-height:1;min-width:42px}
 .cart .a,.hud .v,.num,.lcd{font-variant-numeric:tabular-nums}
-.hud .v{font:700 30px var(--cond);fill:#fff;letter-spacing:-.02em}.hud .u{font:600 10px var(--mono);fill:var(--crema);letter-spacing:0}
+.hud .v{font:700 26px var(--cond);color:#fff;letter-spacing:-.02em}.hud .u{font:600 9px var(--mono);color:var(--crema);margin-top:3px}
 .home .piede{padding-bottom:8vh}
 /* sulla home il footer sta sopra la scena: pannello scuro, largo quanto il box dei contatti */
 .home .wm{max-width:1000px}
@@ -276,16 +287,16 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .quadro:not(.vivo) .dial{transform:scale(.86)}.quadro.vivo .dial{transform:scale(1.04)}
   .hero{padding:84px 12px 24px}
   .lcd{min-width:0}
-  .p-tit{left:16px;right:16px;top:auto;bottom:14vh;max-width:none;padding:18px}
+  .p-tit{left:16px;right:16px;top:24vh;bottom:auto;max-width:none;padding:18px}
   .chi{grid-template-columns:1fr;padding:24px}
   .cart{width:min(calc(100vw - 32px),440px);padding:14px 18px}.cart .a{font-size:40px}.cart .t{font-size:15px}
   /* officina: colonna di card, scroll normale */
   .pin{height:auto;display:block;overflow:visible}.track{flex-direction:column;gap:18px;padding:0 12px;transform:none!important}
   .pz,.pz.xl{width:auto;height:auto}.pz .vis{flex:none;aspect-ratio:16/11;min-height:0}.barra{display:none}
   .off-intro{padding:12vh 12px 3vh}
-  .hud{width:92px;height:92px;right:10px;bottom:10px;opacity:0!important}
+  .hud{right:10px;bottom:10px;padding:8px 10px;gap:8px;opacity:0!important}.led{gap:3px}.led i{width:6px;height:14px}.hud .v{font-size:20px}.lett{min-width:32px}
   .hud.on{opacity:.9!important}
 }
-@media (prefers-reduced-motion:reduce){.elica #pala,.vento i,.semaforo i{animation:none!important}.vento i:first-child{opacity:.7;translate:0 6px}.dial,.elica{transition:none}}
-.fermo .elica #pala,.fermo .vento i,.fermo .semaforo i{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.elica #pala,.vento i,.semaforo i,.scendi{animation:none!important}.vento i:first-child{opacity:.7;translate:0 6px}.dial,.elica{transition:none}}
+.fermo .elica #pala,.fermo .vento i,.fermo .scendi,.fermo .semaforo i{animation-play-state:paused!important}
 </style>

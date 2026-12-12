@@ -92,9 +92,10 @@ export function motoreAereo(durata: number, regime = 2.2) {
   const a = contesto(); if (!a || !master) return;
   const t = a.currentTime;
   // colpi a vuoto: tre-quattro scoppi sordi e irregolari
-  [0.05, 0.33, 0.52, 0.78].filter((x) => x < durata).forEach((x, i) => {
-    const s = rumore(a, 0.16, 3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420 + i * 60;
-    const g = a.createGain(); g.gain.value = 0.42 + i * 0.08; s.connect(f).connect(g).connect(master!); s.start(t + x);
+  const colpi: number[] = []; for (let x = 0.04, i = 0; x < durata - 0.1; i++) { colpi.push(x); x += 0.26 + ((i * 37) % 5) * 0.05; }
+  colpi.forEach((x, i) => {
+    const s = rumore(a, 0.16, 3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380 + Math.min(i, 6) * 40;
+    const g = a.createGain(); g.gain.value = 0.4 + Math.min(i, 6) * 0.05; s.connect(f).connect(g).connect(master!); s.start(t + x);
     const o = a.createOscillator(), og = a.createGain(); o.frequency.setValueAtTime(75, t + x); o.frequency.exponentialRampToValueAtTime(38, t + x + 0.14);
     og.gain.setValueAtTime(0.35, t + x); og.gain.exponentialRampToValueAtTime(0.001, t + x + 0.18); o.connect(og).connect(master!); o.start(t + x); o.stop(t + x + 0.2);
   });

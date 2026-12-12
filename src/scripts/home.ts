@@ -12,8 +12,8 @@ const $ = (id) => document.getElementById(id);
 const D = JSON.parse($('dati-home').textContent);
 const lang = D.lang;
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const [dA, dB, key, lcd, hud, hudTk, hudAgo, hudV, mondo, percorso, cartelli, pTit, trackEl, barra, pausa] =
-  ['dA', 'dB', 'key', 'lcd', 'hud', 'hudTk', 'hudAgo', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'track', 'barra', 'pausa'].map($);
+const [dA, dB, key, lcd, hud, hudTk, hudV, mondo, percorso, cartelli, pTit, trackEl, barra, pausa] =
+  ['dA', 'dB', 'key', 'lcd', 'hud', 'hudTk', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'track', 'barra', 'pausa'].map($);
 
 /* ================= quadro: lancette con ghiera cromata ================= */
 function quadrante(el, max, step, label, rd) {
@@ -70,11 +70,12 @@ function accendi(auto = false) {
   else {
     lcd.textContent = D.lcdAvvio;
     velE = Math.max(velE, 900); giriE = 120; avviaLoop(); // il colpo di mano: mezzo giro secco, poi quasi ferma
+    if (gesto) motoreAereo(T + CR); // il suono parte subito col giro dell'elica: colpi a vuoto finché il motore prende
     /* autotest: le lancette fanno tutta la scala e tornano */
     tl.to(A.g, { rotation: ang(A, 160), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
       .to(A.g, { rotation: ang(A, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75).to(B.g, { rotation: ang(B, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75);
     /* avviamento: l'elica arranca e il contagiri trema basso mentre gira il motorino */
-    tl.call(() => { if (gesto) motoreAereo(CR); giriE = 300; }, [], T);
+    tl.call(() => { giriE = 300; }, [], T);
     for (let i = 0; i < 8; i++) tl.to(B.g, { rotation: ang(B, i % 2 ? 0.5 : 0.18), duration: CR / 8, ease: 'sine.inOut' }, T + (i * CR) / 8);
     /* il motore prende: l'elica va a regime, i piani si scambiano, su di giri e poi il minimo; il quadro dà un piccolo scossone */
     tl.call(() => { giriE = 2400; quadro.classList.add('vivo'); semaforo(0, true); }, [], T + CR)
@@ -141,10 +142,9 @@ audio.onclick = () => {
 mostraSuono();
 
 /* ================= HUD ================= */
-for (let i = 0; i <= 12; i++) {
-  const a = ((-135 + i * 22.5) * Math.PI) / 180, r1 = i % 2 ? 44 : 40;
-  hudTk.insertAdjacentHTML('beforeend', `<line x1="${60 + r1 * Math.sin(a)}" y1="${60 - r1 * Math.cos(a)}" x2="${60 + 48 * Math.sin(a)}" y2="${60 - 48 * Math.cos(a)}" stroke="${i > 9 ? '#ff4a2a' : '#fff'}" stroke-width="${i % 2 ? 1 : 2}" opacity=".9"/>`);
-}
+hudTk.innerHTML = '<i></i>'.repeat(15);
+const ledi = [...hudTk.children];
+let ledAccese = -1;
 let lastY = scrollY, velS = 0;
 
 /* ================= la scena (CSS 3D, vedi scena.ts) ================= */
@@ -203,7 +203,11 @@ function frame(now) {
   const yy = scrollY; const v = Math.abs(yy - lastY); lastY = yy; velS += (v * 3 - velS) * 0.08;
   const kmh = Math.min(240, Math.round(velS)), mph = Math.min(160, Math.round(velS / 1.5)); // la musica ragiona in km/h, il cruscotto in miglia
   const nelPercorso = yy < topPerc + altPerc - innerHeight * 0.5;
-  if (hud.classList.contains('on')) { hudV.textContent = mph; hudAgo.setAttribute('transform', `rotate(${-135 + (270 * mph) / 160} 60 60)`); }
+  if (hud.classList.contains('on')) {
+    hudV.textContent = mph;
+    const n = Math.min(15, Math.ceil((mph / 120) * 15));
+    if (n !== ledAccese) { ledAccese = n; ledi.forEach((l, i) => l.classList.toggle('on', i < n)); hudTk.classList.toggle('max', n >= 15); }
+  }
   hud.classList.toggle('on', acceso && nelPercorso);
   if (now - ultimoGiri > 100) { ultimoGiri = now; if (motoreVivo && gesto) musica(kmh, fermo || document.hidden ? 0 : 1); }
   /* niente da fare se lo scroll è fermo e la scena ha raggiunto la posizione */
