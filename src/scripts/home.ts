@@ -205,8 +205,9 @@ function frame(now) {
   const kmh = Math.min(240, Math.round(velS)), mph = Math.min(160, Math.round(velS / 1.5)); // la musica ragiona in km/h, il cruscotto in miglia
   const nelPercorso = yy < topPerc + altPerc - innerHeight * 0.5;
   if (hud.classList.contains('on')) {
-    hudV.textContent = mph;
-    const n = Math.min(15, Math.ceil((mph / 120) * 15));
+    const hm = Math.min(42, Math.round((mph * 42) / 120)); // il mondo va piano: al massimo 42 mph, la risposta a tutto
+    hudV.textContent = hm;
+    const n = Math.ceil((hm / 42) * 15);
     if (n !== ledAccese) { ledAccese = n; ledi.forEach((l, i) => l.classList.toggle('on', i < n)); hudTk.classList.toggle('max', n >= 15); }
   }
   hud.classList.toggle('on', acceso && nelPercorso);
