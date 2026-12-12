@@ -1,5 +1,7 @@
 ---
-/** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /officina/ (griglia). */
+/** Card di un progetto, nello stile dell'officina. Usata in home (pista orizzontale) e in /officina/ (griglia).
+ *  Ogni .vis è una piccola natura morta vista dall'alto, con materiale vero: copertine e pagine dei libri,
+ *  la scheda stampata di IdeaGrafica, il fotogramma del film. Tablet e SommElite sono oggetti in CSS con dati inventati. */
 import { t, percorso, type Lang } from '../lib/i18n';
 export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
@@ -16,55 +18,125 @@ const link: Record<IdProgetto, [string, string][]> = {
   alluvione: [[P.cta, '/officina/alluvione-polesine-1951/']],
   epoi: [],
 };
+/* testi dentro le scene: alt delle immagini (letti dagli screen reader) e scritte decorative (aria-hidden).
+   Tutti i valori del tablet sono inventati: nessun dato vero di casa. */
+const V = {
+  it: {
+    aperto: 'Il volume «Mistero nel Bosco» aperto: a sinistra un’impronta da indovinare, a destra la volpe da colorare',
+    pastello: 'ARANCIO',
+    scheda: 'Scheda di un esercizio disegnata con IdeaGrafica: tre giocatori, un cinesino e una freccia di passaggio verso il centrocampo',
+    schedaT: 'SCHEDA ESERCIZIO', schedaN: 'OBIETTIVO: USCIRE DAL BASSO',
+    etK: 'SALA · VINO · VENETO', etS: 'Formazione per ristoranti',
+    data: 'Domenica 3 marzo', cielo: 'Nebbia in banchi', radar: 'Radar · 10 min fa', giorni: ['Oggi', 'Lun', 'Mar', 'Mer', 'Gio'], avviso: 'NEBBIA FINO ALLE 10',
+    retro: ['DOMENICA', 'PARTITA', 'IN CASA', 'LUCI OK'],
+    film: 'Fotogramma d’archivio: un argine tra il fiume e le campagne allagate del Polesine, novembre 1951',
+    bordo: ['POLESINE ▸ 14·XI·1951', 'ROTTA DEL PO', '▸ 75 ANNI'],
+    stampa: 'duplex: gira il foglio',
+  },
+  en: {
+    aperto: 'The book «Mistero nel Bosco» open: on the left a footprint to guess, on the right the fox to colour in',
+    pastello: 'ORANGE',
+    scheda: 'A drill sheet drawn with IdeaGrafica: three players, a cone and a passing arrow towards the halfway line',
+    schedaT: 'DRILL SHEET', schedaN: 'GOAL: BUILD FROM THE BACK',
+    etK: 'FLOOR · WINE · VENETO', etS: 'Training for restaurants',
+    data: 'Sunday 3 March', cielo: 'Patchy fog', radar: 'Radar · 10 min ago', giorni: ['Today', 'Mon', 'Tue', 'Wed', 'Thu'], avviso: 'FOG UNTIL 10 AM',
+    retro: ['SUNDAY', 'MATCH', 'AT HOME', 'LIGHTS OK'],
+    film: 'Archive frame: a levee between the river and the flooded Polesine countryside, November 1951',
+    bordo: ['POLESINE ▸ 14·XI·1951', 'PO LEVEE BREACH', '▸ 75 YEARS'],
+    stampa: 'duplex: flip the sheet',
+  },
+}[lang];
+const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], ['pioggia', '11°'], ['pioggia', '12°'], ['sole', '16°']];
 ---
 <article class:list={['pz glass', { xl }]} data-progetto={id}>
   <div class="meta"><span>{P.num} · {P.tipo}</span><b>{P.marca}</b></div>
   <H class="pz-t">{P.titolo}</H>
   {id === 'pappa' && (
-    <div class="vis pappa" aria-hidden="true"><div class="piatto"><svg viewBox="0 0 100 100" focusable="false"><path class="disegno" d="M20,60 C25,35 45,25 55,40 C62,52 75,40 80,55 C84,70 60,82 45,76 C30,72 18,72 20,60 Z M38,50 a3,3 0 1,0 0.1,0 M60,52 a3,3 0 1,0 0.1,0 M42,64 C48,70 56,70 62,64"/></svg></div></div>
+    <div class="vis v-pappa"><div class="scena">
+      <img class="pag carta" src="/img/officina/pappa-mela-360.webp" srcset="/img/officina/pappa-mela-360.webp 360w, /img/officina/pappa-mela-640.webp 640w" sizes="(max-width:760px) 40vw, 220px" width="360" height="454" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="libro" src="/img/libri/pappa-360.webp" srcset="/img/libri/pappa-360.webp 360w, /img/libri/pappa-640.webp 640w" sizes="(max-width:760px) 40vw, 220px" width="360" height="450" alt={(t(lang) as any).pappa.copertinaAlt} loading="lazy" decoding="async">
+      <svg class="cucchiaio" viewBox="0 0 200 60" aria-hidden="true" focusable="false"><path d="M78 27 L196 22 Q200 30 196 36 L78 33 Z" fill="#aab1b7"/><path d="M78 27 L196 22 Q199 26 197 28 L78 30 Z" fill="#eef0f2"/><ellipse cx="42" cy="30" rx="38" ry="24" fill="#b3b9bf"/><ellipse cx="38" cy="25" rx="30" ry="15" fill="#e9ecee"/><ellipse cx="44" cy="32" rx="26" ry="13" fill="#9ca3a9" opacity=".6"/></svg>
+    </div></div>
   )}
   {id === 'colorare' && (
-    <div class="vis colora" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
-      <g class="orme"><ellipse cx="40" cy="150" rx="9" ry="11"/><ellipse cx="78" cy="128" rx="9" ry="11"/><ellipse cx="112" cy="146" rx="9" ry="11"/><ellipse cx="148" cy="120" rx="9" ry="11"/></g>
-      <path class="volpe" d="M196 132 C190 104 200 84 214 74 L206 44 L228 64 C236 60 246 60 254 64 L276 44 L268 74 C282 84 290 104 284 132 C276 152 258 160 240 160 C222 160 204 152 196 132 Z"/>
-      <path class="pieno" d="M214 120 C222 132 258 132 266 120 C262 146 250 152 240 152 C230 152 218 146 214 120 Z"/>
-      <circle class="occhio" cx="226" cy="100" r="4"/><circle class="occhio" cx="254" cy="100" r="4"/>
-      <path class="matita" d="M150 40 L176 14 L186 24 L160 50 L146 54 Z"/>
-    </svg></div>
+    <div class="vis v-colora"><div class="scena">
+      <div class="pila" aria-hidden="true">
+        <img src="/img/libri/doppio-360.webp" width="360" height="540" alt="" loading="lazy" decoding="async">
+        <img src="/img/libri/savana-360.webp" width="360" height="540" alt="" loading="lazy" decoding="async">
+        <img src="/img/libri/bosco-360.webp" width="360" height="540" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="aperto" role="img" aria-label={V.aperto}>
+        <img src="/img/officina/bosco-impronta-360.webp" srcset="/img/officina/bosco-impronta-360.webp 360w, /img/officina/bosco-impronta-640.webp 640w" sizes="(max-width:760px) 30vw, 190px" width="360" height="540" alt="" loading="lazy" decoding="async">
+        <img src="/img/officina/bosco-volpe-360.webp" srcset="/img/officina/bosco-volpe-360.webp 360w, /img/officina/bosco-volpe-640.webp 640w" sizes="(max-width:760px) 30vw, 190px" width="360" height="540" alt="" loading="lazy" decoding="async">
+      </div>
+      <svg class="pastello" viewBox="0 0 240 30" aria-hidden="true" focusable="false"><path d="M33 8 H225 Q233 8 233 19 Q233 30 225 30 H33 Z" fill="rgba(30,15,0,.35)"/><path d="M30 4 H222 Q230 4 230 15 Q230 26 222 26 H30 Z" fill="#e8742c" stroke="#a64a16"/><rect x="60" y="4" width="110" height="22" fill="#f4e7cf"/><text x="115" y="19" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#a64a16" text-anchor="middle">{V.pastello}</text><path d="M30 4 L2 15 L30 26 Z" fill="#f1b78a"/><path d="M12 11 L2 15 L12 19 Z" fill="#e8742c"/></svg>
+    </div></div>
   )}
   {id === 'ideagrafica' && (
-    <div class="vis campo" aria-hidden="true"><svg viewBox="0 0 300 160" focusable="false"><rect x="10" y="10" width="280" height="140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" rx="3"/><line x1="150" y1="10" x2="150" y2="150" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="150" cy="80" r="22" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path class="schema" d="M40,120 C90,30 150,130 200,60 S270,90 260,40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><circle class="g1" cx="40" cy="120" r="8" fill="#fff" stroke="#c62828" stroke-width="3"/><circle class="g2" cx="200" cy="60" r="8" fill="#fff" stroke="#1565c0" stroke-width="3"/></svg></div>
+    <div class="vis v-campo"><div class="scena">
+      <div class="tavola">
+        <div class="molla" aria-hidden="true"></div>
+        <div class="foglio carta">
+          <div class="h" aria-hidden="true"><span>{V.schedaT}</span><span>U12 · 20'</span></div>
+          <img src="/img/officina/ideagrafica-scheda-360.webp" srcset="/img/officina/ideagrafica-scheda-360.webp 360w, /img/officina/ideagrafica-scheda-570.webp 570w" sizes="(max-width:760px) 60vw, 300px" width="360" height="253" alt={V.scheda} loading="lazy" decoding="async">
+          <div class="n" aria-hidden="true">{V.schedaN}</div>
+        </div>
+      </div>
+    </div></div>
   )}
   {id === 'sommelite' && (
-    <div class="vis vino" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
-      <path class="calice" d="M122 28 H178 C180 66 172 92 150 100 C128 92 120 66 122 28 Z M150 100 V146 M128 150 H172"/>
-      <path class="rosso" d="M124 56 H176 C174 78 166 92 150 97 C134 92 126 78 124 56 Z"/>
-      <path class="onda" d="M124 56 C137 51 163 61 176 56"/>
-    </svg></div>
+    <div class="vis v-vino" aria-hidden="true"><div class="scena">
+      <div class="etichetta">
+        <div class="e-k">{V.etK}</div>
+        <div class="e-t">SOMMELITE</div>
+        <div class="e-r"></div>
+        <div class="e-s">L’Eccellenza si impara<br>{V.etS}</div>
+      </div>
+      <div class="alone"></div>
+      <div class="tappo"></div>
+    </div></div>
   )}
   {id === 'tablet' && (
-    <div class="vis rete" aria-hidden="true"><svg viewBox="0 0 520 250" focusable="false">
-      <g class="fili"><path d="M96 38 C150 38 160 92 196 96"/><path d="M96 98 C140 98 160 112 196 112"/><path d="M96 158 C140 158 160 136 196 132"/><path d="M96 218 C150 218 160 158 196 150"/><path d="M424 58 C370 58 360 98 324 100"/><path d="M424 125 C380 125 360 124 324 124"/><path d="M424 192 C370 192 360 150 324 148"/></g>
-      <g class="flussi"><path d="M96 38 C150 38 160 92 196 96"/><path d="M96 98 C140 98 160 112 196 112"/><path d="M96 158 C140 158 160 136 196 132"/><path d="M96 218 C150 218 160 158 196 150"/><path d="M424 58 C370 58 360 98 324 100"/><path d="M424 125 C380 125 360 124 324 124"/><path d="M424 192 C370 192 360 150 324 148"/></g>
-      <g class="nodi">
-        {t(lang).tablet.nodi.map((n, i) => n.gruppo === 'fonti'
-          ? <g transform={`translate(14 ${22 + i * 60})`}><rect width="82" height="32" rx="16"/><text x="41" y="21">{n.nome}</text></g>
-          : <g class="casa" transform={`translate(424 ${42 + (i - 4) * 67})`}><rect width="82" height="32" rx="16"/><text x="41" y="21">{n.nome}</text></g>)}
-      </g>
-      <g class="tablet">
-        <rect x="196" y="34" width="128" height="180" rx="14" class="cornice"/><rect x="204" y="44" width="112" height="160" rx="6" class="schermo"/>
-        <text x="212" y="70" class="t-big">{t(lang).tablet.schermo.temp}</text><text x="252" y="62" class="t-sm">{t(lang).tablet.schermo.cielo}</text><text x="252" y="74" class="t-sm">{t(lang).tablet.schermo.minmax}</text>
-        <rect x="212" y="84" width="96" height="34" rx="5" class="radar"/><circle cx="246" cy="101" r="4" class="blip"/>
-        <text x="212" y="134" class="t-sm">{t(lang).tablet.schermo.partita}</text><line x1="212" y1="142" x2="308" y2="142" class="sep"/>
-        <text x="212" y="158" class="t-sm">{t(lang).tablet.schermo.clima}</text><text x="212" y="172" class="t-sm">{t(lang).tablet.schermo.consumo}</text><text x="212" y="186" class="t-sm">{t(lang).tablet.schermo.luci}</text><circle cx="300" cy="155" r="4" class="ok"/>
-      </g>
-    </svg></div>
+    <div class="vis v-tablet" aria-hidden="true">
+      <svg width="0" height="0" class="defs" focusable="false"><defs>
+        <symbol id="tm-sole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#ffc14d"/><g stroke="#ffc14d" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></symbol>
+        <symbol id="tm-nuvola" viewBox="0 0 24 24"><path d="M7 19h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6-1.2A4.6 4.6 0 0 0 7 19z" fill="#d5dbe1"/></symbol>
+        <symbol id="tm-sole-nuvola" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#ffc14d"/><path d="M8 20h10a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6-1A4.2 4.2 0 0 0 8 20z" fill="#d5dbe1"/></symbol>
+        <symbol id="tm-pioggia" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6-1.2A4.6 4.6 0 0 0 7 15z" fill="#d5dbe1"/><g stroke="#5fb0ff" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12.5 18l-1 3M17 18l-1 3"/></g></symbol>
+        <symbol id="tm-nebbia" viewBox="0 0 24 24"><g stroke="#c9cfd5" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M6 12h13M4 16h15M8 20h9"/></g></symbol>
+      </defs></svg>
+      <div class="muro">
+        <div class="tab g"><div class="scr"><div class="m">
+          <div class="bx"><div class="ora">07:42</div><div>{V.data}</div><div class="fi">{V.cielo}</div></div>
+          <div class="bx gauge"><svg viewBox="0 0 60 60" focusable="false"><circle cx="30" cy="30" r="25" fill="none" stroke="#333" stroke-width="5"/><path d="M12 47 A25 25 0 1 1 48 47" fill="none" stroke="#2fb56a" stroke-width="5" stroke-dasharray="60 200"/><line x1="30" y1="30" x2="18" y2="16" stroke="#ff5a36" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="3.5" fill="#fff"/></svg><div><div class="big">6°</div><div><span class="tmin">▼1°</span> <span class="tmax">▲13°</span></div></div></div>
+          <div class="bx rad"><span>{V.radar}</span></div>
+          <div class="bx giorni">{meteo.map(([ico, tmax], i) => <div>{V.giorni[i]}<svg focusable="false"><use href={`#tm-${ico}`} /></svg><b>{tmax}</b></div>)}</div>
+          <div class="bx avv">{V.avviso}</div>
+        </div></div></div>
+        <div class="tab p"><div class="scr"><div class="r">
+          <div>{V.retro[0]}</div><div class="sc">15:00</div><div>{V.retro[1]}<br>{V.retro[2]}</div><div class="lu">● {V.retro[3]}</div>
+        </div></div></div>
+      </div>
+    </div>
   )}
   {id === 'alluvione' && (
-    <div class="vis film" aria-hidden="true"><div class="ft"></div><div class="acqua"></div><div class="y">1951</div><div class="play glass">▶</div></div>
+    <div class="vis v-film">
+      <div class="perf" aria-hidden="true"></div>
+      <div class="quadro">
+        <img src="/img/film-alluvione-1951-640.webp" srcset="/img/film-alluvione-1951-640.webp 640w, /img/film-alluvione-1951.webp 1000w" sizes="(max-width:760px) 86vw, 720px" width="640" height="360" alt={V.film} loading="lazy" decoding="async">
+        <span class="luce" aria-hidden="true"></span><span class="graffio" aria-hidden="true"></span>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="bordo su" aria-hidden="true"><span>{V.bordo[0]}</span><span>24</span></div>
+      <div class="bordo giu" aria-hidden="true"><span>{V.bordo[1]}</span><span>{V.bordo[2]}</span></div>
+      <span class="play" aria-hidden="true">▶</span><span class="dur" aria-hidden="true">13:41</span>
+    </div>
   )}
   {id === 'epoi' && (
-    <div class="vis term" aria-hidden="true">$ hp-p1006 --duplex<br>firmware ✓<br>$ deploy sommelite.it<br>online ✓</div>
+    <div class="vis v-stampa" aria-hidden="true"><div class="scena">
+      <div class="bocca"></div>
+      <div class="modulo">$ hp-p1006 --duplex<br>firmware <span class="ok">OK</span><br>{V.stampa}<br>$ deploy sommelite.it<br>online <span class="ok">OK</span><br>$ _</div>
+    </div></div>
   )}
   <p>{P.testo}</p>
   {id === 'epoi' ? (
@@ -78,6 +150,14 @@ const link: Record<IdProgetto, [string, string][]> = {
   )}
 </article>
 
+<script>
+/* il film sfarfalla solo su schermi grandi, senza reduced-motion, e solo mentre la card è in vista */
+if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').matches) {
+  const io = new IntersectionObserver((voci) => voci.forEach((v) => v.target.classList.toggle('vivo', v.isIntersecting)));
+  document.querySelectorAll('.v-film').forEach((el) => io.observe(el));
+}
+</script>
+
 <style is:global>
 .pz{flex:0 0 auto;width:min(80vw,500px);height:min(72vh,560px);border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .pz.xl{width:min(88vw,820px)}
@@ -86,22 +166,141 @@ const link: Record<IdProgetto, [string, string][]> = {
 .pz .pz-t{font:600 clamp(30px,3.6vw,48px)/1 var(--serif);margin:0;color:#fff;text-transform:none;letter-spacing:-.02em}
 .pz p{margin:0;color:var(--crema);font-size:15px}
 .vis{flex:1;border-radius:20px;position:relative;overflow:hidden;min-height:140px;border:1px solid rgba(255,255,255,.25)}
-.pappa{background:linear-gradient(160deg,rgba(255,226,176,.85),rgba(255,240,212,.7));display:grid;place-items:center}
-.piatto{width:min(52%,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3ece0);box-shadow:0 12px 30px rgba(80,50,20,.25),inset 0 -6px 12px rgba(0,0,0,.06);display:grid;place-items:center}
-.piatto svg{width:68%}.piatto path{fill:none;stroke:#2a2318;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.film{background:#0d0d0d;display:grid;place-items:center}
-.film .ft{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.6)),repeating-linear-gradient(0deg,#2b2b2b 0 2px,#333 2px 4px);filter:grayscale(1)}
-.film .acqua{position:absolute;left:0;right:0;bottom:0;height:58%;transform-origin:50% 100%;background:linear-gradient(transparent,rgba(110,130,140,.85));animation:sale 6s ease-in-out infinite alternate}
-@keyframes sale{from{transform:scaleY(.48)}to{transform:none}}
+/* grana e vignettatura sopra ogni scena: un solo strato dipinto, niente blend né livelli in più */
+.vis[class*=" v-"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.42)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.32}
+.vis img{display:block;height:auto}
+/* palcoscenico a proporzione fissa, centrato: la composizione resta uguale in card larghe e strette */
+.vis .scena{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:3/2;max-width:100%;container-type:inline-size}
+.carta{background:#fbf6ea;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 24px -8px rgba(40,20,5,.55),0 3px 6px rgba(40,20,5,.3)}
+/* venatura del legno, riusata da più scene */
+.v-colora,.v-vino,.v-campo .tavola{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 01 · Pappa: copertina vera sulla tovaglia a quadri, sotto la pagina della mela */
+.v-pappa{background:repeating-linear-gradient(90deg,rgba(176,44,38,.5) 0 22px,transparent 22px 44px),repeating-linear-gradient(0deg,rgba(176,44,38,.5) 0 22px,transparent 22px 44px),#efe4cf}
+.v-pappa .pag{position:absolute;width:31%;left:46%;top:9%;transform:rotate(7deg);border-radius:2px}
+.v-pappa .libro{position:absolute;width:31%;left:17%;top:7%;transform:rotate(-6deg);border-radius:3px 6px 6px 3px;
+  box-shadow:6px 0 0 -1px #f4efe4,7px 1px 0 -1px #d9d1c0,9px 2px 0 -1px #f4efe4,10px 3px 0 -1px #cfc6b3,0 24px 30px -10px rgba(40,15,0,.7),0 4px 8px rgba(40,15,0,.4)}
+.v-pappa .cucchiaio{position:absolute;right:6%;bottom:8%;width:24%;transform:rotate(-28deg)}
+
+/* 02 · Detective delle Tracce: il volume aperto con le pagine vere, il pastello e le tre copertine */
+.v-colora{background-color:#7d5d3c}
+.v-colora .aperto{position:absolute;left:5%;top:8%;height:84%;display:flex;transform:rotate(-3deg)}
+.v-colora .aperto img{height:100%;width:auto;background:#fff;box-shadow:0 14px 20px -6px rgba(30,15,0,.6)}
+.v-colora .aperto img:first-child{border-radius:3px 0 0 3px}
+.v-colora .aperto::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.22) 48%,rgba(0,0,0,.05) 52%,transparent)}
+.v-colora .pila{position:absolute;right:-2%;top:6%;width:26%;height:90%}
+.v-colora .pila img{position:absolute;width:100%;border-radius:2px;box-shadow:0 10px 16px rgba(30,15,0,.5)}
+.v-colora .pila img:nth-child(1){transform:rotate(10deg);top:0}
+.v-colora .pila img:nth-child(2){transform:rotate(4deg);top:6%}
+.v-colora .pila img:nth-child(3){transform:rotate(-3deg);top:12%}
+.v-colora .pastello{position:absolute;left:28%;bottom:3%;width:44%;transform:rotate(-14deg);z-index:3}
+
+/* 03 · IdeaGrafica: la scheda stampata sulla lavagnetta del mister, sul prato */
+.v-campo{background:linear-gradient(rgba(20,40,10,.25),rgba(20,40,10,.45)),url(/tex/campo.webp) center/cover,#3d6b2a}
+.v-campo .tavola{position:absolute;left:50%;top:9%;width:62%;height:110%;transform:translateX(-50%) rotate(-3deg);border-radius:14px 14px 0 0;
+  background-color:#7b5433;box-shadow:0 20px 30px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.18)}
+.v-campo .foglio{position:absolute;left:6%;right:6%;top:7%;bottom:-4%;padding:8% 6% 0;font:600 2.1cqw/1.4 var(--mono);color:#2a2a2a;letter-spacing:.04em}
+.v-campo .foglio .h{display:flex;justify-content:space-between;border-bottom:1.5px solid #2a2a2a;padding-bottom:4px;margin-bottom:8px}
+.v-campo .foglio img{width:100%;border:1px solid #333}
+.v-campo .foglio .n{margin-top:6px;opacity:.75}
+.v-campo .molla{position:absolute;left:50%;top:-3%;width:40%;height:11%;transform:translateX(-50%);border-radius:8px 8px 4px 4px;z-index:2;
+  background:linear-gradient(#e9ecef,#9aa1a8 45%,#c9ced3 55%,#6d747b);box-shadow:0 5px 8px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.v-campo .molla::after{content:"";position:absolute;left:50%;top:-38%;width:26%;height:60%;transform:translateX(-50%);border:4px solid #8d949b;border-bottom:0;border-radius:12px 12px 0 0}
+
+/* 04 · SommElite: etichetta di carta, alone di vino sul legno, tappo */
+.v-vino{background-color:#2e1b11}
+.v-vino .etichetta{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:4/3;transform:translate(-50%,-50%) rotate(-2deg);padding:5% 6%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#3b1d17;border-radius:3px;
+  background:radial-gradient(ellipse at 30% 20%,#fffaf0,#efe2c6 80%);outline:1px solid #9d7b4f;outline-offset:-8px;box-shadow:0 14px 24px -8px rgba(0,0,0,.7)}
+.v-vino .e-k{font:600 2.2cqw var(--mono);letter-spacing:.2em}
+.v-vino .e-t{font:700 8.6cqw/1 var(--serif);font-stretch:78%;letter-spacing:.04em;margin:.18em 0;color:#7a1626}
+.v-vino .e-r{width:60%;height:1px;background:#9d7b4f;margin:4px 0}
+.v-vino .e-s{font:500 2.4cqw/1.4 var(--mono);letter-spacing:.05em}
+.v-vino .alone{position:absolute;right:9%;top:5%;width:30%;aspect-ratio:1;border-radius:50%;z-index:2;
+  background:radial-gradient(circle,transparent 61%,rgba(122,22,38,.35) 63%,rgba(122,22,38,.6) 65%,rgba(122,22,38,.15) 67%,transparent 70%),radial-gradient(circle at 70% 75%,rgba(122,22,38,.35) 0 6%,transparent 7%)}
+.v-vino .tappo{position:absolute;left:9%;bottom:8%;width:11%;aspect-ratio:1/1.9;transform:rotate(-62deg);border-radius:6px;z-index:3;
+  background:radial-gradient(circle at 30% 30%,#c79a62 0 1.5px,transparent 2px) 0 0/7px 7px,radial-gradient(circle at 70% 60%,#8a6237 0 1px,transparent 2px) 0 0/5px 6px,linear-gradient(90deg,#b88a54,#d9b07a 45%,#a87a46);
+  box-shadow:0 10px 12px rgba(0,0,0,.55)}
+.v-vino .tappo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7a1626,#4c0d18);border-radius:0 0 6px 6px;opacity:.85}
+
+/* 05 · Tablet: due vecchi tablet appesi al muro intonacato. Dati inventati */
+.v-tablet{background:radial-gradient(ellipse at 40% 30%,#d9c7a6,#a8906a 90%)}
+.v-tablet .defs{position:absolute}
+.v-tablet .muro{position:absolute;inset:8% 3% -4%;display:flex;justify-content:center;align-items:flex-start;gap:3%}
+.v-tablet .tab{flex:none;position:relative;border-radius:16px;padding:2.2% 2.6%;background:linear-gradient(145deg,#2b2c2e,#141516);box-shadow:inset 0 0 0 2px #3a3b3e,0 22px 30px -8px rgba(40,25,5,.7),0 4px 8px rgba(40,25,5,.4)}
+.v-tablet .tab::before{content:"";position:absolute;left:50%;top:-16px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ddd,#555);box-shadow:0 2px 2px rgba(0,0,0,.5)}
+.v-tablet .tab.g{height:88%;aspect-ratio:16/10.6}
+.v-tablet .tab.p{height:72%;margin-top:3%;aspect-ratio:3/4.1;border-radius:12px;padding:3.5% 3%;transform:rotate(2.5deg);background:linear-gradient(145deg,#d8d8d6,#a9aaa8);box-shadow:inset 0 0 0 2px #e9e9e7,0 22px 30px -8px rgba(40,25,5,.7)}
+.v-tablet .scr{height:100%;border-radius:4px;overflow:hidden;background:#000;color:#fff;position:relative;container-type:inline-size}
+.v-tablet .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 38%);pointer-events:none}
+.v-tablet .m{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr auto;gap:1.2cqw;padding:1.4cqw;height:100%;font:600 3cqw/1.2 Inter,sans-serif}
+.v-tablet .bx{border:1px solid #333;border-radius:1cqw;padding:1.3cqw 1.6cqw;background:#0b0b0c;min-width:0}
+.v-tablet .ora{font:700 10cqw/.9 var(--cond);color:#ff5a36;letter-spacing:-.02em}
+.v-tablet .fi{font-weight:400}
+.v-tablet .gauge{display:flex;align-items:center;gap:2cqw}
+.v-tablet .gauge svg{width:15cqw;flex:none}
+.v-tablet .big{font:700 9cqw/1 var(--cond)}
+.v-tablet .rad{grid-row:2/4;position:relative;background:radial-gradient(circle at 46% 55%,#c62828 0 5%,#f2c037 5% 10%,#2e64c9 10% 16%,#6fb3d8 16% 22%,transparent 23%),linear-gradient(#2f3236,#1c1e21)}
+.v-tablet .rad span{position:absolute;left:1.4cqw;top:1.2cqw;background:#000a;padding:.3cqw 1cqw;border-radius:.6cqw;font-size:2.2cqw}
+.v-tablet .giorni{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;gap:.5cqw;font-size:2.8cqw}
+.v-tablet .giorni svg{display:block;width:6.5cqw;height:6.5cqw;margin:.8cqw auto}
+.v-tablet .giorni b{color:#ffb000}
+.v-tablet .tmin{color:#7ec8ff}.v-tablet .tmax{color:#ffb000}
+.v-tablet .avv{background:#ffb000;color:#111;border:0}
+.v-tablet .r{height:100%;padding:8cqw 7cqw;background:#070b24 repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 4px);font:600 7.5cqw/1.35 var(--mono);color:#ffe36b;display:flex;flex-direction:column;justify-content:space-between}
+.v-tablet .sc{font:600 20cqw/1 var(--mono);color:#fff;text-align:center}
+.v-tablet .lu{color:#7dff9a}
+
+/* 06 · Alluvione: il fotogramma vero su pellicola, con grana; sfarfallio solo su desktop e in vista */
+.v-film{background:#121110;display:flex;flex-direction:column}
+.v-film .perf{height:9%;min-height:16px;flex:none;background:radial-gradient(ellipse at center,#d9d2c3 0 44%,transparent 48%) 0 50%/30px 62% repeat-x}
+.v-film .quadro{flex:1;position:relative;overflow:hidden;margin:16px 4%;border-radius:6px;background:#2a2824}
+.v-film .quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) sepia(.35) contrast(1.12) brightness(.92)}
+.v-film .luce{position:absolute;inset:0;background:#000;opacity:0}
+.v-film .graffio{position:absolute;top:0;bottom:0;left:0;width:1px;background:rgba(255,255,255,.35);transform:translateX(63cqw);opacity:0}
+.v-film .quadro{container-type:inline-size}
+/* scritte sul bordo della pellicola, nella fascia tra perforazioni e fotogramma */
+.v-film .bordo{position:absolute;left:5%;right:5%;font:600 9px/16px var(--mono);letter-spacing:.2em;color:#e8a45c;opacity:.85;display:flex;justify-content:space-between;z-index:3;white-space:nowrap;overflow:hidden}
+.v-film .bordo.su{top:max(9%,16px)}.v-film .bordo.giu{bottom:max(9%,16px)}
+.v-film .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(14,11,8,.6);border:1px solid rgba(255,255,255,.5);color:#fff}
+.v-film .dur{position:absolute;right:7%;bottom:calc(max(9%,16px) + 26px);z-index:4;font:600 12px var(--mono);background:rgba(0,0,0,.6);padding:3px 7px;border-radius:4px}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .v-film.vivo .luce{animation:sfarfalla 3.2s steps(1) infinite}
+  .v-film.vivo .graffio{opacity:1;animation:graffio 4.5s steps(1) infinite}
+}
+@keyframes sfarfalla{0%{opacity:0}37%{opacity:.07}39%{opacity:0}71%{opacity:.04}}
+@keyframes graffio{0%{transform:translateX(63cqw);opacity:1}30%{transform:translateX(22cqw);opacity:.4}55%{transform:translateX(81cqw);opacity:0}80%{transform:translateX(47cqw);opacity:.8}}
+
+/* 07 · E poi: modulo continuo che esce dalla stampante */
+.v-stampa{background:linear-gradient(#2a2622,#1a1714)}
+.v-stampa .bocca{position:absolute;left:4%;right:4%;top:0;height:16%;border-radius:0 0 10px 10px;z-index:3;background:linear-gradient(#5b5853,#36342f 70%,#1c1b19);box-shadow:0 6px 10px rgba(0,0,0,.6)}
+.v-stampa .bocca::after{content:"";position:absolute;left:8%;right:8%;bottom:18%;height:3px;background:#0a0a0a;border-radius:2px}
+.v-stampa .modulo{position:absolute;left:11%;right:11%;top:10%;bottom:-10%;padding:15% 10% 0;transform:rotate(-1.2deg);
+  background:radial-gradient(circle,#1a1714 0 4px,transparent 4.5px) 0 0/24px 22px repeat-y,radial-gradient(circle,#1a1714 0 4px,transparent 4.5px) 100% 0/24px 22px repeat-y,repeating-linear-gradient(#fbf8ee 0 44px,#dfeedd 44px 88px);
+  box-shadow:0 18px 26px rgba(0,0,0,.55);font:600 clamp(10px,3.4cqw,13px)/22px var(--mono);color:#2b2b30;letter-spacing:.04em;white-space:nowrap}
+.v-stampa .modulo::before{content:"";position:absolute;left:24px;right:24px;top:0;bottom:0;border-left:1px dashed rgba(0,0,0,.25);border-right:1px dashed rgba(0,0,0,.25)}
+.v-stampa .ok{color:#1d6b2d}
+
+/* solo con il mouse: gli oggetti si raddrizzano un poco al passaggio */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v-pappa .libro,.v-colora .pastello,.v-vino .etichetta{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .pz:hover .v-pappa .libro{transform:rotate(-3deg) translateY(-4px)}
+  .pz:hover .v-colora .pastello{transform:rotate(-8deg) translate(-6px,-4px)}
+  .pz:hover .v-vino .etichetta{transform:translate(-50%,-50%) rotate(0)}
+}
+@media (max-width:760px){
+  .v-tablet .tab.g{height:70%}.v-tablet .tab.p{height:60%}.v-tablet .muro{gap:2%}
+  .v-tablet .tab{border-radius:10px}.v-tablet .tab::before{top:-12px}
+  .v-film .bordo{font-size:7.5px;letter-spacing:.14em}.v-film .play{width:56px;height:56px}
+}
+
+/* classi usate anche dalle pagine IdeaGrafica, SommElite e Alluvione: non toglierle */
 .play{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px}
-.film .y{position:absolute;right:16px;top:10px;font:700 42px var(--cond);color:rgba(255,255,255,.85);letter-spacing:-.02em}
-.colora{background:#fbf3e2}.colora svg{position:absolute;inset:0;width:100%;height:100%}
-.colora .orme ellipse{fill:none;stroke:#3a2f22;stroke-width:3;stroke-dasharray:4 5}.colora .volpe{fill:none;stroke:#2a2318;stroke-width:3.5;stroke-linejoin:round}.colora .pieno{fill:#f2a65a}.colora .occhio{fill:#2a2318}.colora .matita{fill:#f2a65a;stroke:#2a2318;stroke-width:2.5;stroke-linejoin:round}
 .vino{background:radial-gradient(circle at 50% 40%,#5a1a24,#2a0c12 70%)}.vino svg{position:absolute;inset:0;width:100%;height:100%}.vino .calice{fill:none;stroke:rgba(255,240,230,.85);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.vino .rosso{fill:#9e1b32}.vino .onda{fill:none;stroke:#d8475e;stroke-width:2}
 @media (prefers-reduced-motion:no-preference){.vino .rosso,.vino .onda{transform-origin:150px 76px;animation:ruota 5s ease-in-out infinite}html.scorre .vino .rosso,html.scorre .vino .onda{animation-play-state:paused}}
 @keyframes ruota{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateX(2px)}}
 .campo{background:linear-gradient(#3c8a3f,#2e7d32)}.campo svg{position:absolute;inset:0;width:100%;height:100%}
-.term{font:500 13px/1.6 var(--mono);color:#c4f5c4;padding:14px;background:rgba(6,8,6,.86)}
 .mini{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .mini li>*,.mini li{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mini li{border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
@@ -110,17 +309,5 @@ const link: Record<IdProgetto, [string, string][]> = {
 .azioni{display:flex;gap:10px;flex-wrap:wrap}
 .vai{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;color:#fff;text-decoration:none;font:600 16px var(--cond);letter-spacing:-.005em}
 .vai:hover{background:rgba(255,255,255,.2)}
-.rete{background:linear-gradient(160deg,rgba(14,18,24,.92),rgba(8,10,14,.96))}.rete svg{position:absolute;inset:0;width:100%;height:100%}
-.rete .fili path{fill:none;stroke:rgba(246,236,220,.28);stroke-width:1.5}
-.rete .flussi path{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 120;animation:flusso 2.6s linear infinite}
-.rete .flussi path:nth-child(2n){animation-duration:3.4s}.rete .flussi path:nth-child(3n){animation-duration:2.1s}
-@keyframes flusso{to{stroke-dashoffset:-126}}
-.rete .nodi rect{fill:rgba(246,236,220,.1);stroke:rgba(246,236,220,.5)}.rete .nodi .casa rect{stroke:var(--acc)}
-.rete .nodi text{font:600 13px var(--mono);fill:var(--crema);text-anchor:middle}
-.rete .cornice{fill:#1b1b1d;stroke:#8d9399;stroke-width:2}.rete .schermo{fill:#0b0d10}
-.rete .t-big{font:700 26px var(--cond);fill:#fff;letter-spacing:-.02em}.rete .t-sm{font:600 9px var(--mono);fill:var(--crema);letter-spacing:.06em}
-.rete .radar{fill:#14301f;stroke:#2f6b45}.rete .blip{fill:#7dff9a;animation:blip 1.8s ease-in-out infinite}.rete .sep{stroke:rgba(246,236,220,.25)}.rete .ok{fill:#7dff9a}
-@keyframes blip{50%{opacity:.2}}
-.fermo .vino .rosso,.fermo .vino .onda,.fermo .rete .flussi path,.fermo .rete .blip,.fermo .film .acqua,.scorre .rete .flussi path,.scorre .rete .blip,.scorre .film .acqua{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.rete .flussi path,.rete .blip,.film .acqua{animation:none}}
+.fermo .vino .rosso,.fermo .vino .onda,.fermo .v-film .luce,.fermo .v-film .graffio,.scorre .v-film .luce,.scorre .v-film .graffio{animation-play-state:paused}
 </style>
