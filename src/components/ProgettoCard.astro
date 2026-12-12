@@ -94,9 +94,36 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
         <div class="m-k">{V.carta}</div>
         <div class="m-s">{V.etK}</div>
       </div>
-      <div class="calice"><i></i></div>
-      <div class="alone"></div>
-      <div class="tappo"></div>
+      <svg class="calice" viewBox="0 0 120 260">
+        <defs>
+          <linearGradient id="cv-v" x1="0" x2="1"><stop offset="0" stop-color="#3c0610"/><stop offset=".35" stop-color="#8e1f33"/><stop offset=".6" stop-color="#6b0f1e"/><stop offset="1" stop-color="#2a040b"/></linearGradient>
+          <linearGradient id="cv-g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".2" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+        </defs>
+        <ellipse cx="60" cy="250" rx="46" ry="7" fill="#000" opacity=".45"/>
+        <path d="M14 96 Q16 150 60 150 Q104 150 106 96 Z" fill="url(#cv-v)"/>
+        <ellipse cx="60" cy="96" rx="46" ry="6" fill="#a8293f"/>
+        <path d="M18 8 Q8 70 14 110 Q20 150 60 152 Q100 150 106 110 Q112 70 102 8" fill="url(#cv-g)" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+        <ellipse cx="60" cy="8" rx="42" ry="4.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+        <path d="M57 152 Q58 200 55 240 L65 240 Q62 200 63 152 Z" fill="rgba(255,255,255,.3)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/>
+        <ellipse cx="60" cy="244" rx="40" ry="6" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.55)" stroke-width="1.1"/>
+        <path d="M26 30 Q20 80 28 118" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 40 Q96 70 92 100" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="penna" viewBox="0 0 300 30">
+        <defs>
+          <linearGradient id="pn-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".3" stop-color="#111114"/><stop offset=".7" stop-color="#050506"/><stop offset="1" stop-color="#2a2a2e"/></linearGradient>
+          <linearGradient id="pn-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#b88a3c"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="26" rx="140" ry="3" fill="#000" opacity=".45"/>
+        <path d="M2 15 L34 10 L34 20 Z" fill="url(#pn-o)"/>
+        <path d="M4 15 L30 15" stroke="#5a4214" stroke-width=".6"/>
+        <path d="M34 9 L70 7 L70 23 L34 21 Z" fill="url(#pn-n)"/>
+        <rect x="70" y="6" width="6" height="18" fill="url(#pn-o)"/>
+        <path d="M76 6 L282 5 Q296 15 282 25 L76 24 Z" fill="url(#pn-n)"/>
+        <rect x="150" y="5.5" width="4" height="19" fill="url(#pn-o)"/>
+        <rect x="270" y="5.3" width="3" height="19.4" fill="url(#pn-o)"/>
+        <path d="M160 3 L262 3 Q268 3 268 7 L268 9 L160 9 Z" fill="url(#pn-o)"/>
+      </svg>
     </div></div>
   )}
   {id === 'tablet' && (
@@ -211,7 +238,7 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
   background:linear-gradient(#e9ecef,#9aa1a8 45%,#c9ced3 55%,#6d747b);box-shadow:0 5px 8px rgba(0,0,0,.45),inset 0 1px 0 #fff}
 .v-campo .molla::after{content:"";position:absolute;left:50%;top:-38%;width:26%;height:60%;transform:translateX(-50%);border:4px solid #8d949b;border-bottom:0;border-radius:12px 12px 0 0}
 
-/* 04 · SommElite: sulla tavola apparecchiata, la carta dei vini col simbolo in oro, il tovagliolo di lino, un calice di rosso visto dall'alto */
+/* 04 · SommElite: sulla tavola apparecchiata, la carta dei vini col simbolo in oro, il tovagliolo di lino, un calice di rosso e una stilografica */
 .v-vino{background-color:#2e1b11}
 .v-vino .tovagliolo{position:absolute;left:12%;top:9%;width:44%;height:84%;transform:rotate(-9deg);border-radius:2px;
   background:linear-gradient(90deg,transparent 49.6%,rgba(90,70,50,.22) 50%,rgba(255,255,255,.5) 50.6%,transparent 52%),repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),linear-gradient(160deg,#f7f2e7,#e6dccb);
@@ -224,19 +251,9 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
 .v-vino .m-t{width:80%;aspect-ratio:404/114;background:inherit;background:linear-gradient(135deg,#f3dc9c,#b88a3c 45%,#f0d38a 60%,#9c7230);-webkit-mask:url(/img/officina/sommelite-scritta.webp) center/contain no-repeat;mask:url(/img/officina/sommelite-scritta.webp) center/contain no-repeat;margin-top:-1cqw}
 .v-vino .m-r{width:40%;height:1px;background:rgba(216,180,106,.7)}
 .v-vino .m-k{font:600 2.2cqw var(--mono);letter-spacing:.22em;text-transform:uppercase}
+.v-vino .calice{position:absolute;right:13%;bottom:7%;height:84%;z-index:2;filter:drop-shadow(8px 6px 8px rgba(0,0,0,.45))}
+.v-vino .penna{position:absolute;left:44%;bottom:11%;width:40%;z-index:3;transform:rotate(-14deg);transform-origin:0 50%}
 .v-vino .m-s{font:500 1.7cqw var(--mono);letter-spacing:.12em;opacity:.75}
-.v-vino .calice{position:absolute;right:11%;top:14%;width:27%;aspect-ratio:1;border-radius:50%;z-index:2;
-  background:radial-gradient(circle,rgba(255,255,255,0) 58%,rgba(255,255,255,.28) 63%,rgba(255,255,255,.08) 66%,rgba(255,255,255,.35) 69%,rgba(255,255,255,.05) 71%);
-  box-shadow:6px 12px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.35)}
-.v-vino .calice i{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#a3283c,#6b0f1e 45%,#3c0610 78%,#7a1a2a 92%);
-  box-shadow:inset 0 0 0 1px rgba(255,190,200,.25)}
-.v-vino .calice::after{content:"";position:absolute;inset:9%;border-radius:50%;border-top:1.5px solid rgba(255,255,255,.45);border-left:1.5px solid transparent;border-right:1.5px solid transparent;transform:rotate(-35deg)}
-.v-vino .alone{position:absolute;right:6%;top:52%;width:24%;aspect-ratio:1;border-radius:50%;z-index:2;
-  background:radial-gradient(circle,transparent 61%,rgba(122,22,38,.35) 63%,rgba(122,22,38,.6) 65%,rgba(122,22,38,.15) 67%,transparent 70%),radial-gradient(circle at 70% 75%,rgba(122,22,38,.35) 0 6%,transparent 7%)}
-.v-vino .tappo{position:absolute;left:62%;bottom:7%;width:11%;aspect-ratio:1/1.9;transform:rotate(-62deg);border-radius:6px;z-index:3;
-  background:radial-gradient(circle at 30% 30%,#c79a62 0 1.5px,transparent 2px) 0 0/7px 7px,radial-gradient(circle at 70% 60%,#8a6237 0 1px,transparent 2px) 0 0/5px 6px,linear-gradient(90deg,#b88a54,#d9b07a 45%,#a87a46);
-  box-shadow:0 10px 12px rgba(0,0,0,.55)}
-.v-vino .tappo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7a1626,#4c0d18);border-radius:0 0 6px 6px;opacity:.85}
 
 /* 05 · Tablet: due vecchi tablet appesi al muro intonacato. Dati inventati */
 .v-tablet{background:radial-gradient(ellipse at 40% 30%,#d9c7a6,#a8906a 90%)}
