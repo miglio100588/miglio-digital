@@ -26,7 +26,7 @@ const V = {
     pastello: 'ARANCIO',
     scheda: 'Scheda di un esercizio disegnata con IdeaGrafica: tre giocatori, un cinesino e una freccia di passaggio verso il centrocampo',
     schedaT: 'SCHEDA ESERCIZIO', schedaN: 'OBIETTIVO: USCIRE DAL BASSO',
-    etK: 'SALA · VINO · VENETO', etS: 'Formazione per ristoranti',
+    etK: 'SALA · VINO · VENETO', etS: 'Formazione per ristoranti', carta: 'Carta dei vini',
     data: 'Domenica 3 marzo', cielo: 'Nebbia in banchi', radar: 'Radar · 10 min fa', giorni: ['Oggi', 'Lun', 'Mar', 'Mer', 'Gio'], avviso: 'NEBBIA FINO ALLE 10',
     retro: ['DOMENICA', 'PARTITA', 'IN CASA', 'LUCI OK'],
     film: 'Fotogramma d’archivio: un argine tra il fiume e le campagne allagate del Polesine, novembre 1951',
@@ -38,7 +38,7 @@ const V = {
     pastello: 'ORANGE',
     scheda: 'A drill sheet drawn with IdeaGrafica: three players, a cone and a passing arrow towards the halfway line',
     schedaT: 'DRILL SHEET', schedaN: 'GOAL: BUILD FROM THE BACK',
-    etK: 'FLOOR · WINE · VENETO', etS: 'Training for restaurants',
+    etK: 'FLOOR · WINE · VENETO', etS: 'Training for restaurants', carta: 'Wine list',
     data: 'Sunday 3 March', cielo: 'Patchy fog', radar: 'Radar · 10 min ago', giorni: ['Today', 'Mon', 'Tue', 'Wed', 'Thu'], avviso: 'FOG UNTIL 10 AM',
     retro: ['SUNDAY', 'MATCH', 'AT HOME', 'LIGHTS OK'],
     film: 'Archive frame: a levee between the river and the flooded Polesine countryside, November 1951',
@@ -86,12 +86,15 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
   )}
   {id === 'sommelite' && (
     <div class="vis v-vino" aria-hidden="true"><div class="scena">
-      <div class="etichetta">
-        <div class="e-k">{V.etK}</div>
-        <div class="e-t">SOMMELITE</div>
-        <div class="e-r"></div>
-        <div class="e-s">L’Eccellenza si impara<br>{V.etS}</div>
+      <div class="tovagliolo"></div>
+      <div class="menu">
+        <i class="simbolo"></i>
+        <i class="m-t"></i>
+        <div class="m-r"></div>
+        <div class="m-k">{V.carta}</div>
+        <div class="m-s">{V.etK}</div>
       </div>
+      <div class="calice"><i></i></div>
       <div class="alone"></div>
       <div class="tappo"></div>
     </div></div>
@@ -208,18 +211,29 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
   background:linear-gradient(#e9ecef,#9aa1a8 45%,#c9ced3 55%,#6d747b);box-shadow:0 5px 8px rgba(0,0,0,.45),inset 0 1px 0 #fff}
 .v-campo .molla::after{content:"";position:absolute;left:50%;top:-38%;width:26%;height:60%;transform:translateX(-50%);border:4px solid #8d949b;border-bottom:0;border-radius:12px 12px 0 0}
 
-/* 04 · SommElite: etichetta di carta, alone di vino sul legno, tappo */
+/* 04 · SommElite: sulla tavola apparecchiata, la carta dei vini col simbolo in oro, il tovagliolo di lino, un calice di rosso visto dall'alto */
 .v-vino{background-color:#2e1b11}
-.v-vino .etichetta{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:4/3;transform:translate(-50%,-50%) rotate(-2deg);padding:5% 6%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#3b1d17;border-radius:3px;
-  background:radial-gradient(ellipse at 30% 20%,#fffaf0,#efe2c6 80%);outline:1px solid #9d7b4f;outline-offset:-8px;box-shadow:0 14px 24px -8px rgba(0,0,0,.7)}
-.v-vino .e-k{font:600 2.2cqw var(--mono);letter-spacing:.2em}
-.v-vino .e-t{font:700 8.6cqw/1 var(--serif);font-stretch:78%;letter-spacing:.04em;margin:.18em 0;color:#7a1626}
-.v-vino .e-r{width:60%;height:1px;background:#9d7b4f;margin:4px 0}
-.v-vino .e-s{font:500 2.4cqw/1.4 var(--mono);letter-spacing:.05em}
-.v-vino .alone{position:absolute;right:9%;top:5%;width:30%;aspect-ratio:1;border-radius:50%;z-index:2;
+.v-vino .tovagliolo{position:absolute;left:12%;top:9%;width:44%;height:84%;transform:rotate(-9deg);border-radius:2px;
+  background:linear-gradient(90deg,transparent 49.6%,rgba(90,70,50,.22) 50%,rgba(255,255,255,.5) 50.6%,transparent 52%),repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),linear-gradient(160deg,#f7f2e7,#e6dccb);
+  box-shadow:0 12px 22px -8px rgba(0,0,0,.7)}
+.v-vino .menu{position:absolute;left:20%;top:13%;width:30%;height:76%;transform:rotate(-3deg);z-index:1;border-radius:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;color:#d8b46a;
+  background:radial-gradient(ellipse at 35% 25%,#6e2433,#4a1220 75%);outline:1px solid rgba(216,180,106,.6);outline-offset:-1.6cqw;box-shadow:0 14px 22px -8px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.4)}
+.v-vino .simbolo{width:34%;aspect-ratio:136/198;background:linear-gradient(135deg,#f3dc9c,#b88a3c 45%,#f0d38a 60%,#9c7230);
+  -webkit-mask:url(/img/officina/sommelite-simbolo.webp) center/contain no-repeat;mask:url(/img/officina/sommelite-simbolo.webp) center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.v-vino .m-t{width:80%;aspect-ratio:404/114;background:inherit;background:linear-gradient(135deg,#f3dc9c,#b88a3c 45%,#f0d38a 60%,#9c7230);-webkit-mask:url(/img/officina/sommelite-scritta.webp) center/contain no-repeat;mask:url(/img/officina/sommelite-scritta.webp) center/contain no-repeat;margin-top:-1cqw}
+.v-vino .m-r{width:40%;height:1px;background:rgba(216,180,106,.7)}
+.v-vino .m-k{font:600 2.2cqw var(--mono);letter-spacing:.22em;text-transform:uppercase}
+.v-vino .m-s{font:500 1.7cqw var(--mono);letter-spacing:.12em;opacity:.75}
+.v-vino .calice{position:absolute;right:11%;top:14%;width:27%;aspect-ratio:1;border-radius:50%;z-index:2;
+  background:radial-gradient(circle,rgba(255,255,255,0) 58%,rgba(255,255,255,.28) 63%,rgba(255,255,255,.08) 66%,rgba(255,255,255,.35) 69%,rgba(255,255,255,.05) 71%);
+  box-shadow:6px 12px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.35)}
+.v-vino .calice i{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#a3283c,#6b0f1e 45%,#3c0610 78%,#7a1a2a 92%);
+  box-shadow:inset 0 0 0 1px rgba(255,190,200,.25)}
+.v-vino .calice::after{content:"";position:absolute;inset:9%;border-radius:50%;border-top:1.5px solid rgba(255,255,255,.45);border-left:1.5px solid transparent;border-right:1.5px solid transparent;transform:rotate(-35deg)}
+.v-vino .alone{position:absolute;right:6%;top:52%;width:24%;aspect-ratio:1;border-radius:50%;z-index:2;
   background:radial-gradient(circle,transparent 61%,rgba(122,22,38,.35) 63%,rgba(122,22,38,.6) 65%,rgba(122,22,38,.15) 67%,transparent 70%),radial-gradient(circle at 70% 75%,rgba(122,22,38,.35) 0 6%,transparent 7%)}
-.v-vino .tappo{position:absolute;left:9%;bottom:8%;width:11%;aspect-ratio:1/1.9;transform:rotate(-62deg);border-radius:6px;z-index:3;
+.v-vino .tappo{position:absolute;left:62%;bottom:7%;width:11%;aspect-ratio:1/1.9;transform:rotate(-62deg);border-radius:6px;z-index:3;
   background:radial-gradient(circle at 30% 30%,#c79a62 0 1.5px,transparent 2px) 0 0/7px 7px,radial-gradient(circle at 70% 60%,#8a6237 0 1px,transparent 2px) 0 0/5px 6px,linear-gradient(90deg,#b88a54,#d9b07a 45%,#a87a46);
   box-shadow:0 10px 12px rgba(0,0,0,.55)}
 .v-vino .tappo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7a1626,#4c0d18);border-radius:0 0 6px 6px;opacity:.85}
@@ -284,10 +298,10 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
 
 /* solo con il mouse: gli oggetti si raddrizzano un poco al passaggio */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .v-pappa .libro,.v-colora .pastello,.v-vino .etichetta{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .v-pappa .libro,.v-colora .pastello,.v-vino .menu{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .pz:hover .v-pappa .libro{transform:rotate(-3deg) translateY(-4px)}
   .pz:hover .v-colora .pastello{transform:rotate(-8deg) translate(-6px,-4px)}
-  .pz:hover .v-vino .etichetta{transform:translate(-50%,-50%) rotate(0)}
+  .pz:hover .v-vino .menu{transform:rotate(0)}
 }
 @media (max-width:760px){
   .v-tablet .tab.g{height:70%}.v-tablet .tab.p{height:60%}.v-tablet .muro{gap:2%}
