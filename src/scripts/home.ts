@@ -12,8 +12,8 @@ const $ = (id) => document.getElementById(id);
 const D = JSON.parse($('dati-home').textContent);
 const lang = D.lang;
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const [dA, dB, leva, ombra, key, lcd, hud, hudTk, hudAgo, hudV, mondo, percorso, cartelli, pTit, trackEl, barra, pausa] =
-  ['dA', 'dB', 'leva', 'ombra', 'key', 'lcd', 'hud', 'hudTk', 'hudAgo', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'track', 'barra', 'pausa'].map($);
+const [dA, dB, key, lcd, hud, hudTk, hudAgo, hudV, mondo, percorso, cartelli, pTit, trackEl, barra, pausa] =
+  ['dA', 'dB', 'key', 'lcd', 'hud', 'hudTk', 'hudAgo', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'track', 'barra', 'pausa'].map($);
 
 /* ================= quadro: lancette con ghiera cromata ================= */
 function quadrante(el, max, step, label, rd) {
@@ -33,90 +33,92 @@ const ang = (d, v) => d.a0 + ((d.a1 - d.a0) * Math.min(v, d.max)) / d.max;
 const setD = (d, v) => gsap.set(d.g, { rotation: ang(d, v), svgOrigin: '150 150' });
 setD(A, 0); setD(B, 0);
 
-/* ================= interruttore a leva anni '60 ================= */
-/* si trascina (fa resistenza e poi scatta) oppure si clicca; Invio e Spazio funzionano come il clic */
-const OFF = 155, ON = 22;
+/* ================= l'elica d'epoca ================= */
+/* si gira col dito (se la lasci andare con forza, parte) oppure si tocca; Invio e Spazio funzionano come il tocco.
+   Spenta: grande davanti, quadranti sfocati dietro. Quando il motore prende, i piani si scambiano (classe .vivo sul quadro). */
 let acceso = false, toccato = false, fermo = ridotto, tFermo = 0, gesto = false, motoreVivo = false, tlAvvio = null;
 document.documentElement.classList.toggle('fermo', fermo);
-gsap.set(leva, { rotationX: OFF, transformPerspective: 320 });
-gsap.set(ombra, { rotationX: 35, skewX: 14, transformPerspective: 320 });
-const quadro = $('quadro');
-function posLeva(a) {
-  const k = (OFF - a) / (OFF - ON);
-  gsap.set(leva, { rotationX: a }); gsap.set(ombra, { rotationX: 35 + 125 * k, skewX: 14 - 28 * k });
+const quadro = $('quadro'), pala = $('pala'), disco = $('disco');
+let angE = -32, velE = 0, giriE = 0, presa = null, dopoTrascina = false, loopE = false, ultimoE = 0, elicaInVista = true;
+const ruotaE = () => (pala.style.transform = `rotate(${angE}deg)`);
+function cicloE(t) {
+  const dt = Math.min(50, t - ultimoE) / 1000; ultimoE = t;
+  if (!presa && !fermo) {
+    velE += (giriE - velE) * Math.min(1, dt * (giriE > velE ? 1.4 : 0.9));
+    if (!giriE && Math.abs(velE) < 4) velE = 0;
+    if (velE) { angE = (angE + velE * dt) % 360; ruotaE(); }
+  }
+  const v = Math.min(1, Math.abs(velE) / 1800);
+  disco.style.opacity = String(v * 0.95); pala.style.opacity = String(1 - v * 0.72);
+  if ((velE || giriE || presa) && elicaInVista && !document.hidden) requestAnimationFrame(cicloE); else loopE = false;
 }
-/* porta la leva in posizione; con `preCorsa` fa prima un pezzo lento (la resistenza) e poi scatta. Ritorna quando scatta. */
-function scattaLeva(on, preCorsa = false) {
-  key.setAttribute('aria-checked', on);
-  const da = gsap.getProperty(leva, 'rotationX'), a = on ? ON : OFF, tl = gsap.timeline();
-  const pre = preCorsa && !ridotto ? 0.13 : 0;
-  if (pre) tl.to(leva, { rotationX: da + (a - da) * 0.22, duration: pre, ease: 'power1.in' });
-  tl.to(leva, { rotationX: a, duration: ridotto ? 0 : 0.26, ease: on ? 'back.out(3.2)' : 'back.out(2.4)' });
-  gsap.to(ombra, { rotationX: on ? 160 : 35, skewX: on ? -14 : 14, duration: ridotto ? 0 : 0.3, delay: pre, ease: 'power2.out' });
-  return pre;
-}
-function accendi(auto = false, preCorsa = false) {
-  acceso = true; const pre = scattaLeva(true, preCorsa);
-  if (gesto) setTimeout(() => scatto(true), pre * 1000);
+const avviaLoop = () => { if (!loopE && !ridotto) { loopE = true; ultimoE = performance.now(); requestAnimationFrame(cicloE); } };
+new IntersectionObserver(([e]) => { elicaInVista = e.isIntersecting; if (elicaInVista) avviaLoop(); }).observe(key);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) avviaLoop(); });
+function accendi(auto = false) {
+  acceso = true; key.setAttribute('aria-checked', 'true'); key.classList.remove('invito');
+  if (gesto) scatto(true);
   track('ignition_toggle', { state: 'on', auto });
   tlAvvio?.kill();
   const R = ridotto, T = 1.45, CR = 0.75; // T: inizio avviamento, CR: durata del motorino
-  const tl = (tlAvvio = gsap.timeline({ delay: pre }));
-  /* la spia si scalda: sfarfalla e poi si accende piano */
-  tl.to(key, { '--luce': 0.4, duration: R ? 0 : 0.06 }, 0).to(key, { '--luce': 0.12, duration: R ? 0 : 0.07 }).to(key, { '--luce': 1, duration: R ? 0 : 0.6, ease: 'power1.in' });
-  if (!R) {
+  const tl = (tlAvvio = gsap.timeline());
+  if (R) { quadro.classList.add('vivo'); disco.style.opacity = '.9'; pala.style.opacity = '.3'; }
+  else {
     lcd.textContent = D.lcdAvvio;
+    velE = Math.max(velE, 900); giriE = 120; avviaLoop(); // il colpo di mano: mezzo giro secco, poi quasi ferma
     /* autotest: le lancette fanno tutta la scala e tornano */
     tl.to(A.g, { rotation: ang(A, 160), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
       .to(A.g, { rotation: ang(A, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75).to(B.g, { rotation: ang(B, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75);
-    /* avviamento: il contagiri trema basso mentre gira il motorino */
-    tl.call(() => { if (gesto) avviamento(CR); }, [], T);
+    /* avviamento: l'elica arranca e il contagiri trema basso mentre gira il motorino */
+    tl.call(() => { if (gesto) avviamento(CR); giriE = 300; }, [], T);
     for (let i = 0; i < 8; i++) tl.to(B.g, { rotation: ang(B, i % 2 ? 0.5 : 0.18), duration: CR / 8, ease: 'sine.inOut' }, T + (i * CR) / 8);
-    /* il motore prende: su di giri, rimbalzo, poi il minimo; il quadro dà un piccolo scossone */
-    tl.to(B.g, { rotation: ang(B, 2.6), duration: 0.2, ease: 'power3.out' }, T + CR)
+    /* il motore prende: l'elica va a regime, i piani si scambiano, su di giri e poi il minimo; il quadro dà un piccolo scossone */
+    tl.call(() => { giriE = 2400; quadro.classList.add('vivo'); }, [], T + CR)
+      .to(B.g, { rotation: ang(B, 2.6), duration: 0.2, ease: 'power3.out' }, T + CR)
       .to(B.g, { rotation: ang(B, 0.9), duration: 1.2, ease: 'elastic.out(1,0.32)' }, T + CR + 0.2)
       .fromTo(quadro, { y: 0 }, { y: 1.6, duration: 0.045, repeat: 5, yoyo: true, ease: 'none', clearProps: 'transform' }, T + CR);
   }
   tl.call(() => { lcd.textContent = D.lcdAcceso; motoreVivo = true; }, [], R ? 0 : T + CR + 0.25);
 }
 function spegni() {
-  acceso = false; motoreVivo = false; scattaLeva(false);
+  acceso = false; motoreVivo = false; key.setAttribute('aria-checked', 'false');
   if (gesto) scatto(false);
   track('ignition_toggle', { state: 'off', auto: false });
   tlAvvio?.kill(); fermaMusica();
-  gsap.to(key, { '--luce': 0, duration: ridotto ? 0 : 0.35, ease: 'power2.out' });
+  giriE = 0; avviaLoop(); quadro.classList.remove('vivo');
+  if (ridotto) { disco.style.opacity = '0'; pala.style.opacity = '1'; }
   gsap.to([A.g, B.g], { rotation: -135, svgOrigin: '150 150', duration: ridotto ? 0 : 0.9, ease: 'power2.inOut' });
   lcd.textContent = D.lcdSpento; hud.classList.remove('on');
 }
-let presa = null, dopoTrascina = false;
+/* trascinare la pala: l'angolo segue il dito attorno al mozzo */
+const angoloE = (e) => { const r = pala.ownerSVGElement.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
 key.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0) return;
-  presa = { y: e.clientY, mosso: false, passo: 0 }; dopoTrascina = false; toccato = true; // chi tocca la leva annulla l'accensione automatica
+  toccato = true; // chi tocca l'elica annulla l'accensione automatica
+  if (e.button !== 0 || acceso) return;
+  presa = { a: angoloE(e), t: performance.now(), v: 0, mosso: 0, tic: 0 }; dopoTrascina = false;
+  key.classList.remove('invito'); avviaLoop();
   try { key.setPointerCapture(e.pointerId); } catch (_) {}
 });
 key.addEventListener('pointermove', (e) => {
   if (!presa) return;
-  const dy = presa.y - e.clientY; // verso l'alto = verso ON
-  if (!presa.mosso && Math.abs(dy) < 5) return;
-  presa.mosso = true;
-  const verso = acceso ? -dy : dy, corsa = 60;
-  const quanto = Math.max(0, Math.min(1, verso / corsa)); // quanto ho spinto verso lo scatto
-  if (quanto >= 0.55) { // supera il punto di resistenza: scatta
-    presa = null; dopoTrascina = true; toccato = true; gesto = true; setTimeout(() => (dopoTrascina = false), 400);
-    acceso ? spegni() : accendi(false);
-    return;
-  }
-  const cede = Math.pow(quanto / 0.55, 1.7) * 0.3; // la leva cede al massimo del 30%
-  posLeva(acceso ? ON + (OFF - ON) * cede : OFF - (OFF - ON) * cede);
-  const p = Math.floor(cede * 12); if (p > presa.passo) { presa.passo = p; gesto = true; tic(0.4 + cede * 2); }
+  let d = angoloE(e) - presa.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+  const now = performance.now(); presa.v = (d / Math.max(1, now - presa.t)) * 1000; presa.t = now; presa.a += d; presa.mosso += Math.abs(d);
+  angE += d; ruotaE();
+  if ((presa.tic += Math.abs(d)) > 30) { presa.tic = 0; gesto = true; tic(0.5); }
 });
-const rilascia = () => { if (presa?.mosso) { dopoTrascina = true; scattaLeva(acceso); setTimeout(() => (dopoTrascina = false), 80); } presa = null; mostraSuono(); };
-key.addEventListener('pointerup', rilascia); key.addEventListener('pointercancel', rilascia);
+const rilascia = () => {
+  if (!presa) return; const p = presa; presa = null;
+  if (p.mosso > 4) { dopoTrascina = true; gesto = true; setTimeout(() => (dopoTrascina = false), 400); }
+  if (p.mosso > 25 && Math.abs(p.v) > 250) accendi(false);
+  else if (p.mosso > 4) { velE = p.v * 0.5; avviaLoop(); }
+  mostraSuono();
+};
+key.addEventListener('pointerup', rilascia); key.addEventListener('pointercancel', () => { presa = null; });
 key.addEventListener('keydown', () => { toccato = true; });
 key.onclick = () => {
   if (dopoTrascina) { dopoTrascina = false; return; }
   toccato = true; gesto = true;
-  acceso ? spegni() : accendi(false, true); mostraSuono();
+  acceso ? spegni() : accendi(false); mostraSuono();
 };
 setTimeout(() => { if (!toccato && !acceso && !fermo) accendi(true); }, 5000); // niente accensione da sola se le animazioni sono ferme
 
@@ -261,7 +263,7 @@ tr.addEventListener('focusin', (e) => {
 
 /* ================= pausa ================= */
 function setPausa(v, utente) {
-  fermo = v; sporco = true; tlAvvio?.paused(v); if (v) musica(0, 0);
+  fermo = v; sporco = true; tlAvvio?.paused(v); if (v) musica(0, 0); else avviaLoop();
   pausa.setAttribute('aria-pressed', v); pausa.textContent = v ? '▶' : '❚❚';
   pausa.setAttribute('aria-label', v ? D.riprendi : D.pausa);
   document.documentElement.classList.toggle('fermo', v);

@@ -46,14 +46,55 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
         <div class="lcd glass scuro" id="lcd" role="status" aria-live="polite">{H.lcdSpento}</div>
       </div>
       <div class="dial" id="dB" aria-hidden="true"></div>
-      <button type="button" class="interr" id="key" role="switch" aria-checked="false" aria-label={H.chiave} data-notrack>
-        <span class="placca">
-          <span class="spia"></span>
-          <i class="vite v1"></i><i class="vite v2"></i>
-          <span class="inc su" aria-hidden="true">I</span><span class="inc giu" aria-hidden="true">0</span>
-          <span class="ombra" id="ombra"></span><span class="ghiera"></span><span class="dado"></span><span class="boccola"></span>
-          <span class="leva" id="leva"><span class="stelo"></span><span class="pomo"></span></span>
-        </span>
+      <button type="button" class="elica invito" id="key" role="switch" aria-checked="false" aria-label={H.chiave} data-notrack>
+        <svg viewBox="0 0 340 340" aria-hidden="true" focusable="false">
+<defs>
+ <filter id="el-venatura" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="3" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .03  0 0 0 .55 0" result="v"/><feComposite in="v" in2="SourceGraphic" operator="in" result="vv"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="vv"/></feMerge></filter>
+ <linearGradient id="el-lamelle" x1="0" x2="1">
+  <stop offset="0" stop-color="#24130a"/><stop offset=".1" stop-color="#5a3214"/><stop offset=".16" stop-color="#b0804a"/><stop offset=".24" stop-color="#3e2210"/><stop offset=".34" stop-color="#9a6a38"/><stop offset=".42" stop-color="#c49a62"/><stop offset=".5" stop-color="#5e3818"/><stop offset=".6" stop-color="#a8783f"/><stop offset=".68" stop-color="#432410"/><stop offset=".78" stop-color="#9c6c36"/><stop offset=".88" stop-color="#5a3414"/><stop offset="1" stop-color="#20110a"/>
+ </linearGradient>
+ <linearGradient id="el-ottone" x1="0" x2="1"><stop offset="0" stop-color="#3a3018"/><stop offset=".35" stop-color="#756640"/><stop offset=".5" stop-color="#5e6a4a"/><stop offset=".7" stop-color="#5a4c2a"/><stop offset="1" stop-color="#2e2512"/></linearGradient>
+ <radialGradient id="el-capp" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#8d8a80"/><stop offset=".55" stop-color="#5e5b53"/><stop offset=".9" stop-color="#36342f"/><stop offset="1" stop-color="#1c1b18"/></radialGradient>
+ <radialGradient id="el-mozzo" cx="40%" cy="35%"><stop offset="0" stop-color="#7c776b"/><stop offset=".6" stop-color="#46433b"/><stop offset="1" stop-color="#1f1d19"/></radialGradient>
+ <filter id="el-sporco"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .6 -.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <radialGradient id="el-blur"><stop offset=".12" stop-color="#6a4424" stop-opacity="0"/><stop offset=".2" stop-color="#7a5030" stop-opacity=".28"/><stop offset=".82" stop-color="#8a5c34" stop-opacity=".18"/><stop offset=".86" stop-color="#b49450" stop-opacity=".45"/><stop offset=".97" stop-color="#b49450" stop-opacity=".25"/><stop offset="1" stop-color="#b49450" stop-opacity="0"/></radialGradient>
+ <pattern id="el-perlage" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#5c5952"/><circle cx="6" cy="5" r="7" fill="url(#el-giro)"/><circle cx="0" cy="0" r="7" fill="url(#el-giro)"/><circle cx="12" cy="0" r="7" fill="url(#el-giro)"/></pattern>
+ <radialGradient id="el-giro" cx="35%" cy="35%"><stop offset="0" stop-color="#a8a497"/><stop offset=".45" stop-color="#77736a"/><stop offset=".8" stop-color="#4d4a44"/><stop offset="1" stop-color="#3a3833" stop-opacity="0"/></radialGradient>
+ <linearGradient id="el-olio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a120a" stop-opacity="0"/><stop offset=".5" stop-color="#1a120a" stop-opacity=".55"/><stop offset="1" stop-color="#1a120a" stop-opacity=".75"/></linearGradient>
+ <pattern id="el-alette" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#26241f"/><rect width="4" height="1.6" fill="#4a463e"/></pattern>
+ <linearGradient id="el-vernice" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5a14" stop-opacity=".12"/><stop offset="1" stop-color="#2a1404" stop-opacity=".3"/></linearGradient>
+ <filter id="el-grana" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .07 0 0 0 0 .02 0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <path id="el-unapala" d="M-12 -24 C-24 -66 -32 -108 -27 -140 Q-22 -160 0 -162 Q22 -160 27 -140 C32 -108 24 -66 12 -24 Z"/>
+ <clipPath id="el-punta"><rect x="-30" y="-170" width="60" height="38"/></clipPath>
+</defs>
+<circle cx="170" cy="170" r="118" fill="url(#el-perlage)"/>
+<circle cx="170" cy="170" r="118" fill="url(#el-capp)" opacity=".55"/>
+<circle cx="170" cy="170" r="118" fill="#fff" filter="url(#el-sporco)"/>
+<path d="M90 255 q4 18 2 34 M118 270 q3 14 1 26 M232 268 q-2 16 0 30 M252 254 q3 12 1 22" stroke="#1a120a" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/>
+<path d="M60 220 A118 118 0 0 0 280 220 L270 240 A108 108 0 0 1 70 240Z" fill="url(#el-olio)"/>
+<circle cx="170" cy="170" r="117" fill="none" stroke="#24221e" stroke-width="2.5"/>
+<circle cx="170" cy="170" r="92" fill="#0c0b09"/>
+<circle cx="170" cy="170" r="92" fill="none" stroke="#2a2823" stroke-width="3"/>
+<g fill="#24231f" stroke="#8a867a" stroke-width=".6" id="el-rivetti"><circle cx="276.0" cy="170.0" r="2.2"/><circle cx="273.3" cy="193.6" r="2.2"/><circle cx="265.5" cy="216.0" r="2.2"/><circle cx="252.9" cy="236.1" r="2.2"/><circle cx="236.1" cy="252.9" r="2.2"/><circle cx="216.0" cy="265.5" r="2.2"/><circle cx="193.6" cy="273.3" r="2.2"/><circle cx="170.0" cy="276.0" r="2.2"/><circle cx="146.4" cy="273.3" r="2.2"/><circle cx="124.0" cy="265.5" r="2.2"/><circle cx="103.9" cy="252.9" r="2.2"/><circle cx="87.1" cy="236.1" r="2.2"/><circle cx="74.5" cy="216.0" r="2.2"/><circle cx="66.7" cy="193.6" r="2.2"/><circle cx="64.0" cy="170.0" r="2.2"/><circle cx="66.7" cy="146.4" r="2.2"/><circle cx="74.5" cy="124.0" r="2.2"/><circle cx="87.1" cy="103.9" r="2.2"/><circle cx="103.9" cy="87.1" r="2.2"/><circle cx="124.0" cy="74.5" r="2.2"/><circle cx="146.4" cy="66.7" r="2.2"/><circle cx="170.0" cy="64.0" r="2.2"/><circle cx="193.6" cy="66.7" r="2.2"/><circle cx="216.0" cy="74.5" r="2.2"/><circle cx="236.1" cy="87.1" r="2.2"/><circle cx="252.9" cy="103.9" r="2.2"/><circle cx="265.5" cy="124.0" r="2.2"/><circle cx="273.3" cy="146.4" r="2.2"/></g>
+<g fill="url(#el-alette)" stroke="#14130f" stroke-width="2" id="el-cilindri"><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(0.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(40.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(80.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(120.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(160.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(200.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(240.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(280.0)"/><rect x="-9" y="-86" width="18" height="46" rx="4" transform="translate(170 170) rotate(320.0)"/></g>
+<circle id="disco" cx="170" cy="170" r="160" fill="url(#el-blur)"/>
+<g id="pala">
+ <g transform="translate(170 170)">
+  <g filter="url(#el-venatura)"><use href="#el-unapala" fill="url(#el-lamelle)"/><use href="#el-unapala" fill="url(#el-lamelle)" transform="rotate(180)"/></g>
+  <g fill="url(#el-vernice)"><use href="#el-unapala"/><use href="#el-unapala" transform="rotate(180)"/></g>
+  <g fill="#fff" filter="url(#el-grana)"><use href="#el-unapala"/><use href="#el-unapala" transform="rotate(180)"/></g>
+  <g fill="#1a0e05" opacity=".55"><circle cx="-8" cy="-96" r="1.6"/><circle cx="10" cy="-70" r="1.2"/><circle cx="6" cy="104" r="1.8"/><circle cx="-12" cy="120" r="1.1"/><path d="M14 -118 l-6 9" stroke="#1a0e05" stroke-width="1"/></g>
+  <g transform="translate(0 -62)" opacity=".7"><ellipse rx="12" ry="18" fill="#d9c9a0" stroke="#5a3a16" stroke-width="1"/><text y="-3" text-anchor="middle" font-family="Georgia" font-size="6.5" fill="#4a2c10">N°</text><text y="7" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="9" fill="#4a2c10">88</text></g>
+  <g fill="url(#el-ottone)" clip-path="url(#el-punta)"><use href="#el-unapala"/></g>
+  <g fill="url(#el-ottone)" clip-path="url(#el-punta)" transform="rotate(180)"><use href="#el-unapala"/></g>
+  <g stroke="#2e1c0c" stroke-width=".8" fill="none" opacity=".6"><use href="#el-unapala"/><use href="#el-unapala" transform="rotate(180)"/></g>
+  <line x1="-27" y1="-132" x2="27" y2="-132" stroke="#2a1f0a" stroke-width="1.4"/><line x1="-27" y1="132" x2="27" y2="132" stroke="#2a1f0a" stroke-width="1.4"/><g fill="#2a2210"><circle cx="-16" cy="-127" r="1.3"/><circle cx="-6" cy="-127" r="1.3"/><circle cx="6" cy="-127" r="1.3"/><circle cx="16" cy="-127" r="1.3"/><circle cx="-16" cy="127" r="1.3"/><circle cx="-6" cy="127" r="1.3"/><circle cx="6" cy="127" r="1.3"/><circle cx="16" cy="127" r="1.3"/></g>
+  <circle r="30" fill="url(#el-mozzo)" stroke="#141310" stroke-width="2"/>
+  <g fill="#6e695e" stroke="#1a1916" stroke-width="1"><circle cx="0" cy="-19" r="3.2"/><circle cx="16.5" cy="-9.5" r="3.2"/><circle cx="16.5" cy="9.5" r="3.2"/><circle cx="0" cy="19" r="3.2"/><circle cx="-16.5" cy="9.5" r="3.2"/><circle cx="-16.5" cy="-9.5" r="3.2"/></g>
+  <circle r="8" fill="#2a2823" stroke="#5e5a50"/>
+ </g>
+</g>
+</svg>
         <span class="targa"><i></i>{H.targa}<i></i></span>
       </button>
     </div>
@@ -137,7 +178,6 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .hero-in{width:100%;display:grid;place-items:center}
 .quadro{width:min(1040px,100%);border-radius:44px;padding:28px 34px 22px;display:grid;grid-template-columns:1fr .95fr 1fr;align-items:center;gap:18px}
 .dial{aspect-ratio:1;border-radius:50%;position:relative;padding:4px;grid-row:1/3}#dA{grid-column:1}#dB{grid-column:3}
-.quadro .interr{grid-column:2;grid-row:2;margin:4px auto 0;zoom:.86}
 .dial svg{width:100%;height:100%;overflow:visible}
 .num{font:700 23px var(--cond);fill:var(--crema);letter-spacing:-.005em}.tk{stroke:var(--crema)}.rossa{stroke:#ff4a2a}
 .lab{font:600 14px var(--mono);fill:var(--crema);letter-spacing:.08em}
@@ -149,32 +189,25 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .centro h1 em,.p-tit h2 em,.chi h2 em{font:300 1.05em var(--serif);text-transform:none;color:#fff;letter-spacing:-.02em}
 .centro p{margin:0;font-size:15px;color:var(--crema);text-wrap:balance;max-width:34ch}
 .lcd{border-radius:14px;padding:8px 14px;font:600 13px var(--mono);letter-spacing:.06em;color:var(--acc);text-shadow:0 0 8px rgba(255,122,42,.5);min-width:210px}
-.interr{margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
-.interr:focus-visible{outline:0}.interr:focus-visible .placca{outline:2px solid var(--bmw);outline-offset:4px}
-.placca{width:132px;height:196px;border-radius:10px;display:block;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(170deg,#2e2a26,#16130f 22%,#0b0a08);border:1.5px solid #000;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.13),0 6px 14px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
-.vite{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb3b9 45%,#4b5056);box-shadow:0 1px 1px rgba(0,0,0,.5)}
-.vite::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.4px;margin-top:-.7px;background:rgba(40,44,48,.8);transform:rotate(var(--r,30deg))}
-.v1{left:50%;top:9px;margin-left:-5.5px}.v2{left:50%;bottom:9px;margin-left:-5.5px;--r:-50deg}
-.inc{position:absolute;right:18px;font:700 20px/1 Georgia,'Times New Roman',serif;color:#e7dcc4;text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(0,0,0,.4)}
-.inc.su{top:30px}.inc.giu{bottom:30px;color:#d9cdb2}
-.interr[aria-checked=true] .inc.su{color:#ffe2b8;text-shadow:0 1px 0 rgba(0,0,0,.8),0 0 8px rgba(255,170,60,.55)}
-.ghiera{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,transparent 0 24px,rgba(0,0,0,.45) 25px,transparent 26px),radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 60%),repeating-conic-gradient(#8e8e8e 0 1.5deg,#4a4a4a 1.5deg 3deg);box-shadow:0 4px 9px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.6)}
-.dado{position:absolute;left:50%;top:50%;width:40px;height:44px;margin:-22px 0 0 -20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#fafafa,#bdbdbd 30%,#6e6e6e 62%,#d0d0d0 85%,#555)}
-.boccola{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle,#0c0c0c 0 4px,transparent 5px),radial-gradient(circle at 36% 32%,#fff,#9a9a9a 55%,#2d2d2d);box-shadow:0 0 0 1px #222}
-.ombra{position:absolute;left:50%;top:50%;width:22px;height:70px;margin-left:-6px;border-radius:12px;background:rgba(0,0,0,.45);filter:blur(5px);transform-origin:50% 0;transform:skewX(-14deg) scaleY(.9)}
-.leva{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
 /* i cartelli si muovono a ogni fotogramma: niente sfocato dietro (costosissimo), vetro scuro pieno al suo posto, contrasto più alto */
 #officina .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(14,11,8,.78)}
 .cart.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(14,11,8,.74)}
-.stelo{position:absolute;left:-4px;bottom:0;width:8px;height:58px;background:linear-gradient(90deg,#5a5a5a,#f4f4f4 22%,#bdbdbd 38%,#3e3e3e 55%,#d9d9d9 78%,#6a6a6a);clip-path:polygon(18% 100%,82% 100%,70% 0,30% 0);box-shadow:0 0 0 .5px #2a2a2a}
-.pomo{position:absolute;left:-12px;bottom:48px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff 0 9%,#e6e6e6 22%,#7d7d7d 52%,#2d2d2d 80%,#9a9a9a);box-shadow:0 0 0 .8px #222}
-.spia{position:absolute;left:20px;top:22px;width:20px;height:20px;border-radius:50%;background:conic-gradient(from 22.5deg,rgba(255,255,255,.45) 0 45deg,rgba(255,255,255,.12) 0 90deg,rgba(0,0,0,.18) 0 135deg,rgba(0,0,0,.35) 0 180deg,rgba(0,0,0,.22) 0 225deg,rgba(255,255,255,.08) 0 270deg,rgba(255,255,255,.3) 0 315deg,rgba(255,255,255,.5) 0),radial-gradient(circle at 40% 35%,#fff2b0 0 6%,#ffb22e 30%,#b85a00 100%);box-shadow:0 0 0 4px #b9b9b9,0 0 0 5px #222,0 3px 6px rgba(0,0,0,.6);filter:saturate(.5) brightness(.55);transition:filter .25s,box-shadow .25s}
-.interr[aria-checked=false] .spia{animation:invito 1.6s ease-in-out 3}
-@keyframes invito{50%{filter:saturate(.8) brightness(.85)}}
-.interr{--luce:0}
-.interr[aria-checked=true] .spia{animation:none;transition:none;filter:saturate(calc(.5 + var(--luce) * .5)) brightness(calc(.55 + var(--luce) * .5));box-shadow:0 0 0 4px #b9b9b9,0 0 0 5px #222,0 0 calc(22px * var(--luce)) calc(8px * var(--luce)) rgba(255,140,40,calc(.75 * var(--luce)))}
-.placca{touch-action:none;cursor:grab}.placca:active{cursor:grabbing}
 .audio .muto{display:none}.audio[aria-pressed=false] .muto{display:inline}.audio[aria-pressed=false] .onde{display:none}
+/* l'elica d'epoca: grande davanti finché il motore è spento, coi quadranti sfocati dietro;
+   quando il motore prende si scambiano i piani: l'elica gira dietro, in penombra, e i quadranti vengono avanti */
+.quadro{position:relative}
+.dial{z-index:1;transition:filter .9s ease,transform .9s cubic-bezier(.3,1.25,.4,1),opacity .9s}
+.quadro:not(.vivo) .dial{filter:blur(2.5px) brightness(.6) saturate(.7);transform:scale(.9);opacity:.85}
+.quadro.vivo .dial{z-index:3}
+.elica{grid-column:2;grid-row:2;justify-self:center;position:relative;z-index:2;width:240px;margin:-6px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:grab;color:inherit;touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+.elica:active{cursor:grabbing}
+.elica svg{width:100%;height:auto;aspect-ratio:1;overflow:visible;filter:sepia(.22) saturate(.9) contrast(1.08)}
+.quadro.vivo .elica{transform:scale(.8);opacity:.42;z-index:1}
+.elica:focus-visible{outline:0}.elica:focus-visible svg{outline:2px solid var(--bmw);outline-offset:4px;border-radius:50%}
+#pala{transform-box:view-box;transform-origin:170px 170px}
+#disco{opacity:0}
+.elica.invito #pala{animation:dondola 2.8s ease-in-out infinite}
+@keyframes dondola{0%,62%,100%{transform:rotate(-32deg)}70%{transform:rotate(-41deg)}80%{transform:rotate(-29deg)}86%{transform:rotate(-34deg)}}
 .targa{display:inline-flex;align-items:center;gap:10px;font:600 11px var(--mono);letter-spacing:.2em;color:#1d1b18;text-shadow:0 1px 0 rgba(255,255,255,.45);padding:6px 9px;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 2px),linear-gradient(135deg,#d9d6cf,#a9a69f 50%,#c8c5be);border:1px solid #5a5650;box-shadow:0 3px 6px rgba(0,0,0,.5)}
 .targa i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f0f0f0,#8a8a8a 60%,#3a3a3a);box-shadow:0 0 0 1px #555}
 .scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.1em;color:var(--crema)}
@@ -220,10 +253,11 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .top{gap:2px}.top .voce{display:none}.top .logo{font-size:16px}
   /* telefono in verticale: nome in alto, sotto una sola fila di cruscotto con la chiave in mezzo alle lancette */
   .quadro{grid-template-columns:1fr auto 1fr;border-radius:30px;padding:18px 10px 14px;gap:10px 4px}.centro{grid-column:1/-1;grid-row:1}
-  .dial{grid-row:2;align-self:center}.quadro .interr{grid-row:2;margin:0;padding-top:30px;zoom:.66}
+  .quadro{grid-template-columns:1fr 1fr}#dB{grid-column:2}.dial{grid-row:2;align-self:center}
+  .elica{grid-column:1/-1;width:min(250px,68vw)}
+  .quadro:not(.vivo) .dial{transform:scale(.86)}.quadro.vivo .dial{transform:scale(1.04)}
   .hero{padding:84px 12px 24px}
   .lcd{min-width:0}
-  .placca{width:112px;height:164px}.placca .spia{left:14px;top:40px}.inc.su{top:24px}.inc.giu{bottom:24px}.inc{right:14px}
   .p-tit{left:16px;right:16px;top:auto;bottom:14vh;max-width:none;padding:18px}
   .chi{grid-template-columns:1fr;padding:24px}
   .cart{width:min(calc(100vw - 32px),440px);padding:14px 18px}.cart .a{font-size:40px}.cart .t{font-size:15px}
@@ -234,6 +268,6 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .hud{width:92px;height:92px;right:10px;bottom:10px;opacity:0!important}
   .hud.on{opacity:.9!important}
 }
-@media (prefers-reduced-motion:reduce){.interr .spia{animation:none!important}}
-.fermo .interr .spia{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.elica #pala{animation:none!important}.dial,.elica{transition:none}}
+.fermo .elica #pala{animation-play-state:paused!important}
 </style>
