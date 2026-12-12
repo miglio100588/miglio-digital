@@ -82,6 +82,8 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
 
   let hz = 0, P = 0, CAM = 0, H = 0;
   /* W e H arrivano da fuori: sul telefono H è l'altezza «grande» e stabile, così la barra degli indirizzi che compare e scompare non fa saltare la scena */
+  /* l'ultimo tratto della strada e del prato in 3D sfuma nel piatto, così non si vede dove finiscono */
+  const sfuma = (alto: number, fine: number) => `linear-gradient(#000 ${Math.max(0, alto - fine)}px,transparent ${alto}px)`;
   function misura(W: number, Hs: number) {
     H = Hs;
     hz = Math.round(H * (mob() ? 0.5 : 0.52));
@@ -97,9 +99,9 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     for (const f of FASCE) {
       const w = Math.min(LARGO, Math.ceil((2 * mezza(f.y1 + TG)) / 600) * 600); // multiplo di 600: il motivo del prato combacia tra le fasce
       f.w = w; f.x0 = LARGO / 2 - w / 2;
-      f.d.style.cssText = `width:${w / f.R}px;height:${(f.y1 - f.y0 + TG) / f.R}px;background-size:${300 / f.R}px ${150 / f.R}px`;
+      f.d.style.cssText = `width:${w / f.R}px;height:${(f.y1 - f.y0 + TG) / f.R}px;background-size:${300 / f.R}px ${150 / f.R}px` + (f.y1 === VICINO ? `;-webkit-mask-image:${sfuma((f.y1 - f.y0) / f.R, 1100 / f.R)};mask-image:${sfuma((f.y1 - f.y0) / f.R, 1100 / f.R)}` : '');
     }
-    via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${VICINO + TG}px`;
+    via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${VICINO + TG}px;-webkit-mask-image:${sfuma(VICINO, 1100)};mask-image:${sfuma(VICINO, 1100)}`;
     /* dove finisce il piano sullo schermo, e quanto è larga lì la strada */
     /* la strada disegnata anche piatta, dall'orizzonte al fondo dello schermo: se il telefono non fa in tempo a disegnare
        la parte lontana del piano 3D, sotto c'è comunque la strada (i bordi in prospettiva sono rette che partono dal punto di fuga) */
