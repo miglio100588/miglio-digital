@@ -159,7 +159,7 @@
       "tipo": "COLOURING BOOKS",
       "marca": "ZIO ORESTE",
       "titolo": "Detective delle Tracce",
-      "testo": "Follow the tracks, guess the animal, colour it in: the series for ages 4-7, in Italian.",
+      "testo": "Follow the tracks, guess the animal, colour it in: the series for ages 2-5, in Italian.",
       "cta": "Discover the series →"
     },
     "ideagrafica": {
@@ -235,7 +235,7 @@
     "pappaTesto": "The bilingual book for the table: 50 foods, 50 rhymes, Italian and English. Ages 0 to 3.",
     "pappaCta": "About the book →",
     "colorareTitolo": "Detective delle Tracce",
-    "colorareTesto": "The colouring series for ages 4-7: follow the tracks, guess the animal, colour it in. In Italian.",
+    "colorareTesto": "The colouring series for ages 2-5: follow the tracks, guess the animal, colour it in. In Italian.",
     "colorareCta": "About the series →"
   },
   "pappa": {
@@ -298,10 +298,10 @@
     "altriCta": "Discover them →"
   },
   "colorare": {
-    "title": "Detective delle Tracce — colouring books, ages 4-7",
+    "title": "Detective delle Tracce — colouring books, ages 2-5",
     "description": "Follow the tracks, guess the animal and colour it in: 10 cases for little nature detectives, in the woods and the savannah. By Zio Oreste.",
     "briciola": "Colouring books",
-    "k": "Zio Oreste · series for ages 4-7 · in Italian",
+    "k": "Zio Oreste · series for ages 2-5 · in Italian",
     "titolo": "Detective delle Tracce",
     "lead": "It rained last night and the path is full of footprints. Who came this way? Follow the clues, find the animal, then colour it in.",
     "passiTitolo": "How a case works",
@@ -367,7 +367,7 @@
     "faq": [
       {
         "q": "What age are they for?",
-        "a": "Ages 4 to 7. Younger ones play with a grown-up reading the clues; older ones manage on their own."
+        "a": "Ages 2 to 5. Younger ones play with a grown-up reading the clues; older ones manage on their own."
       },
       {
         "q": "What should we colour with?",

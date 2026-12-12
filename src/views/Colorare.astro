@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), C = T.colorare;
 const path = '/officina/zio-oreste/libri-da-colorare/';
-const serie = { '@context': 'https://schema.org', '@type': 'BookSeries', name: 'Detective delle Tracce', author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: 'it', audience: { '@type': 'PeopleAudience', suggestedMinAge: 4, suggestedMaxAge: 7 }, url: SITO + percorso(lang, path), image: SITO + '/og/colorare.jpg',
+const serie = { '@context': 'https://schema.org', '@type': 'BookSeries', name: 'Detective delle Tracce', author: { '@type': 'Person', name: 'Zio Oreste' }, inLanguage: 'it', audience: { '@type': 'PeopleAudience', suggestedMinAge: 2, suggestedMaxAge: 5 }, url: SITO + percorso(lang, path), image: SITO + '/og/colorare.jpg',
   hasPart: C.libri.map((l, i) => ({ '@type': 'Book', name: `Detective delle Tracce – ${l.cop}`, ...(i < 2 ? { position: i + 1 } : {}), bookFormat: 'https://schema.org/Paperback', inLanguage: 'it', sameAs: LINK.amazon(l.asin) })) };
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---

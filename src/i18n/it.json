@@ -159,7 +159,7 @@
       "tipo": "LIBRI DA COLORARE",
       "marca": "ZIO ORESTE",
       "titolo": "Detective delle Tracce",
-      "testo": "Segui le impronte, indovina l’animale, coloralo: la collana per i 4-7 anni.",
+      "testo": "Segui le impronte, indovina l’animale, coloralo: la collana per i 2-5 anni.",
       "cta": "Scopri la collana →"
     },
     "ideagrafica": {
@@ -235,7 +235,7 @@
     "pappaTesto": "Il libro bilingue per la tavola: 50 cibi, 50 filastrocche, italiano e inglese. Da 0 a 3 anni.",
     "pappaCta": "Scopri il libro →",
     "colorareTitolo": "Detective delle Tracce",
-    "colorareTesto": "La collana da colorare per 4-7 anni: segui le impronte, indovina l’animale, coloralo.",
+    "colorareTesto": "La collana da colorare per 2-5 anni: segui le impronte, indovina l’animale, coloralo.",
     "colorareCta": "Scopri la collana →"
   },
   "pappa": {
@@ -298,10 +298,10 @@
     "altriCta": "Scoprili →"
   },
   "colorare": {
-    "title": "Detective delle Tracce — libri da colorare 4-7 anni",
+    "title": "Detective delle Tracce — libri da colorare 2-5 anni",
     "description": "Segui le impronte, indovina l’animale e coloralo: 10 casi per piccoli detective della natura, nel bosco e nella savana. Di Zio Oreste.",
     "briciola": "Libri da colorare",
-    "k": "Zio Oreste · collana per 4-7 anni",
+    "k": "Zio Oreste · collana per 2-5 anni",
     "titolo": "Detective delle Tracce",
     "lead": "Stanotte è piovuto e sul sentiero sono spuntate tante impronte. Chi è passato di qui? Segui gli indizi, scopri l’animale, poi coloralo.",
     "passiTitolo": "Come funziona un caso",
@@ -367,7 +367,7 @@
     "faq": [
       {
         "q": "Per che età sono?",
-        "a": "Da 4 a 7 anni. I più piccoli giocano con un adulto che legge gli indizi; i più grandi se la cavano da soli."
+        "a": "Da 2 a 5 anni. I più piccoli giocano con un adulto che legge gli indizi; i più grandi se la cavano da soli."
       },
       {
         "q": "Con cosa si colora?",
