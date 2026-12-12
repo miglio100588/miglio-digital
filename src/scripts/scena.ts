@@ -6,7 +6,8 @@
 
 const T = 1200; // periodo degli alberi e dei papaveri
 const TG = 150; // periodo del prato e della ghiaia: corto, così il piano non arriva mai dietro la telecamera (Chrome lo taglierebbe a pezzi)
-const LUNGO = 7200; // profondità del piano
+const LUNGO = 7200; // profondità del piano (per gli oggetti)
+const VICINO = 3000; // fin dove arrivano prato e strada in 3D
 const LARGO = 9000; // larghezza del piano
 const VIA = 150; // larghezza della strada
 const MARGINE = 24;
@@ -55,7 +56,9 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   /* il prato è a fasce: vicino a piena risoluzione, lontano a risoluzione ridotta (R), oltre solo il colore di `fondo`.
      Un piano unico e grande costringe il telefono a disegnare centinaia di milioni di pixel e finisce la memoria grafica.
      Ogni fascia è grande 1/R e poi ingrandita R volte: il browser la disegna piccola. */
-  const FASCE = [{ y0: 3000, y1: LUNGO - TG, R: 6 }, { y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
+  /* oltre VICINO il piano 3D non c'è più: il telefono lo disegnava a piena risoluzione fino all'orizzonte e finiva la memoria grafica.
+     Lì sotto restano la strada piatta (`coda`) e il colore del prato (`fondo`), coperti dalla foschia */
+  const FASCE = [{ y0: 750, y1: VICINO, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
   const via = el('via', terra); // la strada: stretta, lunga fino all'orizzonte, nitida
   const oggetti = el('oggetti', suolo); // alberi e papaveri: scorrono di T in T
   const tutti: { d: HTMLElement; y: number }[] = []; // ogni oggetto: sbiadisce con la distanza (foschia) e si nasconde quando passa sotto lo schermo
@@ -96,7 +99,7 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
       f.w = w; f.x0 = LARGO / 2 - w / 2;
       f.d.style.cssText = `width:${w / f.R}px;height:${(f.y1 - f.y0 + TG) / f.R}px;background-size:${300 / f.R}px ${150 / f.R}px`;
     }
-    via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${LUNGO + TG}px`;
+    via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${VICINO + TG}px`;
     /* dove finisce il piano sullo schermo, e quanto è larga lì la strada */
     /* la strada disegnata anche piatta, dall'orizzonte al fondo dello schermo: se il telefono non fa in tempo a disegnare
        la parte lontana del piano 3D, sotto c'è comunque la strada (i bordi in prospettiva sono rette che partono dal punto di fuga) */
