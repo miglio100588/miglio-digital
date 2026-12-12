@@ -98,8 +98,10 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     }
     via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${LUNGO + TG}px`;
     /* dove finisce il piano sullo schermo, e quanto è larga lì la strada */
-    const dF = d0 + LUNGO - TG, yF = hz + (CAM * P) / dF, mz = ((VIA / 2) * P) / dF;
-    coda.style.cssText = `left:calc(50% - ${mz.toFixed(2)}px);width:${(2 * mz).toFixed(2)}px;top:${hz - 1}px;height:${(yF - hz + 3).toFixed(1)}px`;
+    /* la strada disegnata anche piatta, dall'orizzonte al fondo dello schermo: se il telefono non fa in tempo a disegnare
+       la parte lontana del piano 3D, sotto c'è comunque la strada (i bordi in prospettiva sono rette che partono dal punto di fuga) */
+    const yB = H + 40, mz = ((VIA / 2) * (yB - hz)) / CAM;
+    coda.style.cssText = `left:calc(50% - ${mz.toFixed(2)}px);width:${(2 * mz).toFixed(2)}px;top:${hz - 1}px;height:${(yB - hz + 1).toFixed(1)}px`;
   }
   misura(innerWidth, innerHeight);
 
@@ -128,7 +130,8 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
       op(v.d, Math.round(a * 20) / 20, 'v' + i);
     });
     const terreno = 1 - Math.max(0, Math.min(1, (oltre - 0.01) / 0.05));
-    op(terra, terreno, 'te'); op(suolo, terreno, 'su'); op(coda, terreno, 'cd');
+    op(terra, terreno, 'te'); op(suolo, terreno, 'su'); op(coda, terreno, 'cd'); op(fondo, terreno, 'fo');
+    [terra, suolo, coda, fondo].forEach((d, i) => set(d, 'display', terreno ? '' : 'none', 'dn' + i));
     ore.forEach((d, i) => op(d, pesoOra(p, i), 'o' + i, prima((q) => pesoOra(q, i), p)));
     foto.forEach((f, i) => op(f.d, tri(p, f.a, f.b, f.c), 'f' + i, prima((q) => tri(q, f.a, f.b, f.c), p)));
     const notteDi = (q: number) => Math.max(0, (q - 0.84) / 0.16), notte = notteDi(p), sera = tri(p, 0.6, 0.82, 1.2), notteVicina = prima(notteDi, p);

@@ -144,13 +144,15 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 #mondo{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#3a3d5a;contain:strict;--hz:52vh}
 #mondo>*{position:absolute;pointer-events:none}
 #mondo .cl{left:0;right:0;top:0;height:calc(var(--hz) + 8px);opacity:0}
+/* il cielo è sfumato: si disegna a metà risoluzione e si ingrandisce, così occupa un quarto della memoria grafica (sul telefono finiva e apparivano quadrati) */
+#mondo .cl:not(.stelle){right:auto;width:50%;height:calc((var(--hz) + 8px) / 2);transform:scale(2);transform-origin:0 0}
 #mondo .foto{background:center bottom/cover no-repeat}
 #mondo .giorno{background-image:url(/tex/sky_giorno.webp)}#mondo .tramonto{background-image:url(/tex/sky_tramonto.webp)}#mondo .rosa{background-image:url(/tex/sky_rosa.webp)}
 #mondo .stelle{background:radial-gradient(1.2px 1.2px at 12px 18px,#fff 50%,transparent),radial-gradient(1px 1px at 74px 52px,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 130px 9px,#fff 50%,transparent),radial-gradient(1px 1px at 160px 96px,#dfe6ff 50%,transparent),radial-gradient(1px 1px at 40px 120px,#fff 50%,transparent);background-size:190px 150px;height:calc(var(--hz) * .8)}
 #mondo .sole{left:68%;top:calc(var(--hz) - 8vh);width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,250,205,1) 0 2.5%,rgba(255,232,170,.9) 4%,rgba(255,180,120,.32) 18%,rgba(255,160,100,0) 50%)}
 #mondo .luna{left:78%;top:calc(var(--hz) * .28);width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fffaeb 0 11%,rgba(255,250,235,.85) 12%,rgba(200,210,255,.22) 15%,rgba(200,210,255,0) 60%)}
 #mondo .colli{left:-5vw;width:110vw;height:calc(110vw * 183 / 1400);top:calc(var(--hz) - 110vw * 183 / 1400 + 4px);background:url(/tex/band.webp) center bottom/100% auto no-repeat}
-#mondo .coda{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#5d5a52,#8a877b)}
+#mondo .coda{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#57554d,#8a877b 25%,#9d9a8c)}
 #mondo .fondo{left:0;right:0;top:calc(var(--hz) - 2px);bottom:0;background:#20241a}
 #mondo .suolo{left:50%;transform-origin:50% 0;transform-style:preserve-3d}
 #mondo .prato{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:url(/tex/campo.webp) 0 0 repeat}
