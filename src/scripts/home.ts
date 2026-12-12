@@ -227,7 +227,7 @@ function frame(now) {
   const liscio = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   tappe.forEach((t, i) => {
     const n = t.s - curSeg;
-    if (n < 2 || n > 96 || !aperto) { if (t.op !== 0) { t.op = 0; t.el.style.opacity = '0'; } t.sopra = false; return; }
+    if (n < 2 || n > 96 || !aperto) { if (t.op !== 0) { t.op = 0; t.el.style.opacity = '0'; t.el.style.visibility = 'hidden'; } t.sopra = false; return; } // nascosto davvero: niente memoria grafica per i cartelli che non si vedono
     const [ew, eh] = dimCart[i] || [300, 150];
     const dentro = liscio((96 - n) / 22), via = liscio((16 - n) / 14); // 0→1 entrando, 0→1 uscendo
     let X0, Y0;
@@ -235,6 +235,7 @@ function frame(now) {
     else { X0 = Math.min(W - ew - 120, W * 0.58) + (1 - dentro) * W * -0.02 + via * W * 0.02; Y0 = Math.max(96, Math.min(H - eh - 140, hz - eh - 44)); }
     Y0 += (1 - dentro) * 46 - via * 40;
     const op = Math.min(dentro, 1 - via) * aperto;
+    if (t.op === 0 || t.op === -1) t.el.style.visibility = 'visible';
     t.op = op; t.el.style.opacity = op.toFixed(3); t.el.style.transform = `translate3d(${Math.round(X0)}px,${Math.round(Y0)}px,0)`;
     if (op > 0.6 && !t.sopra) { t.sopra = true; if (gesto && !fermo) tinCartello(); if (!t.visto) { t.visto = true; track('milestone_view', { year: t.anno, label: t.luogo }); } }
   });
