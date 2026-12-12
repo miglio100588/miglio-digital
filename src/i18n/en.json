@@ -188,7 +188,7 @@
     },
     "alluvione": {
       "num": "06",
-      "tipo": "FILM",
+      "tipo": "VIDEO",
       "marca": "13:41",
       "titolo": "The 1951 Polesine flood",
       "testo": "The Civil Protection volunteers’ film for the 75th anniversary of the Po levee breach: archive photos, one voice, edited with AI.",
@@ -196,7 +196,7 @@
     },
     "epoi": {
       "num": "07",
-      "tipo": "SMALL",
+      "tipo": "WORK IN PROGRESS",
       "marca": "+",
       "titolo": "And then…",
       "testo": "Small tools and sites, each born from a real problem.",

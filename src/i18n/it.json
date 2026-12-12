@@ -188,7 +188,7 @@
     },
     "alluvione": {
       "num": "06",
-      "tipo": "FILM",
+      "tipo": "VIDEO",
       "marca": "13:41",
       "titolo": "L’alluvione del Polesine, 1951",
       "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d’archivio, una voce e il montaggio fatto con l’AI.",
@@ -196,7 +196,7 @@
     },
     "epoi": {
       "num": "07",
-      "tipo": "PICCOLI",
+      "tipo": "WORK IN PROGRESS",
       "marca": "+",
       "titolo": "E poi…",
       "testo": "Piccoli attrezzi e siti, ognuno nato per un problema vero.",
