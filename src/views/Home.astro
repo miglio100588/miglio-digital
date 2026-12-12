@@ -95,9 +95,10 @@ const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'al
  </g>
 </g>
 </svg>
-        <span class="targa"><i></i>{H.targa}<i></i></span>
+        <span class="semaforo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </button>
     </div>
+    <div class="vento" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="scendi glass scuro" aria-hidden="true">{H.scendi}</div>
   </div>
 </section>
@@ -202,7 +203,7 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .elica{grid-column:2;grid-row:2;justify-self:center;position:relative;z-index:2;width:240px;margin:-6px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:grab;color:inherit;touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
 .elica:active{cursor:grabbing}
 .elica svg{width:100%;height:auto;aspect-ratio:1;overflow:visible;filter:sepia(.22) saturate(.9) contrast(1.08)}
-.quadro.vivo .elica{transform:scale(.8);opacity:.42;z-index:1}
+.quadro.vivo .elica{transform:scale(.8);z-index:1}.elica svg{transition:opacity .9s}.quadro.vivo .elica svg{opacity:.42}
 .elica:focus-visible{outline:0}.elica:focus-visible svg{outline:2px solid var(--bmw);outline-offset:4px;border-radius:50%}
 #pala{transform-box:view-box;transform-origin:170px 170px}
 #disco{opacity:0}
@@ -212,8 +213,20 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 .quadro:not(.vivo) .elica{touch-action:none}
 .elica::before{content:"";position:absolute;inset:-28px -40px;border-radius:40px}
 .elica.tocca svg{transform:scale(.97);transition:transform .08s}
-.targa{display:inline-flex;align-items:center;gap:10px;font:600 11px var(--mono);letter-spacing:.2em;color:#1d1b18;text-shadow:0 1px 0 rgba(255,255,255,.45);padding:6px 9px;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 2px),linear-gradient(135deg,#d9d6cf,#a9a69f 50%,#c8c5be);border:1px solid #5a5650;box-shadow:0 3px 6px rgba(0,0,0,.5)}
-.targa i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f0f0f0,#8a8a8a 60%,#3a3a3a);box-shadow:0 0 0 1px #555}
+/* semaforino: spento il primo giallo lampeggia piano; in avviamento i gialli si accendono uno per volta; quando il motore prende, tutto verde */
+.semaforo{display:inline-flex;gap:7px;padding:6px 9px;border-radius:8px;background:linear-gradient(#1b1a18,#0c0b0a);border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.55)}
+.semaforo i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3426,#15130f 70%);box-shadow:inset 0 0 0 1px #000;transition:background .15s,box-shadow .15s}
+.semaforo i.g{background:radial-gradient(circle at 40% 35%,#fff3b0,#ffb81c 45%,#9a5a00);box-shadow:0 0 10px 2px rgba(255,180,30,.6)}
+.semaforo i.v{background:radial-gradient(circle at 40% 35%,#d9ffd0,#3ee05a 45%,#0e6a20);box-shadow:0 0 12px 3px rgba(60,230,90,.6)}
+.elica.invito .semaforo i:first-child{animation:occhio 1.6s ease-in-out infinite}
+@keyframes occhio{0%,100%{background:radial-gradient(circle at 40% 35%,#3a3426,#15130f 70%);box-shadow:inset 0 0 0 1px #000}50%{background:radial-gradient(circle at 40% 35%,#fff3b0,#ffb81c 45%,#9a5a00);box-shadow:0 0 10px 2px rgba(255,180,30,.6)}}
+/* a motore acceso, un filo di vento che scende e invita a scorrere; sparisce appena si scorre */
+.vento{position:relative;height:34px;width:40px;margin:10px auto -6px;opacity:0;transition:opacity .8s}
+.vento.on{opacity:1}
+.vento i{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border:solid rgba(246,236,220,.75);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;animation:soffio 2.2s ease-in infinite}
+.vento i:nth-child(2){animation-delay:.25s}.vento i:nth-child(3){animation-delay:.5s}
+@keyframes soffio{0%{opacity:0;translate:0 -6px}35%{opacity:.8}100%{opacity:0;translate:0 22px}}
+
 .scendi{display:table;margin:16px auto 0;padding:6px 14px;border-radius:999px;font:600 12px var(--mono);letter-spacing:.1em;color:var(--crema)}
 #percorso{height:950vh;position:relative}
 #percorso:focus{outline:0}
@@ -273,6 +286,6 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .hud{width:92px;height:92px;right:10px;bottom:10px;opacity:0!important}
   .hud.on{opacity:.9!important}
 }
-@media (prefers-reduced-motion:reduce){.elica #pala{animation:none!important}.dial,.elica{transition:none}}
-.fermo .elica #pala{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.elica #pala,.vento i,.semaforo i{animation:none!important}.vento i:first-child{opacity:.7;translate:0 6px}.dial,.elica{transition:none}}
+.fermo .elica #pala,.fermo .vento i,.fermo .semaforo i{animation-play-state:paused!important}
 </style>

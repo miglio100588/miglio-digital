@@ -38,7 +38,10 @@ setD(A, 0); setD(B, 0);
    Spenta: grande davanti, quadranti sfocati dietro. Quando il motore prende, i piani si scambiano (classe .vivo sul quadro). */
 let acceso = false, toccato = false, fermo = ridotto, tFermo = 0, gesto = false, motoreVivo = false, tlAvvio = null;
 document.documentElement.classList.toggle('fermo', fermo);
-const quadro = $('quadro'), pala = $('pala'), disco = $('disco');
+const quadro = $('quadro'), pala = $('pala'), disco = $('disco'), luci = [...key.querySelectorAll('.semaforo i')], vento = document.querySelector('.vento');
+const semaforo = (n, verde = false) => luci.forEach((l, i) => { l.classList.toggle('g', !verde && i < n); l.classList.toggle('v', verde); });
+const mostraVento = () => vento.classList.toggle('on', motoreVivo && scrollY < 40);
+addEventListener('scroll', mostraVento, { passive: true });
 let angE = 45, velE = 0, giriE = 0, presa = null, dopoTrascina = false, loopE = false, ultimoE = 0, elicaInVista = true;
 const ruotaE = () => (pala.style.transform = `rotate(${angE}deg)`);
 function cicloE(t) {
@@ -62,6 +65,7 @@ function accendi(auto = false) {
   tlAvvio?.kill();
   const R = ridotto, T = 1.45, CR = 0.75; // T: inizio avviamento, CR: durata del motorino
   const tl = (tlAvvio = gsap.timeline());
+  luci.forEach((_, i) => tl.call(() => semaforo(i + 1), [], R ? 0 : (i * (T + CR)) / 4));
   if (R) { quadro.classList.add('vivo'); disco.style.opacity = '.9'; pala.style.opacity = '.3'; }
   else {
     lcd.textContent = D.lcdAvvio;
@@ -73,20 +77,20 @@ function accendi(auto = false) {
     tl.call(() => { if (gesto) motoreAereo(CR); giriE = 300; }, [], T);
     for (let i = 0; i < 8; i++) tl.to(B.g, { rotation: ang(B, i % 2 ? 0.5 : 0.18), duration: CR / 8, ease: 'sine.inOut' }, T + (i * CR) / 8);
     /* il motore prende: l'elica va a regime, i piani si scambiano, su di giri e poi il minimo; il quadro dà un piccolo scossone */
-    tl.call(() => { giriE = 2400; quadro.classList.add('vivo'); }, [], T + CR)
+    tl.call(() => { giriE = 2400; quadro.classList.add('vivo'); semaforo(0, true); }, [], T + CR)
       .to(B.g, { rotation: ang(B, 2.6), duration: 0.2, ease: 'power3.out' }, T + CR)
       .to(B.g, { rotation: ang(B, 0.9), duration: 1.2, ease: 'elastic.out(1,0.32)' }, T + CR + 0.2)
       .fromTo(quadro, { y: 0 }, { y: 1.6, duration: 0.045, repeat: 5, yoyo: true, ease: 'none', clearProps: 'transform' }, T + CR);
   }
   tl.call(() => { lcd.textContent = D.lcdAcceso; }, [], R ? 0 : T + CR + 0.25)
-    .call(() => { motoreVivo = true; }, [], R ? 0 : T + CR + 1.6); // prima romba il motore, poi entra la musica
+    .call(() => { motoreVivo = true; if (R) semaforo(0, true); mostraVento(); }, [], R ? 0 : T + CR + 1.6); // prima romba il motore, poi entra la musica
 }
 function spegni() {
   acceso = false; motoreVivo = false; key.setAttribute('aria-checked', 'false');
   if (gesto) scatto(false);
   track('ignition_toggle', { state: 'off', auto: false });
   tlAvvio?.kill(); fermaMusica();
-  giriE = 0; avviaLoop(); quadro.classList.remove('vivo');
+  giriE = 0; avviaLoop(); quadro.classList.remove('vivo'); semaforo(0); mostraVento(); key.classList.add('invito');
   if (ridotto) { disco.style.opacity = '0'; pala.style.opacity = '1'; }
   gsap.to([A.g, B.g], { rotation: -135, svgOrigin: '150 150', duration: ridotto ? 0 : 0.9, ease: 'power2.inOut' });
   lcd.textContent = D.lcdSpento; hud.classList.remove('on');
