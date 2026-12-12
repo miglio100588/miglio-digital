@@ -86,6 +86,38 @@ export function avviamento(durata: number) {
   const bg = a.createGain(); bg.gain.value = 0.5; b.connect(bf).connect(bg).connect(master); b.start(tc);
 }
 
+/** Avviamento del motore d'aereo: l'elica arranca con qualche colpo a vuoto per `durata` secondi,
+    poi il motore stellare prende, sale di giri e romba per `regime` secondi, sfumando mentre entra la musica. */
+export function motoreAereo(durata: number, regime = 2.2) {
+  const a = contesto(); if (!a || !master) return;
+  const t = a.currentTime;
+  // colpi a vuoto: tre-quattro scoppi sordi e irregolari
+  [0.05, 0.33, 0.52, 0.78].filter((x) => x < durata).forEach((x, i) => {
+    const s = rumore(a, 0.16, 3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420 + i * 60;
+    const g = a.createGain(); g.gain.value = 0.42 + i * 0.08; s.connect(f).connect(g).connect(master!); s.start(t + x);
+    const o = a.createOscillator(), og = a.createGain(); o.frequency.setValueAtTime(75, t + x); o.frequency.exponentialRampToValueAtTime(38, t + x + 0.14);
+    og.gain.setValueAtTime(0.35, t + x); og.gain.exponentialRampToValueAtTime(0.001, t + x + 0.18); o.connect(og).connect(master!); o.start(t + x); o.stop(t + x + 0.2);
+  });
+  // il motore prende: ronzio pieno a scoppi (9 cilindri), giri che salgono, filtro che si apre, poi sfuma
+  const tc = t + durata, fine = tc + regime;
+  const base = a.createOscillator(); base.type = 'sawtooth';
+  base.frequency.setValueAtTime(34, tc); base.frequency.exponentialRampToValueAtTime(62, tc + 0.9); base.frequency.linearRampToValueAtTime(70, fine);
+  const sub = a.createOscillator(); sub.type = 'square'; sub.frequency.setValueAtTime(17, tc); sub.frequency.exponentialRampToValueAtTime(31, tc + 0.9); sub.frequency.linearRampToValueAtTime(35, fine);
+  const bat = a.createOscillator(); bat.type = 'square'; bat.frequency.setValueAtTime(9, tc); bat.frequency.exponentialRampToValueAtTime(28, tc + 0.9); bat.frequency.linearRampToValueAtTime(32, fine);
+  const batG = a.createGain(); batG.gain.value = 0.45; const amp = a.createGain(); amp.gain.value = 0.55; bat.connect(batG).connect(amp.gain);
+  const ronzio = rumore(a, regime + 0.3); const rf = a.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 180; rf.Q.value = 0.8;
+  const rg = a.createGain(); rg.gain.value = 0.5; ronzio.connect(rf).connect(rg).connect(amp);
+  const subG = a.createGain(); subG.gain.value = 0.6; sub.connect(subG).connect(amp); base.connect(amp);
+  const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(160, tc); f.frequency.exponentialRampToValueAtTime(900, tc + 0.8); f.frequency.linearRampToValueAtTime(700, fine);
+  const g = a.createGain(); g.gain.setValueAtTime(0, tc); g.gain.linearRampToValueAtTime(0.34, tc + 0.12); g.gain.setValueAtTime(0.34, tc + regime * 0.45); g.gain.exponentialRampToValueAtTime(0.001, fine);
+  amp.connect(f).connect(g).connect(master);
+  // lo scoppio con cui prende
+  const b = rumore(a, 0.3, 3); const bf = a.createBiquadFilter(); bf.type = 'lowpass'; bf.frequency.value = 300;
+  const bg = a.createGain(); bg.gain.value = 0.6; b.connect(bf).connect(bg).connect(master); b.start(tc);
+  for (const o of [base, sub, bat]) { o.start(tc); o.stop(fine + 0.1); }
+  ronzio.start(tc); ronzio.stop(fine + 0.1);
+}
+
 /* ================= musica: synth-pop anni '80, originale, generata al volo =================
    Re minore, 104 bpm, giro Dm – B♭ – F – C. Più si va veloce, più strumenti entrano:
    fermo = solo il tappeto; poi il basso che pompa, poi la batteria, poi l'arpeggio con l'eco. */

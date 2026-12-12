@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track, quandoVisibile } from '../lib/track';
 import { animaCampi } from './campo';
 import { creaScena } from './scena';
-import { scatto, tic, avviamento, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
+import { scatto, tic, motoreAereo, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true }); // la barra degli indirizzi del telefono non deve ricalcolare tutto
@@ -39,7 +39,7 @@ setD(A, 0); setD(B, 0);
 let acceso = false, toccato = false, fermo = ridotto, tFermo = 0, gesto = false, motoreVivo = false, tlAvvio = null;
 document.documentElement.classList.toggle('fermo', fermo);
 const quadro = $('quadro'), pala = $('pala'), disco = $('disco');
-let angE = -32, velE = 0, giriE = 0, presa = null, dopoTrascina = false, loopE = false, ultimoE = 0, elicaInVista = true;
+let angE = 45, velE = 0, giriE = 0, presa = null, dopoTrascina = false, loopE = false, ultimoE = 0, elicaInVista = true;
 const ruotaE = () => (pala.style.transform = `rotate(${angE}deg)`);
 function cicloE(t) {
   const dt = Math.min(50, t - ultimoE) / 1000; ultimoE = t;
@@ -70,7 +70,7 @@ function accendi(auto = false) {
     tl.to(A.g, { rotation: ang(A, 160), duration: 0.55, ease: 'power2.inOut' }, 0.15).to(B.g, { rotation: ang(B, 8), duration: 0.55, ease: 'power2.inOut' }, 0.15)
       .to(A.g, { rotation: ang(A, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75).to(B.g, { rotation: ang(B, 0), duration: 0.6, ease: 'power2.inOut' }, 0.75);
     /* avviamento: l'elica arranca e il contagiri trema basso mentre gira il motorino */
-    tl.call(() => { if (gesto) avviamento(CR); giriE = 300; }, [], T);
+    tl.call(() => { if (gesto) motoreAereo(CR); giriE = 300; }, [], T);
     for (let i = 0; i < 8; i++) tl.to(B.g, { rotation: ang(B, i % 2 ? 0.5 : 0.18), duration: CR / 8, ease: 'sine.inOut' }, T + (i * CR) / 8);
     /* il motore prende: l'elica va a regime, i piani si scambiano, su di giri e poi il minimo; il quadro dà un piccolo scossone */
     tl.call(() => { giriE = 2400; quadro.classList.add('vivo'); }, [], T + CR)
@@ -78,7 +78,8 @@ function accendi(auto = false) {
       .to(B.g, { rotation: ang(B, 0.9), duration: 1.2, ease: 'elastic.out(1,0.32)' }, T + CR + 0.2)
       .fromTo(quadro, { y: 0 }, { y: 1.6, duration: 0.045, repeat: 5, yoyo: true, ease: 'none', clearProps: 'transform' }, T + CR);
   }
-  tl.call(() => { lcd.textContent = D.lcdAcceso; motoreVivo = true; }, [], R ? 0 : T + CR + 0.25);
+  tl.call(() => { lcd.textContent = D.lcdAcceso; }, [], R ? 0 : T + CR + 0.25)
+    .call(() => { motoreVivo = true; }, [], R ? 0 : T + CR + 1.6); // prima romba il motore, poi entra la musica
 }
 function spegni() {
   acceso = false; motoreVivo = false; key.setAttribute('aria-checked', 'false');
@@ -97,6 +98,9 @@ key.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || acceso) return;
   presa = { a: angoloE(e), t: performance.now(), v: 0, mosso: 0, tic: 0 }; dopoTrascina = false;
   key.classList.remove('invito'); avviaLoop();
+  /* risposta immediata al tocco: la pala dà un piccolo strattone e si sente lo scatto */
+  key.classList.add('tocca'); setTimeout(() => key.classList.remove('tocca'), 120);
+  angE += 6; ruotaE(); gesto = true; tic(0.6);
   try { key.setPointerCapture(e.pointerId); } catch (_) {}
 });
 key.addEventListener('pointermove', (e) => {
@@ -105,11 +109,12 @@ key.addEventListener('pointermove', (e) => {
   const now = performance.now(); presa.v = (d / Math.max(1, now - presa.t)) * 1000; presa.t = now; presa.a += d; presa.mosso += Math.abs(d);
   angE += d; ruotaE();
   if ((presa.tic += Math.abs(d)) > 30) { presa.tic = 0; gesto = true; tic(0.5); }
+  if (presa.mosso > 80) { presa = null; dopoTrascina = true; setTimeout(() => (dopoTrascina = false), 400); accendi(false); mostraSuono(); } // un bel pezzo di giro: parte senza aspettare che si stacchi il dito
 });
 const rilascia = () => {
   if (!presa) return; const p = presa; presa = null;
   if (p.mosso > 4) { dopoTrascina = true; gesto = true; setTimeout(() => (dopoTrascina = false), 400); }
-  if (p.mosso > 25 && Math.abs(p.v) > 250) accendi(false);
+  if (p.mosso > 15 && Math.abs(p.v) > 150) accendi(false);
   else if (p.mosso > 4) { velE = p.v * 0.5; avviaLoop(); }
   mostraSuono();
 };
