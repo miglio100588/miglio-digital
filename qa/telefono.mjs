@@ -8,7 +8,7 @@ const b = await chromium.connectOverCDP('http://localhost:9333');
 const ctx = b.contexts()[0];
 const p = ctx.pages().filter((x) => /4330|miglio[.-]digital/.test(x.url())).pop(); // l'ultima aperta è quella in primo piano
 await p.goto(url + '?t=' + Date.now(), { waitUntil: 'load' });
-await p.evaluate(() => { localStorage.setItem('consenso', 'denied'); localStorage.setItem('suono', 'off'); }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(2000);
+await p.evaluate(() => { localStorage.setItem('consenso', 'denied'); localStorage.setItem('audio', 'off'); }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(2000);
 const cdp = await ctx.newCDPSession(p);
 // accendo
 const r = await p.evaluate(() => { const b = document.querySelector('#key .placca').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });

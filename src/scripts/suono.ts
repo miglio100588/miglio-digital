@@ -4,7 +4,8 @@ type Ctx = AudioContext;
 
 let ac: Ctx | null = null;
 let master: GainNode | null = null;
-let attivo = localStorage.getItem('suono') !== 'off';
+// chiave nuova («audio»): azzera il vecchio «suono=off» rimasto dalle prove; di default il suono è acceso
+let attivo = localStorage.getItem('audio') !== 'off';
 
 function contesto(): Ctx | null {
   if (!attivo) return null;
@@ -35,7 +36,7 @@ export const suonoAttivo = () => attivo;
 
 export function impostaSuono(v: boolean) {
   attivo = v;
-  localStorage.setItem('suono', v ? 'on' : 'off');
+  localStorage.setItem('audio', v ? 'on' : 'off');
   if (!v) {
     fermaMusica();
     if (master && ac) master.gain.setTargetAtTime(0, ac.currentTime, 0.05);

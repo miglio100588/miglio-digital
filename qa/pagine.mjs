@@ -6,7 +6,7 @@ const pagine = ['/', '/officina/', '/officina/zio-oreste/', '/officina/ideagrafi
 const b = await chromium.launch({ ...(exe ? { executablePath: exe } : {}) });
 for (const [w, h, nome] of [[412, 915, 'tel'], [1280, 800, 'desk']].filter((x) => !process.env.SOLO || x[2] === process.env.SOLO)) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 500, hasTouch: w < 500 });
-  await ctx.addInitScript(() => { localStorage.setItem('consenso', 'denied'); localStorage.setItem('suono', 'off'); });
+  await ctx.addInitScript(() => { localStorage.setItem('consenso', 'denied'); localStorage.setItem('audio', 'off'); });
   for (const u of pagine) {
     const p = await ctx.newPage();
     await p.goto(base + u, { waitUntil: 'load' }); await p.waitForTimeout(700);

@@ -7,7 +7,7 @@ const W = +ww, H = +hh;
 const b = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ['--enable-gpu-rasterization', '--ignore-gpu-blocklist'] });
 const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 16; Pixel) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36' });
 await ctx.addInitScript(() => {
-  localStorage.setItem('consenso', 'denied');
+  localStorage.setItem('consenso', 'denied'); localStorage.setItem('audio', 'off');
   window.__cls = 0; window.__shifts = [];
   new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push([Math.round(scrollY), e.value.toFixed(4), (e.sources || []).map((s) => s.node?.className || s.node?.nodeName).join('|')]); } }).observe({ type: 'layout-shift', buffered: true });
 });

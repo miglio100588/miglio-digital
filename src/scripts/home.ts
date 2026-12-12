@@ -122,9 +122,9 @@ setTimeout(() => { if (!toccato && !acceso && !fermo) accendi(true); }, 5000); /
 
 /* ================= suono ================= */
 const audio = $('audio');
-const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo() && gesto)); // prima di un gesto il browser non fa suonare nulla: mostriamo «muto»
+const mostraSuono = () => audio.setAttribute('aria-pressed', String(suonoAttivo())); // acceso di default: il browser lo sblocca al primo tocco
 audio.onclick = () => {
-  const v = gesto ? !suonoAttivo() : true; gesto = true; impostaSuono(v); mostraSuono(); if (v) scatto(true);
+  const v = !suonoAttivo(); gesto = true; impostaSuono(v); mostraSuono(); if (v) scatto(true);
   track('sound_toggle', { state: v ? 'on' : 'off' });
 };
 mostraSuono();

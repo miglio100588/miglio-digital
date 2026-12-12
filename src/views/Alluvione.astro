@@ -5,7 +5,7 @@ import { LINK, SITO } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), F = T.alluvione;
-const video = { '@context': 'https://schema.org', '@type': 'Movie', name: F.titolo, description: F.description, duration: 'PT13M41S', inLanguage: 'it', url: LINK.archivio1951, thumbnailUrl: SITO + '/img/film-alluvione-1951.webp', sameAs: [LINK.film], about: { '@type': 'Event', name: 'Alluvione del Polesine', startDate: '1951-11-14' } };
+const video = { '@context': 'https://schema.org', '@type': 'Movie', name: F.titolo, description: F.description, duration: 'PT13M41S', inLanguage: 'it', url: LINK.archivio1951, thumbnailUrl: SITO + '/img/film-alluvione-1951.webp', sameAs: [LINK.film], about: { '@type': 'Thing', name: 'Alluvione del Polesine del novembre 1951', sameAs: 'https://it.wikipedia.org/wiki/Alluvione_del_Polesine_del_novembre_1951' } };
 ---
 <Interna lang={lang} path="/officina/alluvione-polesine-1951/" title={F.title} description={F.description} briciole={[[T.comune.sideGigs, '/officina/'], [F.titolo]]} schema={[video]}>
   <div class="hero-int">
