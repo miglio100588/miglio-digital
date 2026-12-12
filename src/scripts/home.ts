@@ -142,7 +142,7 @@ audio.onclick = () => {
 mostraSuono();
 
 /* ================= HUD ================= */
-hudTk.innerHTML = '<i></i>'.repeat(15);
+hudTk.innerHTML = Array.from({ length: 15 }, (_, i) => `<i style="--k:${(i / 14).toFixed(2)}"></i>`).join(''); // tacche che crescono in altezza
 const ledi = [...hudTk.children];
 let ledAccese = -1;
 let lastY = scrollY, velS = 0;

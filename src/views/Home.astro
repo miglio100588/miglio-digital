@@ -264,13 +264,14 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
 /* spie di cambiata stile volante di F1: si riempiono con la velocità di scroll (verdi, gialle, rosse; al massimo lampeggiano) */
 .hud{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;pointer-events:none}
 .hud.on{opacity:1;transform:none}
-.led{display:flex;gap:4px}
-.led i{width:9px;height:18px;border-radius:3px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);transition:background .08s,box-shadow .08s}
+.led{display:flex;gap:4px;align-items:flex-end;height:20px}
+.led i{width:9px;height:calc(8px + var(--k) * 12px);border-radius:3px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);transition:background .08s,box-shadow .08s}
 .led i.on{background:var(--c);box-shadow:0 0 8px 1px var(--c)}
 .led i:nth-child(-n+5){--c:#35e05a}.led i:nth-child(n+6):nth-child(-n+10){--c:#ffc21c}.led i:nth-child(n+11){--c:#ff3b2a}
 .led.max i.on{animation:limite .18s steps(2) infinite}
 @keyframes limite{50%{background:rgba(255,255,255,.1);box-shadow:none}}
-.lett{display:flex;flex-direction:column;align-items:flex-end;line-height:1;min-width:42px}
+.lett{display:flex;flex-direction:column;align-items:flex-end;line-height:1;flex:none}
+.hud .v{min-width:3ch;text-align:right}.hud .u{white-space:nowrap}
 .cart .a,.hud .v,.num,.lcd{font-variant-numeric:tabular-nums}
 .hud .v{font:700 26px var(--cond);color:#fff;letter-spacing:-.02em}.hud .u{font:600 9px var(--mono);color:var(--crema);margin-top:3px}
 .home .piede{padding-bottom:8vh}
@@ -294,7 +295,7 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .pin{height:auto;display:block;overflow:visible}.track{flex-direction:column;gap:18px;padding:0 12px;transform:none!important}
   .pz,.pz.xl{width:auto;height:auto}.pz .vis{flex:none;aspect-ratio:16/11;min-height:0}.barra{display:none}
   .off-intro{padding:12vh 12px 3vh}
-  .hud{right:10px;bottom:10px;padding:8px 10px;gap:8px;opacity:0!important}.led{gap:3px}.led i{width:6px;height:14px}.hud .v{font-size:20px}.lett{min-width:32px}
+  .hud{right:10px;bottom:10px;padding:8px 10px;gap:8px;opacity:0!important}.led{gap:3px;height:18px}.led i{width:6px;height:calc(8px + var(--k) * 10px)}.hud .v{font-size:20px}
   .hud.on{opacity:.9!important}
 }
 @media (prefers-reduced-motion:reduce){.elica #pala,.vento i,.semaforo i,.scendi{animation:none!important}.vento i:first-child{opacity:.7;translate:0 6px}.dial,.elica{transition:none}}
