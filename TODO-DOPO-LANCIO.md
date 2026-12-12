@@ -23,3 +23,4 @@ Note non bloccanti raccolte durante la costruzione di v2. I testi si correggono 
 - [ ] Link al sito da profili esterni con UTM (chiedere ad Alberto prima di toccarli): LinkedIn, GitHub, Linktree, bio Telegram. La firma Gmail è già fatta (utm_source=gmail, utm_medium=email, utm_campaign=firma_email).
 - [ ] Firma nell'app Gmail del telefono: va impostata dall'app (Impostazioni › account › Firma per dispositivi mobili), è separata da quella web.
 - [ ] Dopo 3 e 7 giorni: Search Console › Pagine, GA4, errori di scansione.
+- WhatsApp: Alberto segnala un errore col nome utente. Il link wa.me/<nomeutente> reindirizza a api.whatsapp.com/send/?username=… (verificato 12/12): capire se il nome utente è attivo e visibile nell'app e se l'app lo supporta su tutti i telefoni. Da approfondire.
