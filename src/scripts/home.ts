@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track, quandoVisibile } from '../lib/track';
 import { animaCampi } from './campo';
 import { creaScena } from './scena';
-import { scatto, tic, motoreAereo, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
+import { scatto, tic, sblocca, motoreAereo, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true }); // la barra degli indirizzi del telefono non deve ricalcolare tutto
@@ -117,13 +117,14 @@ key.addEventListener('pointermove', (e) => {
   if (presa.mosso > 80) { presa = null; dopoTrascina = true; setTimeout(() => (dopoTrascina = false), 400); accendi(false); mostraSuono(); } // un bel pezzo di giro: parte senza aspettare che si stacchi il dito
 });
 const rilascia = () => {
+  if (gesto) sblocca(); // staccare il dito è un gesto valido per il browser: l'audio partito durante il trascinamento si sblocca qui
   if (!presa) return; const p = presa; presa = null;
   if (p.mosso > 4) { dopoTrascina = true; gesto = true; setTimeout(() => (dopoTrascina = false), 400); }
   if (p.mosso > 15 && Math.abs(p.v) > 150) accendi(false);
   else if (p.mosso > 4) { velE = p.v * 0.5; avviaLoop(); }
   mostraSuono();
 };
-key.addEventListener('pointerup', rilascia); key.addEventListener('pointercancel', () => { presa = null; });
+key.addEventListener('pointerup', rilascia); key.addEventListener('touchend', () => { if (gesto) sblocca(); }); key.addEventListener('pointercancel', () => { presa = null; });
 key.addEventListener('keydown', () => { toccato = true; });
 key.onclick = () => {
   if (dopoTrascina) { dopoTrascina = false; return; }

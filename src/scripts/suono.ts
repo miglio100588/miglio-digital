@@ -34,6 +34,10 @@ function rumore(a: Ctx, sec: number, decad = 0) {
 
 export const suonoAttivo = () => attivo;
 
+/** Da chiamare dentro un evento che il browser considera «gesto» (pointerup, touchend, click): sblocca l'audio.
+    Serve quando il motore parte durante un trascinamento: pointermove non sblocca, e i suoni restano in coda finché non si stacca il dito. */
+export function sblocca() { contesto(); }
+
 export function impostaSuono(v: boolean) {
   attivo = v;
   localStorage.setItem('audio', v ? 'on' : 'off');
