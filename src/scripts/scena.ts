@@ -45,6 +45,7 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   const sole = el('sole'), luna = el('luna');
   const colli = el('colli');
   const fondo = el('fondo'); // colore del prato dietro il piano, così i bordi lontani non mostrano il cielo
+  const coda = el('coda'); // la strada oltre la fine del piano: un triangolo piatto che la porta fino all'orizzonte
 
   /* il piano: prato + strada, con alberi e papaveri in piedi */
   /* due scene 3D separate: il terreno (sempre dietro) e gli oggetti in piedi. Così il telefono non deve ordinare gli alberi insieme al prato */
@@ -54,7 +55,7 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
   /* il prato è a fasce: vicino a piena risoluzione, lontano a risoluzione ridotta (R), oltre solo il colore di `fondo`.
      Un piano unico e grande costringe il telefono a disegnare centinaia di milioni di pixel e finisce la memoria grafica.
      Ogni fascia è grande 1/R e poi ingrandita R volte: il browser la disegna piccola. */
-  const FASCE = [{ y0: 3000, y1: 6600, R: 6 }, { y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
+  const FASCE = [{ y0: 3000, y1: LUNGO - TG, R: 6 }, { y0: 750, y1: 3000, R: 3 }, { y0: 0, y1: 750, R: 1 }].map((f) => ({ ...f, d: el('prato', terra), w: 0, x0: 0 }));
   const via = el('via', terra); // la strada: stretta, lunga fino all'orizzonte, nitida
   const oggetti = el('oggetti', suolo); // alberi e papaveri: scorrono di T in T
   const tutti: { d: HTMLElement; y: number }[] = []; // ogni oggetto: sbiadisce con la distanza (foschia) e si nasconde quando passa sotto lo schermo
@@ -96,13 +97,21 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
       f.d.style.cssText = `width:${w / f.R}px;height:${(f.y1 - f.y0 + TG) / f.R}px;background-size:${300 / f.R}px ${150 / f.R}px`;
     }
     via.style.cssText = `left:${LARGO / 2 - VIA / 2}px;height:${LUNGO + TG}px`;
+    /* dove finisce il piano sullo schermo, e quanto è larga lì la strada */
+    const dF = d0 + LUNGO - TG, yF = hz + (CAM * P) / dF, mz = ((VIA / 2) * P) / dF;
+    coda.style.cssText = `left:calc(50% - ${mz.toFixed(2)}px);width:${(2 * mz).toFixed(2)}px;top:${hz - 1}px;height:${(yF - hz + 3).toFixed(1)}px`;
   }
   misura(innerWidth, innerHeight);
 
   const ultimo: Record<string, string> = {};
   const set = (d: HTMLElement, k: string, v: string, id: string) => { if (ultimo[id] !== v) { ultimo[id] = v; (d.style as any)[k] = v; } };
   /* opacità: uno strato a zero viene proprio tolto dal disegno (sul telefono gli strati trasparenti a tutto schermo costano comunque) */
-  const op = (d: HTMLElement, v: number, id: string) => { set(d, 'opacity', v.toFixed(3), id); set(d, 'visibility', v < 0.002 ? 'hidden' : 'visible', id + 'v'); };
+  const op = (d: HTMLElement, v: number, id: string, vicino = 0) => {
+    const pronto = v < 0.002 && vicino > 0.002; // sta per comparire: quasi invisibile ma già disegnato
+    set(d, 'opacity', pronto ? '0.004' : v.toFixed(3), id); set(d, 'visibility', v < 0.002 && !pronto ? 'hidden' : 'visible', id + 'v');
+  };
+  const D = 0.07; // quanto prima (in avanzamento del percorso) uno strato viene preparato
+  const prima = (f: (q: number) => number, p: number) => Math.max(f(p - D), f(p + D));
 
   /* `oltre`: quanto si è andati dopo la fine del percorso. Lì il terreno sfuma e non si disegna più: sotto l'officina resta solo il cielo */
   function aggiorna(p: number, avanti: number, oltre: number) {
@@ -119,16 +128,16 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
       op(v.d, Math.round(a * 20) / 20, 'v' + i);
     });
     const terreno = 1 - Math.max(0, Math.min(1, (oltre - 0.01) / 0.05));
-    op(terra, terreno, 'te'); op(suolo, terreno, 'su');
-    ore.forEach((d, i) => op(d, pesoOra(p, i), 'o' + i));
-    foto.forEach((f, i) => op(f.d, tri(p, f.a, f.b, f.c), 'f' + i));
-    const notte = Math.max(0, (p - 0.84) / 0.16), sera = tri(p, 0.6, 0.82, 1.2);
-    op(stelle, notte, 's');
+    op(terra, terreno, 'te'); op(suolo, terreno, 'su'); op(coda, terreno, 'cd');
+    ore.forEach((d, i) => op(d, pesoOra(p, i), 'o' + i, prima((q) => pesoOra(q, i), p)));
+    foto.forEach((f, i) => op(f.d, tri(p, f.a, f.b, f.c), 'f' + i, prima((q) => tri(q, f.a, f.b, f.c), p)));
+    const notteDi = (q: number) => Math.max(0, (q - 0.84) / 0.16), notte = notteDi(p), sera = tri(p, 0.6, 0.82, 1.2), notteVicina = prima(notteDi, p);
+    op(stelle, notte, 's', notteVicina);
     const sw = tri(p, 0.4, 0.6, 0.78);
-    op(sole, sw, 'so');
+    op(sole, sw, 'so', prima((q) => tri(q, 0.4, 0.6, 0.78), p));
     set(sole, 'transform', `translate3d(0,${(sw * -40 + (1 - sw) * 30).toFixed(1)}px,0)`, 'st');
-    op(luna, notte, 'lu');
-    op(tinta, Math.min(1, sera * 0.55 + notte * 0.6), 't');
+    op(luna, notte, 'lu', notteVicina);
+    op(tinta, Math.min(1, sera * 0.55 + notte * 0.6), 't', prima((q) => tri(q, 0.6, 0.82, 1.2), p));
     set(tinta, 'background', notte > 0.2 ? 'rgba(8,10,26,.85)' : 'rgba(60,28,30,.6)', 'tb');
     /* la foschia prende il colore del cielo all'orizzonte, ora per ora */
     let r = 0, g = 0, b = 0, tot = 0;
@@ -136,8 +145,8 @@ export function creaScena(root: HTMLElement, mob: () => boolean): Scena {
     const q = (x: number) => Math.round(x / tot / 6) * 6; // a gradini: il colore cambia di rado e non si ridisegna a ogni fotogramma
     set(nebbia, 'background', `linear-gradient(rgba(${q(r)},${q(g)},${q(b)},0),rgba(${q(r)},${q(g)},${q(b)},.6) 42%,rgba(${q(r)},${q(g)},${q(b)},.22) 70%,rgba(${q(r)},${q(g)},${q(b)},0))`, 'nb');
     set(nebbia, 'opacity', (0.75 * (1 - notte * 0.6)).toFixed(3), 'ne');
-    set(colli, 'filter', `brightness(${(1 - notte * 0.75 - sera * 0.25).toFixed(2)})`, 'co');
-    op(lucciole, notte, 'lc');
+    set(colli, 'filter', `brightness(${(Math.round((1 - notte * 0.75 - sera * 0.25) * 20) / 20).toFixed(2)})`, 'co'); // a gradini: meno ridisegni
+    op(lucciole, notte, 'lc', notteVicina);
   }
   return { aggiorna, misura, hz: () => hz };
 }
