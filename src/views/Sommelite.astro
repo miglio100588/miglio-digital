@@ -13,21 +13,15 @@ const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Somm
       <ul class="punti">{S.punti.map((p: string) => <li>{p}</li>)}</ul>
       <p class="nota-autore">{S.nota}</p>
       <div class="cta"><a class="btn" href={LINK.sommelite} target="_blank" rel="noopener" data-track="project_click" data-p-project="sommelite">{S.cta} <span class="sr">{T.comune.nuovaScheda}</span></a></div></div>
-    <div class="vis-big vino" aria-hidden="true"><svg viewBox="0 0 300 180" focusable="false">
-      <path class="calice" d="M122 28 H178 C180 66 172 92 150 100 C128 92 120 66 122 28 Z M150 100 V146 M128 150 H172"/>
-      <path class="rosso" d="M124 56 H176 C174 78 166 92 150 97 C134 92 126 78 124 56 Z"/>
-      <path class="onda" d="M124 56 C137 51 163 61 176 56"/>
-    </svg></div>
+    <div class="vis-big" aria-hidden="true"><img src="/img/officina/sommelite-logo-400.webp" srcset="/img/officina/sommelite-logo-400.webp 400w, /img/officina/sommelite-logo-800.webp 800w" sizes="(max-width: 760px) 70vw, 360px" width="400" height="208" alt="" loading="eager" decoding="async"></div>
   </div>
 </Interna>
 <style>
-.vis-big{border-radius:22px;aspect-ratio:300/180;background:radial-gradient(circle at 50% 40%,#5a1a24,#2a0c12 70%);border:1px solid rgba(255,255,255,.2);overflow:hidden}
-.vis-big svg{width:100%;height:100%;display:block}
-.calice{fill:none;stroke:rgba(255,240,230,.85);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.rosso{fill:#9e1b32}.onda{fill:none;stroke:#d8475e;stroke-width:2}
+/* colori del sito SommElite: verde bosco #012B08 / #2A4828, menta #a8d8a8, carta #fbfaf6; logo bianco vero */
+.vis-big{border-radius:22px;aspect-ratio:300/180;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#2A4828,#012B08 62%,#01200a);border:1px solid rgba(168,216,168,.35);overflow:hidden}
+.vis-big img{width:62%;height:auto;display:block}
 .punti{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:60ch}
 .nota-autore{margin:18px 0 0;font-size:14px;color:rgba(246,236,220,.72)}
 .punti li{position:relative;padding-left:22px;color:var(--crema)}
-.punti li::before{content:'';position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#9e1b32;box-shadow:0 0 0 2px rgba(255,240,230,.5)}
-@media (prefers-reduced-motion:no-preference){.rosso,.onda{transform-origin:150px 76px;animation:ruota 5s ease-in-out infinite}}
-@keyframes ruota{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateX(2px)}}
+.punti li::before{content:'';position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#3f683c;box-shadow:0 0 0 2px #a8d8a8}
 </style>
