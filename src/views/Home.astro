@@ -21,6 +21,8 @@ const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'migl
 const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'epoi'] as const;
 ---
 <Base lang={lang} path="/" title={H.title} description={H.description} schema={[persona, sito]} bodyClass="home" footerWatermark>
+  <!-- la strada in primo piano è l'elemento più grande (LCP): la sua texture la mette lo script, quindi va annunciata subito -->
+  <link slot="head" rel="preload" as="image" href="/tex/ghiaia.webp" type="image/webp" fetchpriority="high">
 <a class="salta" href="#percorso" data-track="skip_link">{H.saltaPercorso}</a>
 <div id="mondo" aria-hidden="true"></div>
 <div id="velo" aria-hidden="true"></div>
