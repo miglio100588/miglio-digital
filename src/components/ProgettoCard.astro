@@ -214,7 +214,7 @@ if (POSTA) document.querySelectorAll<HTMLAnchorElement>('a[data-posta]').forEach
 .pz{flex:0 0 auto;width:clamp(440px,72vh,660px);width:clamp(440px,72svh,660px);border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:12px;container-type:inline-size}
 .pz .meta{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--mono);letter-spacing:.07em;color:var(--crema)}
 .pz .meta b{color:var(--acc);font-weight:600}
-.pz .pz-t{font:600 clamp(22px,7cqw,40px)/1.1 var(--serif);margin:0;color:#fff;text-transform:none;letter-spacing:-.02em}
+.pz .pz-t{font:600 clamp(20px,6.5cqw,40px)/1.1 var(--serif);margin:0;color:#fff;text-transform:none;letter-spacing:-.02em}
 .pz p{margin:0;color:var(--crema);font-size:15px}
 .pz .azioni,.pz .mini{margin-top:auto}
 /* riquadro 16:9 uguale per tutte: è la proporzione della copertina del gioco e del fotogramma, che così si vedono interi */
@@ -347,11 +347,9 @@ if (POSTA) document.querySelectorAll<HTMLAnchorElement>('a[data-posta]').forEach
   .pz:hover .v-pappa .libro{transform:rotate(-3deg) translateY(-4px)}
   .pz:hover .v-colora .pastello{transform:rotate(-4deg) translate(-6px,-4px)}
   .pz:hover .v-vino .menu{transform:rotate(0)}
-  .v-gp img{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:70% 70%}
-  .pz:hover .v-gp img{transform:scale(1.03)}
 }
 @media (max-width:760px){
-  .vis .scena{width:100%;height:auto}
+  .vis .scena{width:100%;height:auto}.v-colora .aperto{left:2%}.v-colora .pila{right:5%}
   .pz{width:auto}.pz .pz-t{font-size:clamp(28px,9cqw,40px)}.pz .vis{aspect-ratio:16/11}.pz .vis.v-gp{aspect-ratio:800/858}
   .v-tablet .tab.g{height:70%}.v-tablet .tab.p{height:60%}.v-tablet .muro{gap:2%}
   .v-tablet .tab{border-radius:10px}.v-tablet .tab::before{top:-12px}
