@@ -6,8 +6,8 @@ import { SITO } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), S = T.sideGigs;
-const ordine = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'epoi'] as const;
-const pagine = ['/officina/zio-oreste/e-ora-della-pappa/', '/officina/zio-oreste/libri-da-colorare/', '/officina/ideagrafica/', '/officina/sommelite/', '/officina/tablet-di-casa/', '/officina/alluvione-polesine-1951/', '/officina/hp-p1006-linux/'];
+const ordine = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'gpboara', 'epoi'] as const;
+const pagine = ['/officina/zio-oreste/e-ora-della-pappa/', '/officina/zio-oreste/libri-da-colorare/', '/officina/ideagrafica/', '/officina/sommelite/', '/officina/tablet-di-casa/', '/officina/alluvione-polesine-1951/', '/officina/#gp-boara-2027', '/officina/hp-p1006-linux/'];
 const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: (T.progetti as any)[id].titolo, url: SITO + percorso(lang, pagine[i]) })) };
 ---
 <Interna lang={lang} path="/officina/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>
@@ -27,6 +27,7 @@ quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('proj
 <style is:global>
 .griglia-pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .griglia-pz .pz,.griglia-pz .pz.xl{width:auto;height:auto;min-height:480px}
-.griglia-pz .pz:last-child:nth-child(odd){grid-column:1/-1}
-@media (max-width:760px){.griglia-pz{grid-template-columns:1fr}.griglia-pz .pz{min-height:0}.griglia-pz .vis{min-height:200px}}
+.griglia-pz .pz.poster{grid-column:1/-1;scroll-margin-top:90px}.griglia-pz .v-gp{flex:none;aspect-ratio:16/9}
+.griglia-pz .pz:last-child{grid-column:1/-1}
+@media (max-width:760px){.griglia-pz{grid-template-columns:1fr}.griglia-pz .pz{min-height:0}.griglia-pz .vis{min-height:200px}.griglia-pz .v-gp{aspect-ratio:800/858}}
 </style>

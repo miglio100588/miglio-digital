@@ -3,7 +3,8 @@
  *  Ogni .vis è una piccola natura morta vista dall'alto, con materiale vero: copertine e pagine dei libri,
  *  la scheda stampata di IdeaGrafica, il fotogramma del film. Tablet e SommElite sono oggetti in CSS con dati inventati. */
 import { t, percorso, type Lang } from '../lib/i18n';
-export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'epoi';
+import { telegramPrecompilato } from '../lib/site';
+export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'gpboara' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
 const { lang, id, titolo: H = 'h3' } = Astro.props;
 const P = (t(lang).progetti as any)[id];
@@ -16,8 +17,12 @@ const link: Record<IdProgetto, [string, string][]> = {
   sommelite: [[P.cta, '/officina/sommelite/']],
   tablet: [[P.cta, '/officina/tablet-di-casa/']],
   alluvione: [[P.cta, '/officina/alluvione-polesine-1951/']],
+  gpboara: [], // niente pagina e niente link al gioco: si entra su invito, con la richiesta via mail
   epoi: [],
 };
+/* richiesta d'accesso: la mail già scritta. L'indirizzo non sta qui né nell'HTML, lo mette lo script in fondo */
+const dove = /officina|side-gigs/.test(Astro.url.pathname) ? 'officina' : 'home';
+const posta = id === 'gpboara' ? { oggetto: P.mail.oggetto, testo: `${P.mail.testo}\n\n--\n${P.mail.rif}: gp-boara-2027/${dove}/${lang}` } : null;
 /* testi dentro le scene: alt delle immagini (letti dagli screen reader) e scritte decorative (aria-hidden).
    Tutti i valori del tablet sono inventati: nessun dato vero di casa. */
 const V = {
@@ -48,7 +53,7 @@ const V = {
 }[lang];
 const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], ['pioggia', '11°'], ['pioggia', '12°'], ['sole', '16°']];
 ---
-<article class:list={['pz glass', { xl }]} data-progetto={id}>
+<article class:list={['pz glass', { xl }, id === 'gpboara' && 'poster']} data-progetto={id} id={id === 'gpboara' ? 'gp-boara-2027' : undefined}>
   <div class="meta"><span>{P.num} · {P.tipo}</span><b>{P.marca}</b></div>
   <H class="pz-t">{P.titolo}</H>
   {id === 'pappa' && (
@@ -154,6 +159,15 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
       <span class="play" aria-hidden="true">▶</span><span class="dur" aria-hidden="true">13:41</span>
     </div>
   )}
+  {id === 'gpboara' && (
+    <div class="vis v-gp">
+      <picture>
+        <source media="(max-width:760px)" srcset="/img/officina/gp-alta-480.webp 480w, /img/officina/gp-alta-800.webp 800w" sizes="88vw" width="800" height="858">
+        <img src="/img/officina/gp-larga-820.webp" srcset="/img/officina/gp-larga-820.webp 820w, /img/officina/gp-larga-1240.webp 1240w, /img/officina/gp-larga-1640.webp 1640w" sizes={dove === 'home' ? '780px' : '(max-width:1200px) 92vw, 1100px'} width="1640" height="922" alt={P.alt} loading="lazy" decoding="async">
+      </picture>
+      <span class="coppa" aria-hidden="true">{P.coppa}</span>
+    </div>
+  )}
   {id === 'epoi' && (
     <div class="vis v-stampa" aria-hidden="true"><div class="scena">
       <div class="bocca"></div>
@@ -167,6 +181,11 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
         <li>{r.link ? <a href={r.link.startsWith('http') ? r.link : L(r.link)} data-project={r.progetto}><b>{r.nome}</b><span>{r.etichetta} →</span></a> : <><b>{r.nome}</b><span>{r.etichetta}</span></>}</li>
       ))}
     </ul>
+  ) : posta ? (
+    <div class="azioni">
+      <a class="vai glass" href={telegramPrecompilato(posta.testo)} data-posta={JSON.stringify(posta)} data-track="access_request" data-p-project="gp-boara-2027" data-p-channel="email" data-p-placement={dove} data-p-lang={lang}>{P.cta}</a>
+      <span class="invito">{P.invito}</span>
+    </div>
   ) : (
     <div class="azioni">{link[id].map(([testo, p]) => <a class="vai glass" href={L(p)} data-project={id === 'colorare' ? 'libri-da-colorare' : id}>{testo}</a>)}</div>
   )}
@@ -178,6 +197,17 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
   const io = new IntersectionObserver((voci) => voci.forEach((v) => v.target.classList.toggle('vivo', v.isIntersecting)));
   document.querySelectorAll('.v-film').forEach((el) => io.observe(el));
 }
+
+/* mail precompilata: l'indirizzo arriva dalla build (PUBLIC_POSTA, base64) e si compone solo quando qualcuno tocca il pulsante,
+   così non è in chiaro né nell'HTML né nel repo. Senza script resta il messaggio Telegram già scritto. */
+const POSTA = import.meta.env.PUBLIC_POSTA as string | undefined;
+if (POSTA) document.querySelectorAll<HTMLAnchorElement>('a[data-posta]').forEach((a) => {
+  const pronta = () => {
+    const { oggetto, testo } = JSON.parse(a.dataset.posta!);
+    a.href = `mailto:${atob(POSTA)}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, '\r\n'))}`;
+  };
+  ['pointerenter', 'pointerdown', 'focus', 'click'].forEach((e) => a.addEventListener(e, pronta, { once: true }));
+});
 </script>
 
 <style is:global>
@@ -294,7 +324,14 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
 @keyframes sfarfalla{0%{opacity:0}37%{opacity:.07}39%{opacity:0}71%{opacity:.04}}
 @keyframes graffio{0%{transform:translateX(63cqw);opacity:1}30%{transform:translateX(22cqw);opacity:.4}55%{transform:translateX(81cqw);opacity:0}80%{transform:translateX(47cqw);opacity:.8}}
 
-/* 07 · E poi: modulo continuo che esce dalla stampante */
+/* 07 · GP Boara 2027: la copertina del gioco, in una card più alta delle altre */
+.pz.poster{height:min(80vh,720px);height:min(80svh,720px)}
+.v-gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.vis.v-gp::after{background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(8,14,30,.38))}
+.v-gp .coppa{position:absolute;left:4%;bottom:5%;z-index:10;padding:6px 14px;transform:rotate(-3deg);border-radius:4px;background:#c8171e;color:#fff;font:600 clamp(15px,1.7vw,20px)/1.2 var(--cond);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.azioni .invito{align-self:center;color:var(--crema);font-size:14px}
+
+/* 08 · E poi: modulo continuo che esce dalla stampante */
 .v-stampa{background:linear-gradient(#2a2622,#1a1714)}
 .v-stampa .bocca{position:absolute;left:4%;right:4%;top:0;height:16%;border-radius:0 0 10px 10px;z-index:3;background:linear-gradient(#5b5853,#36342f 70%,#1c1b19);box-shadow:0 6px 10px rgba(0,0,0,.6)}
 .v-stampa .bocca::after{content:"";position:absolute;left:8%;right:8%;bottom:18%;height:3px;background:#0a0a0a;border-radius:2px}
@@ -310,6 +347,8 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
   .pz:hover .v-pappa .libro{transform:rotate(-3deg) translateY(-4px)}
   .pz:hover .v-colora .pastello{transform:rotate(-8deg) translate(-6px,-4px)}
   .pz:hover .v-vino .menu{transform:rotate(0)}
+  .v-gp img{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:70% 70%}
+  .pz:hover .v-gp img{transform:scale(1.03)}
 }
 @media (max-width:760px){
   .v-tablet .tab.g{height:70%}.v-tablet .tab.p{height:60%}.v-tablet .muro{gap:2%}

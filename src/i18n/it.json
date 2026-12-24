@@ -130,7 +130,7 @@
     ],
     "officinaK": "L’OFFICINA",
     "officinaTitolo": "Progetti AI, <em>piccoli</em> e grandi.",
-    "officinaTesto": "Libri, un film, app e pannelli costruiti la sera con l’AI. Tutti finiti in mano a persone vere.",
+    "officinaTesto": "Libri, un film, un videogioco, app e pannelli costruiti la sera con l’AI. Tutti finiti in mano a persone vere.",
     "tuttiProgetti": "Tutti i progetti →",
     "chiTitolo": "Parliamone, <em>davanti a un caffè.</em>",
     "chiTesto": "Da più di 13 anni lavoro nel digitale bancario, oggi come Product Owner: internet banking, open banking, Lean. Il mio mestiere è mettere d’accordo persone, tecnologia e business, dall’idea al rilascio. E prima di parlare di una cosa, la provo.",
@@ -194,8 +194,24 @@
       "testo": "Il film dei volontari di Protezione Civile per i 75 anni dalla rotta del Po: foto d’archivio, una voce e il montaggio fatto con l’AI.",
       "cta": "Guarda il film →"
     },
-    "epoi": {
+    "gpboara": {
       "num": "07",
+      "tipo": "VIDEOGIOCO",
+      "marca": "SU INVITO",
+      "titolo": "GP Boara 2027",
+      "coppa": "Coppa Spritz",
+      "testo": "Un gran premio di paese da giocare nel browser: argine dell’Adige, ponte e piazza di Boara Polesine ricostruiti in 3D dai video girati col telefono. Sedici auto, dalla Fiat 500 all’Ape, Gran Premio in tre manche e un tifo anni Settanta dietro le transenne. Costruito con l’AI, ancora in lavorazione ma si corre già.",
+      "alt": "Copertina di GP Boara 2027: il titolo in lettere cromate blu e rosse, il campanile di Boara Polesine nella foschia e un’utilitaria grigia anni Ottanta sull’argine bagnato, con un signore col cappello di paglia al volante",
+      "cta": "Chiedimi l’accesso →",
+      "invito": "Si apre una mail già scritta: ti rispondo io col link.",
+      "mail": {
+        "oggetto": "GP Boara 2027: vorrei provarlo",
+        "testo": "Ciao Alberto,\n\nho visto GP Boara 2027 su miglio.digital e vorrei provarlo. Mi mandi il link per entrare?\n\nMi chiamo: \nGiocherei da (computer o telefono): \nMi incuriosisce perché: \n\nGrazie!",
+        "rif": "Riferimento"
+      }
+    },
+    "epoi": {
+      "num": "08",
       "tipo": "WORK IN PROGRESS",
       "marca": "+",
       "titolo": "E poi…",
@@ -220,7 +236,7 @@
   },
   "sideGigs": {
     "title": "L’officina — progetti e side gigs AI di Alberto Migliorini",
-    "description": "Libri per bambini, un’app per allenatori, un pannello domestico e un film sull’alluvione del 1951: i progetti costruiti la sera con l’AI.",
+    "description": "Libri per bambini, un’app per allenatori, un pannello domestico, un film sull’alluvione del 1951 e un videogioco: i progetti costruiti la sera con l’AI.",
     "k": "SIDE GIGS",
     "titolo": "L’officina",
     "testo": "Quello che costruisco la sera, con l’AI e con le mani. Tutto è usato da persone vere: bambini, allenatori, volontari, la mia famiglia.",
@@ -520,7 +536,7 @@
     "title": "Privacy e cookie | miglio.digital",
     "description": "Cosa misura miglio.digital, con quali strumenti, quali cookie usa solo se li accetti e come cambiare idea in qualunque momento.",
     "titolo": "Privacy e cookie",
-    "aggiornata": "Aggiornata il 9 dicembre 2026.",
+    "aggiornata": "Aggiornata il 24 dicembre 2026.",
     "sezioni": [
       {
         "h": "Chi è il titolare",
@@ -528,7 +544,7 @@
       },
       {
         "h": "Cosa misuro",
-        "p": "Quante persone visitano le pagine, da quale pagina arrivano, su cosa cliccano (per esempio i contatti o i link verso Amazon) e fin dove scorrono il percorso della home. Non raccolgo nome, email o altri dati che ti identificano, e non ci sono moduli."
+        "p": "Quante persone visitano le pagine, da quale pagina arrivano, su cosa cliccano (per esempio i contatti o i link verso Amazon) e fin dove scorrono il percorso della home. Non raccolgo nome, email o altri dati che ti identificano, e non ci sono moduli. Se mi scrivi una mail, per esempio per provare un progetto su invito, uso il tuo indirizzo solo per risponderti."
       },
       {
         "h": "Con quali strumenti",

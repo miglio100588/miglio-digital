@@ -130,7 +130,7 @@
     ],
     "officinaK": "SIDE GIGS",
     "officinaTitolo": "AI projects, <em>small</em> and big.",
-    "officinaTesto": "Books, a film, apps and panels built in the evenings with AI. All of them in real people’s hands.",
+    "officinaTesto": "Books, a film, a video game, apps and panels built in the evenings with AI. All of them in real people’s hands.",
     "tuttiProgetti": "All projects →",
     "chiTitolo": "Let’s talk, <em>over a coffee.</em>",
     "chiTesto": "I’ve spent 13+ years in digital banking, now as a Product Owner: internet banking, open banking, Lean. My job is getting people, tech and business on the same page, from idea to release. And before I talk about something, I try it.",
@@ -194,8 +194,24 @@
       "testo": "The Civil Protection volunteers’ film for the 75th anniversary of the Po levee breach: archive photos, one voice, edited with AI.",
       "cta": "Watch the film →"
     },
-    "epoi": {
+    "gpboara": {
       "num": "07",
+      "tipo": "VIDEO GAME",
+      "marca": "BY INVITATION",
+      "titolo": "GP Boara 2027",
+      "coppa": "Spritz Cup",
+      "testo": "A village grand prix you play in the browser: the Adige levee, the bridge and the square of Boara Polesine, rebuilt in 3D from videos shot on a phone. Sixteen cars, from the Fiat 500 to the three-wheeled Ape, a three-heat Grand Prix and a Seventies crowd behind the barriers. Built with AI, still in the works but ready to race.",
+      "alt": "GP Boara 2027 cover: the title in blue and red chrome letters, the Boara Polesine bell tower in the mist and a grey Eighties hatchback on the wet levee, with a gentleman in a straw hat at the wheel",
+      "cta": "Ask me for access →",
+      "invito": "It opens a ready-written email: I’ll reply with the link.",
+      "mail": {
+        "oggetto": "GP Boara 2027: I’d like to try it",
+        "testo": "Hi Alberto,\n\nI saw GP Boara 2027 on miglio.digital and I’d like to try it. Could you send me the link?\n\nMy name: \nI’d play on (computer or phone): \nWhat caught my eye: \n\nThanks!",
+        "rif": "Reference"
+      }
+    },
+    "epoi": {
+      "num": "08",
       "tipo": "WORK IN PROGRESS",
       "marca": "+",
       "titolo": "And then…",
@@ -220,7 +236,7 @@
   },
   "sideGigs": {
     "title": "Side gigs — AI side projects by Alberto Migliorini",
-    "description": "Children’s books, an app for football coaches, a home panel and a film about the 1951 flood: projects built in the evenings with AI.",
+    "description": "Children’s books, an app for football coaches, a home panel, a film about the 1951 flood and a video game: projects built in the evenings with AI.",
     "k": "SIDE GIGS",
     "titolo": "Side gigs",
     "testo": "What I build in the evenings, with AI and with my hands. All of it used by real people: children, coaches, volunteers, my family.",
@@ -520,7 +536,7 @@
     "title": "Privacy and cookies | miglio.digital",
     "description": "What miglio.digital measures, with which tools, which cookies it sets only if you accept, and how to change your mind at any time.",
     "titolo": "Privacy and cookies",
-    "aggiornata": "Last updated 9 December 2026.",
+    "aggiornata": "Last updated 24 December 2026.",
     "sezioni": [
       {
         "h": "Who is responsible",
@@ -528,7 +544,7 @@
       },
       {
         "h": "What I measure",
-        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don’t collect names, emails or other data that identify you, and there are no forms."
+        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don’t collect names, emails or other data that identify you, and there are no forms. If you email me, for example to try an invitation-only project, I use your address only to reply."
       },
       {
         "h": "Which tools",

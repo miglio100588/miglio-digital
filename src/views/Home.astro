@@ -18,7 +18,7 @@ const persona = {
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Professional Scrum Product Owner I (PSPO I)', recognizedBy: { '@type': 'Organization', name: 'Scrum.org' } },
 };
 const sito = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'miglio.digital', url: SITO + '/', inLanguage: [lang], author: { '@id': SITO + '/#alberto' } };
-const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'epoi'] as const;
+const progetti = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'gpboara', 'epoi'] as const;
 ---
 <Base lang={lang} path="/" title={H.title} description={H.description} schema={[persona, sito]} bodyClass="home" footerWatermark>
   <!-- la strada in primo piano è l'elemento più grande (LCP): la sua texture la mette lo script, quindi va annunciata subito -->
@@ -298,7 +298,7 @@ body.home{background:radial-gradient(130% 70% at 50% 0%,#3a3d5a 0,#a98f9e 45%,#2
   .cart{width:min(calc(100vw - 32px),440px);padding:14px 18px}.cart .a{font-size:40px}.cart .t{font-size:15px}
   /* officina: colonna di card, scroll normale */
   .pin{height:auto;display:block;overflow:visible}.track{flex-direction:column;gap:18px;padding:0 12px;transform:none!important}
-  .pz,.pz.xl{width:auto;height:auto}.pz .vis{flex:none;aspect-ratio:16/11;min-height:0}.barra{display:none}
+  .pz,.pz.xl,.pz.poster{width:auto;height:auto}.pz .vis{flex:none;aspect-ratio:16/11;min-height:0}.pz .vis.v-gp{aspect-ratio:800/858}.barra{display:none}
   .off-intro{padding:12vh 12px 3vh}
   .hud{right:10px;bottom:10px;padding:8px 10px;gap:8px;opacity:0!important}.led{gap:3px;height:18px}.led i{width:6px;height:calc(8px + var(--k) * 10px)}.hud .v{font-size:20px}
   .hud.on{opacity:.9!important}
