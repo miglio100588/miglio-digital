@@ -269,7 +269,7 @@ quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('proj
 tr.addEventListener('focusin', (e) => {
   const card = e.target.closest('.pz'); if (!card) return;
   const st = ScrollTrigger.getAll().find((s) => s.trigger === $('pin') && s.pin); if (!st) return; // sul telefono le card sono in colonna: ci pensa il browser
-  /* lo spostamento orizzontale è 1:1 con lo scroll: si centra la card in base alla sua posizione reale (le card hanno larghezze diverse) */
+  /* lo spostamento orizzontale è 1:1 con lo scroll: si centra la card in base alla sua posizione reale */
   const dx = gsap.utils.clamp(0, dist(), card.offsetLeft - (innerWidth - card.offsetWidth) / 2);
   const y = st.start + dx;
   window.scrollTo({ top: y, behavior: 'instant' });
