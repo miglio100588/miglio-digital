@@ -197,18 +197,13 @@
     "gpboara": {
       "num": "07",
       "tipo": "VIDEOGIOCO",
-      "marca": "SU INVITO",
+      "marca": "ONLINE",
       "titolo": "GP Boara 2027",
       "coppa": "Coppa Spritz",
       "testo": "Un gran premio di paese da giocare nel browser: argine dell’Adige, ponte e piazza di Boara Polesine ricostruiti in 3D dai video girati col telefono. Sedici auto, dalla Fiat 500 all’Ape, Gran Premio in tre manche e un tifo anni Settanta dietro le transenne. Costruito con l’AI, ancora in lavorazione ma si corre già.",
       "alt": "Copertina di GP Boara 2027: il titolo in lettere cromate blu e rosse, il campanile di Boara Polesine nella foschia e un’utilitaria grigia anni Ottanta sull’argine bagnato, con un signore col cappello di paglia al volante",
-      "cta": "Chiedimi l’accesso →",
-      "invito": "Si apre una mail già scritta: ti rispondo io col link.",
-      "mail": {
-        "oggetto": "GP Boara 2027: vorrei provarlo",
-        "testo": "Ciao Alberto,\n\nho visto GP Boara 2027 su miglio.digital e vorrei provarlo. Mi mandi il link per entrare?\n\nMi chiamo: \nGiocherei da (computer o telefono): \nMi incuriosisce perché: \n\nGrazie!",
-        "rif": "Riferimento"
-      }
+      "cta": "Gioca ora →",
+      "invito": "Metti la tua mail, ti arriva un codice e sei in pista. Solo la prima volta."
     },
     "epoi": {
       "num": "08",
@@ -536,7 +531,7 @@
     "title": "Privacy e cookie | miglio.digital",
     "description": "Cosa misura miglio.digital, con quali strumenti, quali cookie usa solo se li accetti e come cambiare idea in qualunque momento.",
     "titolo": "Privacy e cookie",
-    "aggiornata": "Aggiornata il 24 dicembre 2026.",
+    "aggiornata": "Aggiornata il 25 dicembre 2026.",
     "sezioni": [
       {
         "h": "Chi è il titolare",
@@ -544,7 +539,7 @@
       },
       {
         "h": "Cosa misuro",
-        "p": "Quante persone visitano le pagine, da quale pagina arrivano, su cosa cliccano (per esempio i contatti o i link verso Amazon) e fin dove scorrono il percorso della home. Non raccolgo nome, email o altri dati che ti identificano, e non ci sono moduli. Se mi scrivi una mail, per esempio per provare un progetto su invito, uso il tuo indirizzo solo per risponderti."
+        "p": "Quante persone visitano le pagine, da quale pagina arrivano, su cosa cliccano (per esempio i contatti o i link verso Amazon) e fin dove scorrono il percorso della home. Non raccolgo nome, email o altri dati che ti identificano, e non ci sono moduli. Se mi scrivi una mail, uso il tuo indirizzo solo per risponderti."
       },
       {
         "h": "Con quali strumenti",
@@ -556,7 +551,7 @@
       },
       {
         "h": "Link esterni",
-        "p": "I link verso Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net e Protezione Civile aprono siti di altri, con le loro regole sulla privacy."
+        "p": "I link verso Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net e Protezione Civile aprono siti di altri, con le loro regole sulla privacy. <b>GP Boara 2027</b> è un mio gioco, su un sito a parte: per entrare chiede la mail, a cui Cloudflare manda un codice, e salva solo mail, nome, minuti giocati, gare e tempi. Li vedo solo io; per farli cancellare, scrivimi."
       },
       {
         "h": "Come cambiare idea",

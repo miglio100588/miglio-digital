@@ -197,18 +197,13 @@
     "gpboara": {
       "num": "07",
       "tipo": "VIDEO GAME",
-      "marca": "BY INVITATION",
+      "marca": "ONLINE",
       "titolo": "GP Boara 2027",
       "coppa": "Spritz Cup",
       "testo": "A village grand prix you play in the browser: the Adige levee, the bridge and the square of Boara Polesine, rebuilt in 3D from videos shot on a phone. Sixteen cars, from the Fiat 500 to the three-wheeled Ape, a three-heat Grand Prix and a Seventies crowd behind the barriers. Built with AI, still in the works but ready to race.",
       "alt": "GP Boara 2027 cover: the title in blue and red chrome letters, the Boara Polesine bell tower in the mist and a grey Eighties hatchback on the wet levee, with a gentleman in a straw hat at the wheel",
-      "cta": "Ask me for access →",
-      "invito": "It opens a ready-written email: I’ll reply with the link.",
-      "mail": {
-        "oggetto": "GP Boara 2027: I’d like to try it",
-        "testo": "Hi Alberto,\n\nI saw GP Boara 2027 on miglio.digital and I’d like to try it. Could you send me the link?\n\nMy name: \nI’d play on (computer or phone): \nWhat caught my eye: \n\nThanks!",
-        "rif": "Reference"
-      }
+      "cta": "Play now →",
+      "invito": "Enter your email, get a code and you’re on the track. First time only. The game is in Italian."
     },
     "epoi": {
       "num": "08",
@@ -536,7 +531,7 @@
     "title": "Privacy and cookies | miglio.digital",
     "description": "What miglio.digital measures, with which tools, which cookies it sets only if you accept, and how to change your mind at any time.",
     "titolo": "Privacy and cookies",
-    "aggiornata": "Last updated 24 December 2026.",
+    "aggiornata": "Last updated 25 December 2026.",
     "sezioni": [
       {
         "h": "Who is responsible",
@@ -544,7 +539,7 @@
       },
       {
         "h": "What I measure",
-        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don’t collect names, emails or other data that identify you, and there are no forms. If you email me, for example to try an invitation-only project, I use your address only to reply."
+        "p": "How many people visit the pages, where they come from, what they click (for example contacts or links to Amazon) and how far they scroll the journey on the home page. I don’t collect names, emails or other data that identify you, and there are no forms. If you email me, I use your address only to reply."
       },
       {
         "h": "Which tools",
@@ -556,7 +551,7 @@
       },
       {
         "h": "External links",
-        "p": "Links to Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net and Civil Protection open other people’s sites, with their own privacy rules."
+        "p": "Links to Amazon, Telegram, LinkedIn, GitHub, Ideacalcio.net and Civil Protection open other people’s sites, with their own privacy rules. <b>GP Boara 2027</b> is my own game, on a separate site: to let you in it asks for your email, where Cloudflare sends a code, and it stores only your email, name, minutes played, races and times. Only I can see them; to have them deleted, message me."
       },
       {
         "h": "Changing your mind",

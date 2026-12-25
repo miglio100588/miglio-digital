@@ -3,7 +3,7 @@
  *  Ogni .vis è una piccola natura morta vista dall'alto, con materiale vero: copertine e pagine dei libri,
  *  la scheda stampata di IdeaGrafica, il fotogramma del film. Tablet e SommElite sono oggetti in CSS con dati inventati. */
 import { t, percorso, type Lang } from '../lib/i18n';
-import { telegramPrecompilato } from '../lib/site';
+import { LINK } from '../lib/site';
 export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'gpboara' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
 const { lang, id, titolo: H = 'h3' } = Astro.props;
@@ -16,12 +16,11 @@ const link: Record<IdProgetto, [string, string][]> = {
   sommelite: [[P.cta, '/officina/sommelite/']],
   tablet: [[P.cta, '/officina/tablet-di-casa/']],
   alluvione: [[P.cta, '/officina/alluvione-polesine-1951/']],
-  gpboara: [], // niente pagina e niente link al gioco: si entra su invito, con la richiesta via mail
+  gpboara: [], // niente pagina interna: il pulsante apre il gioco, che chiede la mail e manda un codice
   epoi: [],
 };
-/* richiesta d'accesso: la mail già scritta. L'indirizzo non sta qui né nell'HTML, lo mette lo script in fondo */
+/* da dove parte chi apre il gioco, per Analytics */
 const dove = /officina|side-gigs/.test(Astro.url.pathname) ? 'officina' : 'home';
-const posta = id === 'gpboara' ? { oggetto: P.mail.oggetto, testo: `${P.mail.testo}\n\n--\n${P.mail.rif}: gp-boara-2027/${dove}/${lang}` } : null;
 /* testi dentro le scene: alt delle immagini (letti dagli screen reader) e scritte decorative (aria-hidden).
    Tutti i valori del tablet sono inventati: nessun dato vero di casa. */
 const V = {
@@ -180,9 +179,9 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
         <li>{r.link ? <a href={r.link.startsWith('http') ? r.link : L(r.link)} data-project={r.progetto}><b>{r.nome}</b><span>{r.etichetta} →</span></a> : <><b>{r.nome}</b><span>{r.etichetta}</span></>}</li>
       ))}
     </ul>
-  ) : posta ? (
+  ) : id === 'gpboara' ? (
     <div class="azioni">
-      <a class="vai glass" href={telegramPrecompilato(posta.testo)} data-posta={JSON.stringify(posta)} data-track="access_request" data-p-project="gp-boara-2027" data-p-channel="email" data-p-placement={dove} data-p-lang={lang}>{P.cta}</a>
+      <a class="vai glass" href={LINK.gpBoara} target="_blank" rel="noopener" data-track="project_click" data-p-project="gp-boara-2027" data-p-placement={dove} data-p-lang={lang}>{P.cta}<span class="sr"> {t(lang).comune.nuovaScheda}</span></a>
       <span class="invito">{P.invito}</span>
     </div>
   ) : (
@@ -196,17 +195,6 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
   const io = new IntersectionObserver((voci) => voci.forEach((v) => v.target.classList.toggle('vivo', v.isIntersecting)));
   document.querySelectorAll('.v-film').forEach((el) => io.observe(el));
 }
-
-/* mail precompilata: l'indirizzo arriva dalla build (PUBLIC_POSTA, base64) e si compone solo quando qualcuno tocca il pulsante,
-   così non è in chiaro né nell'HTML né nel repo. Senza script resta il messaggio Telegram già scritto. */
-const POSTA = import.meta.env.PUBLIC_POSTA as string | undefined;
-if (POSTA) document.querySelectorAll<HTMLAnchorElement>('a[data-posta]').forEach((a) => {
-  const pronta = () => {
-    const { oggetto, testo } = JSON.parse(a.dataset.posta!);
-    a.href = `mailto:${atob(POSTA)}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, '\r\n'))}`;
-  };
-  ['pointerenter', 'pointerdown', 'focus', 'click'].forEach((e) => a.addEventListener(e, pronta, { once: true }));
-});
 </script>
 
 <style is:global>

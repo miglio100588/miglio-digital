@@ -5,7 +5,6 @@
  *
  * Regole del listener:
  *  1. data-track="nome_evento" vince sempre; i parametri arrivano dagli attributi data-p-* (data-p-channel → channel).
- *     access_request {project, channel, placement, lang}: richiesta via mail di provare un progetto su invito
  *  2. Link ad Amazon → book_amazon_click {book, asin}
  *  3. Link a Telegram / WhatsApp / LinkedIn / GitHub del profilo → contact_click {channel, lang}
  *  4. Link con data-project → project_click {project, destination}

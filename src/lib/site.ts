@@ -4,6 +4,7 @@ export const GA_ID = 'G-FK4163ZK16';
 export const CF_BEACON = import.meta.env.PUBLIC_CF_BEACON ?? '';
 
 export const LINK = {
+  gpBoara: 'https://miglio100588.github.io/gp-boara-2027/',
   telegram: 'https://t.me/miglio100588',
   /** Formato ufficiale dei nomi utente WhatsApp (faq.whatsapp.com): wa.me/<nomeutente>, senza numero. */
   whatsapp: 'https://wa.me/miglio100588',
