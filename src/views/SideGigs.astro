@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang), S = T.sideGigs;
 const ordine = ['pappa', 'colorare', 'ideagrafica', 'sommelite', 'tablet', 'alluvione', 'gpboara', 'epoi'] as const;
-const pagine = ['/officina/zio-oreste/e-ora-della-pappa/', '/officina/zio-oreste/libri-da-colorare/', '/officina/ideagrafica/', '/officina/sommelite/', '/officina/tablet-di-casa/', '/officina/alluvione-polesine-1951/', '/officina/#gp-boara-2027', '/officina/hp-p1006-linux/'];
+const pagine = ['/officina/zio-oreste/e-ora-della-pappa/', '/officina/zio-oreste/libri-da-colorare/', '/officina/ideagrafica/', '/officina/sommelite/', '/officina/tablet-di-casa/', '/officina/alluvione-polesine-1951/', '/officina/gp-boara-polesine/', '/officina/hp-p1006-linux/'];
 const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: (T.progetti as any)[id].titolo, url: SITO + percorso(lang, pagine[i]) })) };
 ---
 <Interna lang={lang} path="/officina/" title={S.title} description={S.description} briciole={[[T.comune.sideGigs]]} schema={[lista]}>

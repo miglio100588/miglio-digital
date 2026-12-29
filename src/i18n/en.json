@@ -199,11 +199,11 @@
       "tipo": "VIDEO GAME",
       "marca": "ONLINE",
       "titolo": "GP Boara 2027",
-      "coppa": "Spritz Cup",
-      "testo": "A village grand prix you play in the browser: the Adige levee, the bridge and the square of Boara Polesine, rebuilt in 3D from videos shot on a phone. Sixteen cars, from the Fiat 500 to the three-wheeled Ape, a three-heat Grand Prix and a Seventies crowd behind the barriers. Built with AI, still in the works but ready to race.",
+      "coppa": "Coppa Spritzeto",
+      "testo": "The Boara Polesine Grand Prix, free to play in the browser: the Adige levee, the square and the village’s real streets, rebuilt in 3D from videos shot on a phone. Nineteen cars, from the Fiat 500 to the three-wheeled Ape, alone or online with friends.",
       "alt": "GP Boara 2027 cover: the title in blue and red chrome letters, the Boara Polesine bell tower in the mist and a grey Eighties hatchback on the wet levee, with a gentleman in a straw hat at the wheel",
-      "cta": "Play now →",
-      "invito": "Enter your email, get a code and you’re on the track. First time only. The game is in Italian."
+      "cta": "Discover the game →",
+      "gioca": "Play now"
     },
     "epoi": {
       "num": "08",
@@ -594,5 +594,111 @@
     ],
     "cta": "Discover SommElite at sommelite.it",
     "nota": "I designed the sommelite.it website together with them, and built it."
+  },
+  "gpboara": {
+    "title": "GP Boara, the Boara Polesine Grand Prix | miglio.digital",
+    "description": "GP Boara 2027 is the Boara Polesine Grand Prix: a free browser racing game on the village’s real streets, rebuilt in 3D. 19 cars, solo or online.",
+    "briciola": "GP Boara 2027",
+    "titolo": "GP Boara 2027",
+    "sotto": "The Boara Polesine Grand Prix",
+    "lead": "A free racing game you play in the browser, on the real streets of Boara Polesine, Italy: the Adige levee, the square, the San Zenone bell tower.",
+    "cta": "Play GP Boara",
+    "ctaNota": "Enter your email, get a code and you’re on the track. First time only. The game is in Italian.",
+    "giroTitolo": "The lap, street by street",
+    "giroTesto": "The first race is called Coppa Spritzeto: two laps of 1,384 metres, starting and finishing on the bank of the Adige. Roads, houses and grass come from videos shot in the village on a phone, in winter.",
+    "mappaAlt": "Map of the GP Boara 2027 circuit in Boara Polesine: from the Adige levee to the square, then Via Montebello, Via Curtatone, Via San Martino and back to the levee",
+    "fiume": "Adige",
+    "partenza": "Start",
+    "tratti": [
+      {
+        "id": "argine",
+        "via": "Via Lungo Adige",
+        "testo": "You start on top of the levee, river on your right and the village below. The straight begs for speed, then, facing the Adige bridge, comes the hairpin: cut across the grass and you pick up mud and lose grip. Now and then the coypus cross.",
+        "alt": "GP Boara 2027, the start on the Adige levee in Via Lungo Adige, Boara Polesine"
+      },
+      {
+        "id": "piazza",
+        "via": "Piazza Papa Giovanni Paolo II",
+        "testo": "Down from the levee and into the square, between barriers and fans, with the priest waiting on the steps of San Zenone. Mind the lady from the post office, who throws parcels at anyone passing too close.",
+        "alt": "GP Boara 2027, the square in Boara Polesine with the barriers and the fans’ stand"
+      },
+      {
+        "id": "montebello",
+        "via": "Via Montebello",
+        "testo": "The road narrows between houses and shops. Out of the doors come the pizza maker and the delicatessen man, who speaks in rhyme.",
+        "alt": "GP Boara 2027, houses and shops in Via Montebello, Boara Polesine"
+      },
+      {
+        "id": "curtatone",
+        "via": "Via Curtatone",
+        "testo": "Straw bales along the road and, if luck has it, the barefoot holy man flying past your bonnet.",
+        "alt": "GP Boara 2027, Via Curtatone in Boara Polesine"
+      },
+      {
+        "id": "sanmartino",
+        "via": "Via San Martino",
+        "testo": "Houses, hedges, then open country. At the last gate a lady runs to save her cat. From here you climb back up the levee to the finish line.",
+        "alt": "GP Boara 2027, Via San Martino in Boara Polesine"
+      }
+    ],
+    "personaggi": "The characters are made up. The streets are not.",
+    "autoTitolo": "Nineteen cars to pick in the garage",
+    "autoTesto": "Small runabouts, family saloons and a few dreams. Each has its own weight, drive and speed: in the three-wheeled Ape, you pray through the corners.",
+    "autoAlt": "The GP Boara 2027 garage with the fishmonger’s light blue Ape on the turntable and its spec sheet",
+    "modiTitolo": "Alone or with friends",
+    "modi": [
+      {
+        "nome": "Quick race",
+        "testo": "One heat against three cars. You choose how fast they are: easy, medium or hard."
+      },
+      {
+        "nome": "Grand Prix",
+        "testo": "Three heats. With friends you take turns, up to four drivers: lowest total time wins, last one buys the spritz."
+      },
+      {
+        "nome": "Online with friends",
+        "testo": "Up to four on the same road, each from home. Create a room and send the link."
+      },
+      {
+        "nome": "Free lap",
+        "testo": "No opponents: just you and Boara Polesine."
+      }
+    ],
+    "doveTitolo": "Boara Polesine, home of the Grand Prix",
+    "dove": [
+      "Boara Polesine is a village in the municipality of Rovigo, in Veneto, north-east Italy, on the right bank of the Adige. Across the river is Boara Pisani, already in the province of Padua. Until 1927 Boara Polesine was a municipality of its own.",
+      "The bell tower you see in the game belongs to San Zenone, the village church, opened in 1769. You can already see it from the levee, before dropping into the square."
+    ],
+    "cartelloAlt": "GP Boara 2027, the Boara Polesine road sign at the entrance to the village, below the Adige levee",
+    "doveFonte": "The history of Boara Polesine on Wikipedia (in Italian)",
+    "faqTitolo": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What is GP Boara?",
+        "a": "GP Boara 2027 is a racing video game set in Boara Polesine, a village near Rovigo, Italy. It is also called the Boara Polesine Grand Prix. Alberto Migliorini built it with the help of AI."
+      },
+      {
+        "q": "Is the Boara Polesine Grand Prix a real race?",
+        "a": "No, it only happens in the game. The streets, though, are the village’s real ones, rebuilt in 3D from videos."
+      },
+      {
+        "q": "What does it cost and what do I install?",
+        "a": "It’s free and there is nothing to install: it opens in the browser. You need an email address to receive the entry code."
+      },
+      {
+        "q": "Can I play on a phone?",
+        "a": "Yes, with on-screen buttons; it works best held sideways. On a computer use the arrow keys or WASD, or a gamepad."
+      },
+      {
+        "q": "How was the village rebuilt?",
+        "a": "From videos shot on a phone along the route, turned into a 3D scene you can drive through. The track layout draws on OpenStreetMap data."
+      },
+      {
+        "q": "Is the game finished?",
+        "a": "No, it’s still growing: fixes and new features keep arriving, and a longer circuit is in the works. But you can race now."
+      }
+    ],
+    "fineTitolo": "The grid is ready",
+    "altri": "More projects from the workshop"
   }
 }

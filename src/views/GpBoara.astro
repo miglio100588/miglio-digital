@@ -1,0 +1,184 @@
+---
+/** GP Boara 2027: presentazione del gioco. Il gioco vero sta su un altro sito ed è noindex: questa è la pagina che deve uscire
+ *  cercando «gp boara», «gp boara polesine», «gran premio di boara polesine», «boara polesine».
+ *  Mappa, metri e auto vengono dal codice del gioco (v1.38): se cambia il circuito o si aggiunge un'auto, aggiornare qui e in i18n. */
+import Interna from '../layouts/Interna.astro';
+import { t, percorso, type Lang } from '../lib/i18n';
+import { LINK, SITO } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang), G = T.gpboara;
+const path = '/officina/gp-boara-polesine/';
+const url = SITO + percorso(lang, path);
+/* il giro vero, dal traguardo: è il disegno che il gioco usa per il caricamento, girato di 180° così il fiume resta in alto (nord) */
+const giro = 'M230 690L249 694L268 698L287 702L306 705L326 705L346 704L365 700L384 699L403 694L422 687L440 681L458 674L476 666L495 659L513 653L531 645L550 639L568 632L586 624L604 617L622 609L640 602L658 595L677 588L695 581L713 575L731 567L750 561L768 553L786 547L805 540L823 534L842 528L861 522L879 516L898 512L917 506L936 500L955 496L970 486L957 474L937 474L918 476L898 477L879 478L859 480L840 481L820 483L801 485L781 486L762 490L743 493L723 496L704 498L684 499L665 501L646 504L626 507L607 511L588 514L570 508L559 493L558 473L557 454L555 434L545 418L531 406L523 388L517 370L511 351L507 332L502 313L498 293L496 274L495 254L494 235L495 215L496 196L497 176L498 157L498 137L498 118L491 103L473 98L456 90L440 79L423 70L405 63L387 55L369 48L350 43L331 37L312 33L292 30L275 30L258 33L240 34L223 42L213 59L200 74L186 88L171 100L157 113L142 125L130 140L117 154L104 169L93 185L83 202L75 220L67 238L59 256L50 273L44 292L39 310L35 330L32 349L30 368L30 388L33 407L38 426L46 444L55 461L65 478L74 495L83 513L91 531L99 549L106 567L114 584L122 601L135 617L147 631L158 647L168 664L184 675L203 682L221 688Z';
+/* dove comincia e finisce ogni via, in frazione di giro dal traguardo */
+const quote: Record<string, [number, number]> = { argine: [0, 0.426], piazza: [0.426, 0.481], montebello: [0.481, 0.605], curtatone: [0.605, 0.705], sanmartino: [0.705, 0.971] };
+const auto: [string, string][] = [
+  ['Aston Martin DB5', '1963-65'], ['Alfa Romeo 75', '1985-92'], ['Ape del Pesàro', '1978-82'], ['Autobianchi A112', '1979-82'], ['BMW 323i', '1978-82'],
+  ['Fiat 128 3P 1300', '1975-78'], ['Fiat 500 F', '1965-72'], ['Fiat 600', '2005-10'], ['Fiat Multipla', '1998-2004'], ['Fiat Panda 45', '1982-86'],
+  ['Golf II', '1988'], ['Lancia Beta Montecarlo', '1975-78'], ['Lancia Delta HF Integrale', '1991-94'], ['Mercedes W123', '1976-85'], ['NSU Prinz 4', '1961-73'],
+  ['Opel Corsa B', '1993-97'], ['Opel Kadett E', '1985-89'], ['Opel Signum', '2003-05'], ['Renault 4 GTL', '1978-86'],
+];
+const wiki = 'https://it.wikipedia.org/wiki/Boara_Polesine';
+const img = (id: string) => `/img/gp-boara/${id}`;
+const gioco = {
+  '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'], '@id': url + '#gioco',
+  name: 'GP Boara 2027',
+  alternateName: ['GP Boara', 'GP Boara Polesine', 'Gran Premio di Boara Polesine', 'Gran Premio Boara', 'Boara Polesine Grand Prix'],
+  description: G.description, url, sameAs: [LINK.gpBoara], image: SITO + '/og/gp-boara.jpg',
+  screenshot: G.tratti.map((x) => ({ '@type': 'ImageObject', contentUrl: SITO + img(x.id) + '-1280.webp', caption: x.alt })),
+  genre: lang === 'it' ? 'Corse' : 'Racing', applicationCategory: 'GameApplication', operatingSystem: 'Web', gamePlatform: 'Web browser',
+  playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'], numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4 },
+  inLanguage: 'it', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+  author: { '@type': 'Person', '@id': SITO + '/#alberto', name: 'Alberto Migliorini', url: SITO + '/' },
+  contentLocation: {
+    '@type': 'Place', name: 'Boara Polesine', sameAs: [wiki, 'https://www.wikidata.org/wiki/Q3641250'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Rovigo', addressRegion: 'Veneto', addressCountry: 'IT' },
+    geo: { '@type': 'GeoCoordinates', latitude: 45.106, longitude: 11.795 },
+  },
+};
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: G.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Interna lang={lang} path={path} title={G.title} description={G.description} og="/og/gp-boara.jpg"
+  briciole={[[T.comune.sideGigs, '/officina/'], [G.briciola]]} schema={[gioco, faq]}>
+  <div class="gpb">
+    <div class="hero-int gp-hero">
+      <div>
+        <h1>{G.titolo}<span>{G.sotto}</span></h1>
+        <p class="lead">{G.lead}</p>
+        <div class="cta"><a class="btn gp-btn" href={LINK.gpBoara} target="_blank" rel="noopener" data-track="project_click" data-p-project="gp-boara-2027" data-p-placement="pagina" data-p-lang={lang}>{G.cta}<span class="sr"> {T.comune.nuovaScheda}</span></a></div>
+        <p class="nota-piccola">{G.ctaNota}</p>
+      </div>
+      <picture class="copertina">
+        <source media="(max-width:760px)" srcset="/img/officina/gp-alta-480.webp 480w, /img/officina/gp-alta-800.webp 800w" sizes="92vw" width="800" height="858">
+        <img src="/img/officina/gp-larga-820.webp" srcset="/img/officina/gp-larga-820.webp 820w, /img/officina/gp-larga-1240.webp 1240w, /img/officina/gp-larga-1640.webp 1640w" sizes="(max-width:1100px) 56vw, 600px" width="1640" height="922" alt={T.progetti.gpboara.alt} fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+
+    <section aria-labelledby="gp-giro">
+      <h2 id="gp-giro">{G.giroTitolo}</h2>
+      <p class="testo">{G.giroTesto}</p>
+      <div class="giro">
+        <div class="mappa">
+          <svg viewBox="0 -100 1016 865" role="img" aria-label={G.mappaAlt}>
+            <path class="acqua" id="gp-fiume" d="M-20 70C160 60 380 -44 640 -52S920 -44 1040 0" />
+            <text class="nome-fiume" dy="11"><textPath href="#gp-fiume" startOffset="30%">{G.fiume}</textPath></text>
+            <g transform="rotate(180 508 362.5)">
+              <path class="orlo" d={giro} /><path class="cordolo" d={giro} /><path class="asfalto" d={giro} />
+              <path class="acceso" id="gp-tratto" d={giro} pathLength="1" />
+              <g id="gp-auto" transform="translate(230 690)"><circle r="25" /><circle class="cuore" r="11" /></g>
+            </g>
+          </svg>
+        </div>
+        <ol class="tratti">
+          {G.tratti.map((x) => (
+            <li data-da={quote[x.id][0]} data-a={quote[x.id][1]}>
+              <h3 class="targa-via">{x.via}</h3>
+              <img src={img(x.id) + '-800.webp'} srcset={`${img(x.id)}-800.webp 800w, ${img(x.id)}-1280.webp 1280w`} sizes="(max-width:760px) 92vw, 600px" width="1280" height="720" alt={x.alt} loading="lazy" decoding="async">
+              <p>{x.testo}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="chiosa">{G.personaggi}</p>
+    </section>
+
+    <section aria-labelledby="gp-modi">
+      <h2 id="gp-modi">{G.modiTitolo}</h2>
+      <dl class="modi">{G.modi.map((m) => <div><dt>{m.nome}</dt><dd>{m.testo}</dd></div>)}</dl>
+    </section>
+
+    <section aria-labelledby="gp-auto-t">
+      <h2 id="gp-auto-t">{G.autoTitolo}</h2>
+      <p class="testo">{G.autoTesto}</p>
+      <img class="garage" src={img('garage') + '-800.webp'} srcset={`${img('garage')}-800.webp 800w, ${img('garage')}-1280.webp 1280w`} sizes="(max-width:1072px) 92vw, 1040px" width="1280" height="720" alt={G.autoAlt} loading="lazy" decoding="async">
+      <ul class="auto">{auto.map(([n, a]) => <li><b>{n}</b> <span>{a}</span></li>)}</ul>
+    </section>
+
+    <section aria-labelledby="gp-dove">
+      <h2 id="gp-dove">{G.doveTitolo}</h2>
+      <div class="paese">
+        <div>
+          {G.dove.map((p) => <p class="testo">{p}</p>)}
+          <p class="testo"><a href={wiki} target="_blank" rel="noopener">{G.doveFonte}<span class="sr"> {T.comune.nuovaScheda}</span></a></p>
+        </div>
+        <img src={img('cartello') + '-800.webp'} srcset={`${img('cartello')}-800.webp 800w, ${img('cartello')}-1280.webp 1280w`} sizes="(max-width:760px) 92vw, 540px" width="1280" height="720" alt={G.cartelloAlt} loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="gp-faq">
+      <h2 id="gp-faq">{G.faqTitolo}</h2>
+      {G.faq.map((f) => <details class="glass"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+
+    <section class="fine">
+      <h2>{G.fineTitolo}</h2>
+      <div class="cta"><a class="btn gp-btn" href={LINK.gpBoara} target="_blank" rel="noopener" data-track="project_click" data-p-project="gp-boara-2027" data-p-placement="pagina_fine" data-p-lang={lang}>{G.cta}<span class="sr"> {T.comune.nuovaScheda}</span></a>
+        <a class="btn sec" href={percorso(lang, '/officina/')}>{G.altri}</a></div>
+    </section>
+  </div>
+</Interna>
+<script>
+/* la macchinina sulla mappa segue la via che si sta leggendo: si muove solo con lo scorrimento */
+const tratto = document.getElementById('gp-tratto') as unknown as SVGPathElement;
+const auto = document.getElementById('gp-auto')!;
+const passi = [...document.querySelectorAll<HTMLElement>('.tratti li')];
+const lungo = tratto.getTotalLength();
+let attesa = 0;
+function segui() {
+  attesa = 0;
+  const y = innerHeight * 0.5;
+  let i = passi.findIndex((p) => p.getBoundingClientRect().bottom > y);
+  if (i < 0) i = passi.length - 1;
+  const r = passi[i].getBoundingClientRect(), da = +passi[i].dataset.da!, a = +passi[i].dataset.a!;
+  const q = da + (a - da) * Math.min(1, Math.max(0, (y - r.top) / r.height));
+  const p = tratto.getPointAtLength(q * lungo);
+  auto.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  tratto.style.strokeDasharray = `0 ${da} ${a - da} 1`;
+}
+const chiedi = () => { attesa ||= requestAnimationFrame(segui); };
+addEventListener('scroll', chiedi, { passive: true });
+addEventListener('resize', chiedi);
+segui();
+</script>
+<style is:global>
+/* fondo: la foschia d'inverno sull'Adige, coi blu e rossi della copertina */
+body.interna:has(.gpb){background:linear-gradient(180deg,#4d5a6e 0,#26334a 420px,#121c33 1100px,#0b1428 100%)}
+</style>
+<style>
+.gpb{--rosso:#c8171e;--blu:#1746b8;--faro:#ffe9b0}
+.gp-hero{grid-template-columns:.82fr 1.18fr;gap:36px}
+.gp-hero h1{font-size:clamp(42px,5.4vw,64px)}
+.gp-hero h1 span{font-weight:600;font-size:.46em;line-height:1.1;letter-spacing:-.01em;margin-top:14px;color:var(--faro)}
+.copertina img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 24px 50px rgba(4,9,22,.5)}
+.gp-btn{background:var(--rosso);color:#fff}.gp-btn:hover{background:#a81118}
+.testo{max-width:64ch;margin:0 0 14px}
+.giro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start;margin-top:32px}
+.mappa{position:sticky;top:calc(50vh - 190px)}
+.mappa svg{display:block;width:100%;height:auto;overflow:visible}
+.mappa path{fill:none;stroke-linejoin:round}
+.acqua{stroke:#7d93ad;stroke-width:46;opacity:.5}
+.nome-fiume{font:600 34px var(--cond);fill:#fff}
+.orlo{stroke:#f6ecd5;stroke-width:46}.cordolo{stroke:var(--rosso);stroke-width:36}
+.asfalto{stroke:#1c2a4a;stroke-width:22}.acceso{stroke:var(--faro);stroke-width:22;stroke-dasharray:0 0 .426 1}
+#gp-auto circle{fill:#fff;stroke:#0b1428;stroke-width:6}#gp-auto .cuore{fill:var(--rosso);stroke:none}
+.tratti{list-style:none;margin:0;padding:0;display:grid;gap:56px}
+.tratti img{display:block;width:100%;height:auto;border-radius:10px}
+.tratti p{margin:14px 0 0;max-width:58ch}
+/* la targa della via, bianca col bordo blu come quelle in paese e nel gioco */
+.targa-via{display:inline-block;margin:0 0 14px;padding:7px 16px 8px;background:#f7f8f6;color:#14285e;border-radius:4px;box-shadow:inset 0 0 0 2px #f7f8f6,inset 0 0 0 4px var(--blu),0 5px 12px rgba(4,9,22,.4);font:700 clamp(18px,2.2vw,23px)/1.2 var(--cond)}
+.chiosa{margin:40px 0 0;font:600 clamp(24px,3vw,32px)/1.15 var(--cond);letter-spacing:-.02em}
+.modi{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin:0}
+.modi dt{font:700 23px/1.2 var(--cond);color:var(--faro)}.modi dd{margin:4px 0 0;max-width:46ch}
+.garage{display:block;width:100%;height:auto;border-radius:10px;margin:22px 0 24px}
+.auto{list-style:none;margin:0;padding:0;columns:3;column-gap:40px}
+.auto li{break-inside:avoid;padding:5px 0}.auto span{color:#c9d3e2;font-size:15px;white-space:nowrap}
+.paese{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}.paese img{display:block;width:100%;height:auto;border-radius:10px}
+.faq details p{margin:10px 0 0;max-width:68ch}
+@media (max-width:760px){
+  .gp-hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:16px}
+  .giro{grid-template-columns:minmax(0,1fr);gap:28px}.mappa{position:static;max-width:420px}
+  .modi,.paese{grid-template-columns:minmax(0,1fr)}.auto{columns:1}
+}
+</style>

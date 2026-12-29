@@ -12,6 +12,9 @@
 /en/home              /en/               301
 /libri                /officina/zio-oreste/   301
 /books                /en/side-gigs/zio-oreste/   301
+/gp-boara             /officina/gp-boara-polesine/   301
+/gp-boara-2027        /officina/gp-boara-polesine/   301
+/gp-boara-polesine    /officina/gp-boara-polesine/   301
 # Sezione: IT /officina/ (come il menu), EN /en/side-gigs/. Vecchi /side-gigs/ (IT) e /en/workshop/ → nuovi
 /side-gigs            /officina/               301
 /side-gigs/*          /officina/:splat         301

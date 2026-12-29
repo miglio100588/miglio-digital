@@ -1,0 +1,27 @@
+# miglio.digital
+
+> Sito personale di Alberto Migliorini, Product Owner di Rovigo. Raccoglie i progetti che costruisce con l'AI: libri per bambini, app, video e un gioco. In italiano e in inglese.
+
+## GP Boara 2027, il Gran Premio di Boara Polesine
+
+GP Boara 2027 (anche "GP Boara", "GP Boara Polesine", "Gran Premio di Boara Polesine") è un videogioco di corse gratuito per browser, ambientato a Boara Polesine, frazione di Rovigo sulla riva destra dell'Adige. Non è una gara reale: si corre solo nel gioco, sulle vie vere del paese ricostruite in 3D da video.
+
+- Circuito: Coppa Spritzeto, due giri da 1.384 metri. Via Lungo Adige, Piazza Papa Giovanni Paolo II, Via Montebello, Via Curtatone, Via San Martino.
+- Auto: 19, dalla Fiat 500 F all'Ape.
+- Modalità: gara veloce, Gran Premio in tre manche, in rete fino a quattro amici, giro libero.
+- Dove si gioca: computer e telefono, senza installare niente. Per entrare serve una mail, a cui arriva un codice.
+- Autore: Alberto Migliorini, con l'aiuto dell'AI.
+- [Presentazione del gioco](https://miglio.digital/officina/gp-boara-polesine/)
+- [Presentation in English](https://miglio.digital/en/side-gigs/gp-boara-polesine/)
+- [Gioca](https://miglio100588.github.io/gp-boara-2027/)
+
+## Altri progetti
+
+- [L'officina](https://miglio.digital/officina/): tutti i progetti
+- [È ora della pappa!](https://miglio.digital/officina/zio-oreste/e-ora-della-pappa/): libro bilingue di filastrocche sul cibo, firmato Zio Oreste
+- [Detective delle Tracce](https://miglio.digital/officina/zio-oreste/libri-da-colorare/): libri da colorare per i 2-5 anni
+- [IdeaGrafica](https://miglio.digital/officina/ideagrafica/): disegno di esercizi per allenatori di calcio
+- [SommElite](https://miglio.digital/officina/sommelite/): formazione per lo staff di sala dei ristoranti
+- [I tablet di casa](https://miglio.digital/officina/tablet-di-casa/): vecchi tablet diventati pannelli domestici
+- [L'alluvione del Polesine, 1951](https://miglio.digital/officina/alluvione-polesine-1951/): film per i 75 anni dalla rotta del Po
+- [HP P1006 su Linux](https://miglio.digital/officina/hp-p1006-linux/): far stampare una HP LaserJet P1006 su Linux
