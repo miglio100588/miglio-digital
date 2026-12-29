@@ -200,10 +200,9 @@
       "marca": "ONLINE",
       "titolo": "GP Boara 2027",
       "coppa": "Coppa Spritzeto",
-      "testo": "Il Gran Premio di Boara Polesine, da giocare gratis nel browser: l’argine dell’Adige, la piazza e le vie vere del paese, ricostruiti in 3D dai video girati col telefono. Diciannove auto, dalla Fiat 500 all’Ape, da soli o in rete con gli amici.",
+      "testo": "Il Gran Premio di Boara Polesine: si corre in paese, tra l’argine dell’Adige e la piazza. Un gioco in continua evoluzione, tutto da scoprire.",
       "alt": "Copertina di GP Boara 2027: il titolo in lettere cromate blu e rosse, il campanile di Boara Polesine nella foschia e un’utilitaria grigia anni Ottanta sull’argine bagnato, con un signore col cappello di paglia al volante",
-      "cta": "Scopri il gioco →",
-      "gioca": "Gioca subito"
+      "cta": "Scopri il gioco →"
     },
     "epoi": {
       "num": "08",
@@ -597,108 +596,13 @@
   },
   "gpboara": {
     "title": "GP Boara, il Gran Premio di Boara Polesine | miglio.digital",
-    "description": "GP Boara 2027 è il Gran Premio di Boara Polesine: un gioco di corse gratis nel browser, sulle vie vere del paese ricostruite in 3D. 19 auto, anche online.",
+    "description": "GP Boara 2027 è il Gran Premio di Boara Polesine: un gioco di corse gratis, nel browser, tra l’argine dell’Adige e la piazza. In continua evoluzione.",
     "briciola": "GP Boara 2027",
     "titolo": "GP Boara 2027",
     "sotto": "Il Gran Premio di Boara Polesine",
-    "lead": "Un gioco di corse che si gioca nel browser, gratis, sulle strade vere di Boara Polesine: l’argine dell’Adige, la piazza, il campanile di San Zenone.",
-    "cta": "Gioca a GP Boara",
-    "ctaNota": "Metti la tua mail, ti arriva un codice e sei in pista. Solo la prima volta.",
-    "giroTitolo": "Il giro, via per via",
-    "giroTesto": "La prima gara si chiama Coppa Spritzeto: due giri da 1.384 metri, con partenza e arrivo in riva all’Adige. Strade, case ed erba vengono dai video girati in paese col telefono, d’inverno.",
-    "mappaAlt": "Mappa del circuito di GP Boara 2027 a Boara Polesine: dall’argine dell’Adige alla piazza, poi Via Montebello, Via Curtatone, Via San Martino e di nuovo l’argine",
-    "fiume": "Adige",
-    "partenza": "Via",
-    "tratti": [
-      {
-        "id": "argine",
-        "via": "Via Lungo Adige",
-        "testo": "Si parte in cima all’argine, col fiume a destra e il paese sotto. Il dritto invita a dare gas, poi, davanti al ponte sull’Adige, arriva il tornantino: chi taglia sull’erba si infanga e perde presa. Ogni tanto passano le nutrie.",
-        "alt": "GP Boara 2027, partenza sull’argine dell’Adige in Via Lungo Adige, a Boara Polesine"
-      },
-      {
-        "id": "piazza",
-        "via": "Piazza Papa Giovanni Paolo II",
-        "testo": "Giù dall’argine si entra in piazza, tra le transenne e i tifosi, col prete che aspetta sugli scalini di San Zenone. Occhio alla signora delle poste, che tira pacchi a chi le passa troppo vicino.",
-        "alt": "GP Boara 2027, la piazza di Boara Polesine con le transenne e la tribuna dei tifosi"
-      },
-      {
-        "id": "montebello",
-        "via": "Via Montebello",
-        "testo": "La strada si stringe tra le case e le botteghe. Dalle porte escono il pizzaiolo e il salumiere, che parla in rima.",
-        "alt": "GP Boara 2027, le case e le botteghe di Via Montebello a Boara Polesine"
-      },
-      {
-        "id": "curtatone",
-        "via": "Via Curtatone",
-        "testo": "Balle di paglia a bordo strada e, se la sorte vuole, il santone scalzo che vola davanti al cofano.",
-        "alt": "GP Boara 2027, Via Curtatone a Boara Polesine"
-      },
-      {
-        "id": "sanmartino",
-        "via": "Via San Martino",
-        "testo": "Case, siepi, poi la campagna. All’ultimo cancello una signora corre a salvare il gatto. Da qui si risale sull’argine, verso il traguardo.",
-        "alt": "GP Boara 2027, Via San Martino a Boara Polesine"
-      }
-    ],
-    "personaggi": "I personaggi sono inventati. Le vie no.",
-    "autoTitolo": "Diciannove auto da scegliere in garage",
-    "autoTesto": "Utilitarie, berline di famiglia e qualche sogno. Ognuna ha il suo peso, la sua trazione e la sua velocità: con l’Ape in curva si prega.",
-    "autoAlt": "Il garage di GP Boara 2027 con l’Ape azzurra del pescivendolo sulla pedana e la sua scheda d’officina",
-    "modiTitolo": "Da soli o con gli amici",
-    "modi": [
-      {
-        "nome": "Gara veloce",
-        "testo": "Una manche contro tre auto. Scegli tu quanto vanno forte: facile, medio o difficile."
-      },
-      {
-        "nome": "Gran Premio",
-        "testo": "Tre manche. In compagnia si corre a turni, fino a quattro piloti: vince la somma dei tempi, l’ultimo offre lo spritz."
-      },
-      {
-        "nome": "In rete con gli amici",
-        "testo": "Fino a quattro sulla stessa strada, ognuno da casa sua. Crei la stanza e mandi il link."
-      },
-      {
-        "nome": "Giro libero",
-        "testo": "Nessun avversario: solo tu e Boara Polesine."
-      }
-    ],
-    "doveTitolo": "Boara Polesine, il paese del Gran Premio",
-    "dove": [
-      "Boara Polesine è una frazione di Rovigo, in Veneto, sulla riva destra dell’Adige. Di là dal fiume c’è Boara Pisani, che è già provincia di Padova. Fino al 1927 Boara Polesine è stata un comune a sé.",
-      "Il campanile che si vede nel gioco è quello di San Zenone, la chiesa del paese, inaugurata nel 1769. Si vede già dall’argine, prima di scendere in piazza."
-    ],
-    "cartelloAlt": "GP Boara 2027, il cartello di Boara Polesine all’ingresso del paese, sotto l’argine dell’Adige",
-    "doveFonte": "La storia di Boara Polesine su Wikipedia",
-    "faqTitolo": "Domande frequenti",
-    "faq": [
-      {
-        "q": "Che cos’è GP Boara?",
-        "a": "GP Boara 2027 è un videogioco di corse ambientato a Boara Polesine, frazione di Rovigo. Lo chiamiamo anche Gran Premio di Boara Polesine. L’ha costruito Alberto Migliorini con l’aiuto dell’AI."
-      },
-      {
-        "q": "Il Gran Premio di Boara Polesine è una gara vera?",
-        "a": "No, si corre solo nel gioco. Le strade però sono quelle vere del paese, ricostruite in 3D dai video."
-      },
-      {
-        "q": "Quanto costa e cosa devo installare?",
-        "a": "È gratis e non si installa niente: si apre nel browser. Serve una mail, a cui arriva il codice per entrare."
-      },
-      {
-        "q": "Si gioca anche dal telefono?",
-        "a": "Sì, coi tasti sullo schermo; meglio tenerlo in orizzontale. Al computer si usano le frecce o WASD, oppure un gamepad."
-      },
-      {
-        "q": "Come è stato ricostruito il paese?",
-        "a": "Dai video girati col telefono lungo il percorso, trasformati in una scena 3D che si può attraversare. Il tracciato si appoggia ai dati di OpenStreetMap."
-      },
-      {
-        "q": "Il gioco è finito?",
-        "a": "No, cresce ancora: arrivano correzioni e novità, e un circuito più lungo è in preparazione. Ma si corre già."
-      }
-    ],
-    "fineTitolo": "La griglia è pronta",
-    "altri": "Gli altri progetti dell’officina"
+    "lead": "Si corre in paese, tra l’argine dell’Adige e la piazza. Il resto lo scopri in pista.",
+    "evoluzione": "Il gioco è in continua evoluzione: torna a trovarlo, qualcosa sarà cambiato.",
+    "cta": "Entra in pista",
+    "ctaNota": "Gratis, nel browser. La prima volta serve la tua mail per ricevere il codice."
   }
 }

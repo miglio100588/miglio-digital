@@ -4,13 +4,8 @@
 
 ## GP Boara 2027, il Gran Premio di Boara Polesine
 
-GP Boara 2027 (anche "GP Boara", "GP Boara Polesine", "Gran Premio di Boara Polesine") è un videogioco di corse gratuito per browser, ambientato a Boara Polesine, frazione di Rovigo sulla riva destra dell'Adige. Non è una gara reale: si corre solo nel gioco, sulle vie vere del paese ricostruite in 3D da video.
+GP Boara 2027 (anche "GP Boara", "GP Boara Polesine", "Gran Premio di Boara Polesine") è un videogioco di corse gratuito per browser, ambientato a Boara Polesine, frazione di Rovigo, tra l'argine dell'Adige e la piazza. Non è una gara reale. È in continua evoluzione. Autore: Alberto Migliorini.
 
-- Circuito: Coppa Spritzeto, due giri da 1.384 metri. Via Lungo Adige, Piazza Papa Giovanni Paolo II, Via Montebello, Via Curtatone, Via San Martino.
-- Auto: 19, dalla Fiat 500 F all'Ape.
-- Modalità: gara veloce, Gran Premio in tre manche, in rete fino a quattro amici, giro libero.
-- Dove si gioca: computer e telefono, senza installare niente. Per entrare serve una mail, a cui arriva un codice.
-- Autore: Alberto Migliorini, con l'aiuto dell'AI.
 - [Presentazione del gioco](https://miglio.digital/officina/gp-boara-polesine/)
 - [Presentation in English](https://miglio.digital/en/side-gigs/gp-boara-polesine/)
 - [Gioca](https://miglio100588.github.io/gp-boara-2027/)

@@ -3,7 +3,6 @@
  *  Ogni .vis è una piccola natura morta vista dall'alto, con materiale vero: copertine e pagine dei libri,
  *  la scheda stampata di IdeaGrafica, il fotogramma del film. Tablet e SommElite sono oggetti in CSS con dati inventati. */
 import { t, percorso, type Lang } from '../lib/i18n';
-import { LINK } from '../lib/site';
 export type IdProgetto = 'pappa' | 'colorare' | 'ideagrafica' | 'sommelite' | 'tablet' | 'alluvione' | 'gpboara' | 'epoi';
 interface Props { lang: Lang; id: IdProgetto; titolo?: 'h2' | 'h3' }
 const { lang, id, titolo: H = 'h3' } = Astro.props;
@@ -19,8 +18,6 @@ const link: Record<IdProgetto, [string, string][]> = {
   gpboara: [[P.cta, '/officina/gp-boara-polesine/']],
   epoi: [],
 };
-/* da dove parte chi apre il gioco, per Analytics */
-const dove = /officina|side-gigs/.test(Astro.url.pathname) ? 'officina' : 'home';
 /* testi dentro le scene: alt delle immagini (letti dagli screen reader) e scritte decorative (aria-hidden).
    Tutti i valori del tablet sono inventati: nessun dato vero di casa. */
 const V = {
@@ -182,7 +179,6 @@ const meteo: [string, string][] = [['nebbia', '13°'], ['sole-nuvola', '15°'], 
   ) : id === 'gpboara' ? (
     <div class="azioni">
       <a class="vai glass" href={L(link.gpboara[0][1])} data-project="gp-boara-2027">{P.cta}</a>
-      <a class="gioca" href={LINK.gpBoara} target="_blank" rel="noopener" data-track="project_click" data-p-project="gp-boara-2027" data-p-placement={dove} data-p-lang={lang}>{P.gioca}<span class="sr"> {t(lang).comune.nuovaScheda}</span></a>
     </div>
   ) : (
     <div class="azioni">{link[id].map(([testo, p]) => <a class="vai glass" href={L(p)} data-project={id === 'colorare' ? 'libri-da-colorare' : id}>{testo}</a>)}</div>
@@ -317,8 +313,6 @@ if (matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').m
 .v-gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vis.v-gp::after{background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(8,14,30,.38))}
 .v-gp .coppa{position:absolute;left:4%;bottom:5%;z-index:10;padding:6px 14px;transform:rotate(-3deg);border-radius:4px;background:#c8171e;color:#fff;font:600 clamp(15px,1.7vw,20px)/1.2 var(--cond);box-shadow:0 6px 14px rgba(0,0,0,.45)}
-.azioni .gioca{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--crema);font:600 16px var(--cond);text-underline-offset:3px}
-.azioni .gioca:hover{color:#fff}
 
 /* 08 · E poi: modulo continuo che esce dalla stampante */
 .v-stampa{background:linear-gradient(#2a2622,#1a1714)}
