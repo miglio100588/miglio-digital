@@ -1,19 +1,16 @@
 // @ts-nocheck — porting fedele del mockup v6.3 (motore canvas + cruscotto + officina).
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track, quandoVisibile } from '../lib/track';
 import { animaCampi } from './campo';
 import { creaScena } from './scena';
 import { scatto, tic, sblocca, motoreAereo, musica, fermaMusica, cartello as tinCartello, suonoAttivo, impostaSuono } from './suono';
 
-gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true }); // la barra degli indirizzi del telefono non deve ricalcolare tutto
 const $ = (id) => document.getElementById(id);
 const D = JSON.parse($('dati-home').textContent);
 const lang = D.lang;
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const [dA, dB, key, lcd, hud, hudTk, hudV, mondo, percorso, cartelli, pTit, trackEl, barra, pausa] =
-  ['dA', 'dB', 'key', 'lcd', 'hud', 'hudTk', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'track', 'barra', 'pausa'].map($);
+const [dA, dB, key, lcd, hud, hudTk, hudV, mondo, percorso, cartelli, pTit, pausa] =
+  ['dA', 'dB', 'key', 'lcd', 'hud', 'hudTk', 'hudV', 'mondo', 'percorso', 'cartelli', 'pTit', 'pausa'].map($);
 
 /* ================= quadro: lancette con ghiera cromata ================= */
 function quadrante(el, max, step, label, rd) {
@@ -244,38 +241,10 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 /* ================= officina ================= */
-const tr = trackEl;
-const dist = () => tr.scrollWidth - innerWidth;
-/* sul telefono l'officina è una colonna di card che scorre normale: niente pin (era la causa dei salti) */
-const mmOff = gsap.matchMedia();
-mmOff.add('(min-width: 761px)', () => {
-  gsap.to(tr, {
-    x: () => -dist(), ease: 'none',
-    scrollTrigger: {
-      trigger: '#pin', start: 'top top', end: () => '+=' + dist(), pin: true, anticipatePin: 1, scrub: ridotto ? true : 1.2, invalidateOnRefresh: true,
-      onUpdate: (s) => { barra.style.width = s.progress * 100 + '%'; }, // niente inclinazione: deformava il testo delle card
-    },
-  });
-});
-
-document.querySelectorAll('.piatto .disegno').forEach((dis) => {
-  const DL = dis.getTotalLength(); dis.style.strokeDasharray = DL; dis.style.strokeDashoffset = ridotto ? 0 : DL;
-  if (!ridotto) gsap.to(dis, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#pin', start: 'top 80%', end: 'top top', scrub: true } });
-});
+/* griglia di card nello scroll normale della pagina, a ogni larghezza: niente pin né movimento di lato */
 animaCampi();
 /* una card dell'officina entra nello schermo */
 quandoVisibile(document.querySelectorAll('[data-progetto]'), (el) => track('project_view', { project: el.dataset.progetto }), 0.6);
-/* link nel testo: se si arriva da tastiera su una card fuori schermo, la si porta in vista */
-tr.addEventListener('focusin', (e) => {
-  const card = e.target.closest('.pz'); if (!card) return;
-  const st = ScrollTrigger.getAll().find((s) => s.trigger === $('pin') && s.pin); if (!st) return; // sul telefono le card sono in colonna: ci pensa il browser
-  /* lo spostamento orizzontale è 1:1 con lo scroll: si centra la card in base alla sua posizione reale */
-  const dx = gsap.utils.clamp(0, dist(), card.offsetLeft - (innerWidth - card.offsetWidth) / 2);
-  const y = st.start + dx;
-  window.scrollTo({ top: y, behavior: 'instant' });
-  /* il browser, per mostrare il link, fa scorrere di lato i contenitori con overflow nascosto: lo annulliamo, lo spostamento lo fa già la traslazione */
-  for (let el = tr.parentElement; el && el !== document.body; el = el.parentElement) if (el.scrollLeft) el.scrollLeft = 0;
-});
 
 /* ================= pausa ================= */
 function setPausa(v, utente) {
